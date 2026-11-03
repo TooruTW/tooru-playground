@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8" />
+        <title>03 動畫</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <h1>03 動畫</h1>
+        <p>
+            Canvas 不會記得畫過什麼，所以動畫的做法是每一幀都：
+            <b>清空畫布 → 更新狀態 → 重畫</b>。 <code>requestAnimationFrame(fn)</code> 會在瀏覽器下次重繪前呼叫 fn（約每秒 60 次）。
+        </p>
+
+        <canvas id="c" width="500" height="300"></canvas>
+        <button id="toggle">暫停</button>
+
+        <div class="task">
+            <b>練習：</b>
+            <ol>
+                <li>每次碰到牆壁就把球換成隨機顏色。</li>
+                <li>加入重力：每幀 <code>ball.vy += 0.3</code>，並讓落地時速度衰減。</li>
+                <li>改成 20 顆球（提示：用陣列存每顆球的狀態，迴圈更新與繪製）。</li>
+                <li>把 <code>clearRect</code> 換成畫一層半透明黑色矩形，看看「拖尾」效果。</li>
+            </ol>
+        </div>
+
+        <nav><a href="02-path.html">← 上一課</a> ｜ <a href="index.html">目錄</a> ｜ <a href="04-mouse.html">下一課 →</a></nav>
+
+        <script>
+            const canvas = document.getElementById("c");
+            const ctx = canvas.getContext("2d");
+
+            // 產生 min ~ max 之間的隨機數
+            function random(min, max) {
+                return min + Math.random() * (max - min);
+            }
+
+            const balls = [];
+            for (let i = 0; i < 20; i++) {
+                const r = random(10, 25);
+                balls.push({
+                    x: random(r, canvas.width - r), // 確保一開始就在畫布內
+                    y: random(r, canvas.height - r),
+                    vx: random(-4, 4),
+                    vy: random(-4, 4),
+                    r: r,
+                    color: getRandomColor(),
+                });
+            }
+            function getRandomColor() {
+                return (
+                    "#" +
+                    Math.floor(Math.random() * 0xffffff)
+                        .toString(16)
+                        .padStart(6, "0")
+                );
+            }
+            let running = true;
+
+            function update() {
+                for (const ball of balls) {
+                    ball.x += ball.vx;
+                    ball.y += ball.vy;
+
+                // 左右牆
+                if (ball.x - ball.r < 0 || ball.x + ball.r > canvas.width) ball.vx *= -1;
+
+                // 地板
+                if (ball.y + ball.r > canvas.height) {
+                    ball.vy *= -1; //  反彈
+                }
+
+                // 天花板（有重力時通常碰不到，但保留比較保險）
+                if (ball.y - ball.r < 0) {
+                    ball.vy *= -1;
+                }
+                } // ← 補上：for 迴圈的結尾
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const ball of balls) {
+                    ctx.beginPath();
+                    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+                    ctx.fillStyle = ball.color;
+                    ctx.fill();
+                }
+            }
+
+            function loop() {
+                if (running) {
+                    update();
+                    draw();
+                }
+                requestAnimationFrame(loop);
+            }
+            loop();
+
+            document.getElementById("toggle").onclick = (e) => {
+                running = !running;
+                e.target.textContent = running ? "暫停" : "繼續";
+            };
+        </script>
+    </body>
+</html>

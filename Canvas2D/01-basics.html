@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>01 基本圖形</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>01 基本圖形</h1>
+  <p>
+    座標原點 <code>(0, 0)</code> 在左上角，x 往右、<b>y 往下</b>變大。
+    <code>fillStyle</code> 設定填色，<code>strokeStyle</code> 設定邊框色，設定後會一直生效直到被修改。
+  </p>
+
+  <canvas id="c" width="400" height="300"></canvas>
+
+  <div class="task">
+    <b>練習：</b>
+    <ol>
+      <li>在右下角畫一個綠色的正方形。</li>
+      <li>用 <code>strokeRect</code> 畫一個 lineWidth 為 5 的紫色外框。</li>
+      <li>把文字改成你的名字，並置中在畫布上（提示：<code>ctx.textAlign = 'center'</code>）。</li>
+    </ol>
+  </div>
+
+  <nav><a href="index.html">目錄</a> ｜ <a href="02-path.html">下一課 →</a></nav>
+
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+
+    // 實心矩形：fillRect(x, y, 寬, 高)
+    ctx.fillStyle = 'tomato';
+    ctx.fillRect(20, 20, 120, 80);
+
+    // 空心矩形：strokeRect(x, y, 寬, 高)
+    ctx.strokeStyle = 'steelblue';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(170, 20, 120, 80);
+
+    // 半透明顏色會疊色
+    ctx.fillStyle = 'rgba(0, 150, 255, 0.5)';
+    ctx.fillRect(80, 60, 120, 80);
+
+    // 清除一塊區域（變回透明）
+    ctx.clearRect(100, 80, 30, 30);
+
+    // 文字
+    ctx.fillStyle = '#333';
+    ctx.font = '24px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Hello Tooru', 200, 150);
+
+    ctx.fillStyle = "green";
+    ctx.fillRect(320, 220, 80, 80);
+
+    ctx.strokeStyle = "purple";
+    ctx.lineWidth = 5;
+    ctx.strokeRect(10, 10, 380, 280);
+
+  </script>
+</body>
+</html>

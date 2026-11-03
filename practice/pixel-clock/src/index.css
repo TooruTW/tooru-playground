@@ -1,0 +1,31 @@
+:root {
+  --ink: #1b1b3a;
+  --paper: #ffffff;
+  --sea: #e6f0ff;
+  --land: #8fb0d6;
+  --accent: #ff4064;
+  --band-alt: rgba(27, 27, 58, 0.08);
+  --hover: rgba(255, 210, 40, 0.55);
+  --selected: rgba(255, 64, 100, 0.7);
+  --pixel: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Press Start 2P', monospace;
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}

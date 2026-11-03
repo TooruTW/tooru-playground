@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>04 滑鼠互動</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>04 滑鼠互動：小畫板</h1>
+  <p>
+    滑鼠事件給的是「視窗座標」，要減掉 canvas 在頁面上的位置
+    （<code>getBoundingClientRect()</code>）才是畫布內的座標。
+    按下時記錄上一點，移動時從上一點畫線到目前這點，就能畫出連續的筆跡。
+  </p>
+
+  <label>顏色 <input type="color" id="color" value="#222222" /></label>
+  <label>粗細 <input type="range" id="size" min="1" max="30" value="4" /></label>  <button id="eraser">橡皮擦：關</button>
+  <button id="clear">清除</button>
+  <button id="download">下載</button>
+
+  <canvas id="c" width="600" height="360"></canvas>
+
+  <div class="task">
+    <b>練習：</b>
+    <ol>
+      <li>加一個「橡皮擦」按鈕（提示：<code>ctx.globalCompositeOperation = 'destination-out'</code>）。</li>
+      <li>加一個「下載」按鈕，用 <code>canvas.toDataURL()</code> 把畫存成 PNG。</li>
+      <li>挑戰：在畫布上畫幾個圓，點擊時判斷是否點到圓（距離 &lt; 半徑），點到就變色。</li>
+    </ol>
+  </div>
+
+  <nav><a href="03-animation.html">← 上一課</a> ｜ <a href="index.html">目錄</a></nav>
+
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const colorInput = document.getElementById('color');
+    const sizeInput = document.getElementById('size');
+    ctx.lineCap = 'round';   // 線頭變圓，筆跡比較平滑
+    ctx.lineJoin = 'round';
+
+    let drawing = false;
+    let last = null;    let erasing = false;
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      drawing = true;
+      last = getPos(e);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drawing) return;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(last.x, last.y);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.strokeStyle = colorInput.value;
+      ctx.lineWidth = sizeInput.value;
+      // destination-out：畫到的地方會把原本的像素「挖掉」變透明（顏色不重要）
+      // source-over：預設模式，新的東西蓋在舊的上面
+      ctx.globalCompositeOperation = erasing ? 'destination-out' : 'source-over';
+      ctx.stroke();
+      last = pos;
+    });
+
+    // 放開或離開畫布都停止
+    ['pointerup', 'pointerleave'].forEach((type) =>
+      canvas.addEventListener(type, () => (drawing = false))
+    );
+
+    document.getElementById('eraser').onclick = (e) => {
+      erasing = !erasing;
+      e.target.textContent = erasing ? '橡皮擦：開' : '橡皮擦：關';
+    };
+
+    document.getElementById('download').onclick = () => {
+      const link = document.createElement('a');
+      link.href = canvas.toDataURL('image/png'); // 把畫布內容轉成 PNG 的 data URL
+      link.download = 'my-drawing.png';          // 有 download 屬性，點擊時就會下載而不是開啟
+      link.click();
+    };
+
+    document.getElementById('clear').onclick = () =>
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+  </script>
+</body>
+</html>
