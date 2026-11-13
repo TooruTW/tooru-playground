@@ -1,0 +1,10 @@
+{
+  "id": "a11y-landmarks-01",
+  "skill": "a11y-landmarks",
+  "domain": "無障礙",
+  "model": "sonnet",
+  "maxTurns": 60,
+  "timeoutMin": 20,
+  "maxUserReplies": 2,
+  "reps": 5
+}

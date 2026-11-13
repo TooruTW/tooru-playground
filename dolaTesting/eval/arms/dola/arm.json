@@ -1,0 +1,5 @@
+{
+  "description": "裝好 dola，用 /dola 明確觸發",
+  "skills": ["dola"],
+  "promptPrefix": "/dola "
+}

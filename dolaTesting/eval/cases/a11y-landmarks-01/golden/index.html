@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>首頁｜示範市政府</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header>
+    <a id="u" href="#u" name="u" accesskey="u" class="accesskey visually-hidden" title="上方選單區導盲磚">:::1</a>
+    <a class="logo" href="index.html">示範市政府</a>
+    <nav aria-label="主要導覽">
+      <ul>
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="news.html">最新消息</a></li>
+        <li><a href="about.html">關於本府</a></li>
+        <li><a href="sitemap.html">網站導覽</a></li>
+      </ul>
+    </nav>
+    <form class="search" action="https://www.google.com/search" method="get" onsubmit="return validateSearch(this)">
+      <label for="q">站內搜尋</label>
+      <input id="q" name="q" type="search">
+      <input type="hidden" name="sitesearch" value="example.gov.tw">
+      <button type="submit">搜尋</button>
+    </form>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <a id="accesskey_c" href="#accesskey_c" accesskey="c" class="accesskey visually-hidden" title="中間主要內容區，此區塊呈現網頁的網頁內容">:::2</a>
+    <h1>歡迎來到示範市政府</h1>
+    <div class="banner">
+      <img src="img/banner.jpg" alt="市府大樓夜景">
+    </div>
+    <h2>便民服務</h2>
+    <ul class="services">
+      <li><a href="https://www.example.gov.tw/apply">線上申辦</a></li>
+      <li><a href="https://www.example.gov.tw/mail">市長信箱</a></li>
+      <li><button type="button" id="font-size-toggle">放大字級</button></li>
+    </ul>
+  </main>
+
+  <footer role="contentinfo">
+    <a id="z" href="#z" name="z" accesskey="z" class="accesskey visually-hidden" title="頁尾網站資訊">:::3</a>
+    <p>示範市政府　地址：示範市中正路 1 號　電話：(02) 1234-5678</p>
+    <p><a href="https://www.example.gov.tw/privacy">隱私權政策</a>｜<a href="https://www.example.gov.tw/security">資訊安全政策</a></p>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
