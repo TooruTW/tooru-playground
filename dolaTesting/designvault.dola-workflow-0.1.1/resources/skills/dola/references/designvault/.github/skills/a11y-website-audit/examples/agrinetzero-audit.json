@@ -1,0 +1,130 @@
+{
+    "_note": "2026-04-08 的真實掃描紀錄，保留當時的 TW- 代號未追改。自 v2.0.0 起本 skill 的自建規則代號已改為 ZH-（TW-01→ZH-01、TW-05→ZH-05，完整對照見 CHANGELOG.md）。新產生的報告不會再出現 TW- 代號。",
+    "url": "https://agrinetzero.moa.gov.tw",
+    "scannedAt": "2026-04-08T10:30:00.000Z",
+    "wcagLevel": "AA",
+    "compliant": false,
+    "violations": [
+        {
+            "id": "color-contrast",
+            "wcag": "1.4.3",
+            "title": "色彩對比度不足",
+            "description": "文字與背景的色彩對比度未達 4.5:1（正常文字）或 3:1（大文字）",
+            "priority": "CRITICAL",
+            "automated": true,
+            "affectedElements": 54,
+            "fixSuggestion": "調整文字或背景顏色以達到 4.5:1 對比度。使用 Firefox DevTools 的 Contrast Checker 驗證。",
+            "exampleElements": [
+                {
+                    "selector": ".menu-text",
+                    "currentContrast": "2.8:1",
+                    "requiredContrast": "4.5:1",
+                    "recommendation": "加深文字顏色或調整背景"
+                },
+                {
+                    "selector": ".sidebar-label",
+                    "currentContrast": "3.2:1",
+                    "requiredContrast": "4.5:1",
+                    "recommendation": "增加對比度"
+                }
+            ]
+        }
+    ],
+    "manualCheckItems": [
+        {
+            "id": "TW-01",
+            "code": "TW-01",
+            "title": "繁體中文排版 - 行長與行高",
+            "wcag": "Taiwan Custom",
+            "priority": "MODERATE",
+            "estimatedTime": "15 分鐘",
+            "tools": [
+                "NVDA",
+                "Firefox Developer Tools"
+            ],
+            "automated": false,
+            "manualInstructions": "1. 使用 Firefox Developer Inspector 檢查主要文案的 CSS（font-size、line-height）\n2. 手動數一行的字數，確認是否在 30-35 字\n3. 驗證行高 = font-size × 1.6 ~ 1.8\n4. 檢查全文的一致性，避免過長或過短的行\n5. 特別檢查表格、清單、表單等區塊的排版",
+            "exampleIssues": [
+                "行長超過 40 字，閱讀重心難以回跳",
+                "行高 < 1.5x，文字過密堆積",
+                "部分段落排版不一致（如導航與內容）"
+            ]
+        },
+        {
+            "id": "TW-05",
+            "code": "TW-05",
+            "title": "長者與慢性病患者 - 文字放大選項",
+            "wcag": "Taiwan Custom",
+            "priority": "MODERATE",
+            "estimatedTime": "5 分鐘",
+            "tools": [
+                "瀏覽器檢查"
+            ],
+            "automated": false,
+            "manualInstructions": "文字放大檢查結果：\n- 專用放大控制：❌ 無\n\n改善方式：\n1. 實作文字大小控制（125%、150%、175%）\n2. 確保瀏覽器縮放不被禁用\n3. 測試 200% 放大後的排版",
+            "exampleIssues": [
+                "缺少文字放大控制選項",
+                "viewport 設定禁用了瀏覽器縮放功能"
+            ]
+        }
+    ],
+    "statistics": {
+        "automatedChecks": 54,
+        "manualChecks": 2,
+        "criticalIssues": 1,
+        "highIssues": 2,
+        "totalViolations": 3
+    },
+    "priorityMatrix": {
+        "CRITICAL": {
+            "count": 1,
+            "sla": "24 hours",
+            "items": [
+                "color-contrast"
+            ]
+        },
+        "HIGH": {
+            "count": 2,
+            "sla": "72 hours",
+            "items": [
+                "TW-01",
+                "TW-05"
+            ]
+        }
+    },
+    "recommendations": [
+        {
+            "priority": 1,
+            "title": "修復色彩對比度",
+            "description": "54 個元素的色彩對比度不足，需在 24 小時內修復",
+            "effort": "2-3 小時",
+            "tools": [
+                "Firefox DevTools",
+                "開發者編輯器"
+            ]
+        },
+        {
+            "priority": 2,
+            "title": "進行繁體中文排版人工審查",
+            "description": "檢查文案的行長與行高是否符合繁體中文排版標準",
+            "effort": "15 分鐘",
+            "tools": [
+                "NVDA",
+                "Firefox Developer Tools"
+            ]
+        },
+        {
+            "priority": 3,
+            "title": "實作文字放大選項",
+            "description": "為長者和慢性病患者提供文字放大功能",
+            "effort": "2-4 小時開發",
+            "tools": [
+                "開發者編輯器",
+                "瀏覽器"
+            ]
+        }
+    ],
+    "generatedBy": "@designvault/a11y-website-audit@1.0.0",
+    "scanEngine": "axe-core@4.7.0 + Playwright",
+    "reportVersion": "1.0"
+}

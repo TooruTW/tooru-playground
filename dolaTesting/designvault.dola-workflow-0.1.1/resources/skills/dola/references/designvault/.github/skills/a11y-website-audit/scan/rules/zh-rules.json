@@ -1,0 +1,144 @@
+[
+    {
+        "id": "ZH-01",
+        "title": "繁體中文排版 - 行長與行高",
+        "category": "chinese-typography",
+        "impact": "moderate",
+        "description": "繁體中文文字密度高，行長應保持 30-35 字/行，行高應為 1.6-1.8 倍字體大小",
+        "details": [
+            "行長最佳範圍：30-35 字/行（比英文更短）",
+            "行高建議：1.6-1.8 倍字體大小（如 18px × 1.7 = 30.6px）",
+            "避免使用負字距 (letter-spacing < 0)"
+        ],
+        "automated": false
+    },
+    {
+        "id": "ZH-02",
+        "title": "繁體中文排版 - 標點符號一致性",
+        "category": "chinese-typography",
+        "impact": "minor",
+        "description": "確保使用全形標點符號，保持風格一致",
+        "details": [
+            "標點：全形句號「。」、頓號「、」不用英文點和逗號",
+            "破折號：使用「——」（全形破折號）而非連字號「-」",
+            "朗讀準確性：測試特殊字元（如「·」「〔〕」）的朗讀方式"
+        ],
+        "automated": false
+    },
+    {
+        "id": "ZH-03",
+        "title": "身分驗證無障礙 - 驗證碼替代方案",
+        "category": "government-finance",
+        "impact": "serious",
+        "description": "驗證碼不能只提供圖片形式，必須提供無障礙替代方案",
+        "details": [
+            "提供音聲替代方案：「撥打電話聽取代碼」或「使用 OTP 應用」",
+            "不能使用純驗證碼圖片（視障用戶無法識別）"
+        ],
+        "automated": false
+    },
+    {
+        "id": "ZH-04",
+        "title": "政府/金融表單 - 日期與金額格式",
+        "category": "government-finance",
+        "impact": "moderate",
+        "description": "日期、金額、身分證號等特殊格式應明確標示或使用標準格式",
+        "details": [
+            "日期格式：使用 ISO 8601 (YYYY-MM-DD) 或明確標示（如「民國 115 年 3 月 27 日」）",
+            "金額格式：「新台幣 1,234,567 元」而非「$1,234,567」",
+            "身分證字號：朗讀器應讀為「X 一 二 三 四 五 六 七 八 九」"
+        ],
+        "automated": false
+    },
+    {
+        "id": "ZH-05",
+        "title": "長者與慢性病患者文字放大選項",
+        "category": "aging-accessibility",
+        "impact": "moderate",
+        "description": "提供「放大文字」選項以支持長者和慢性病患者",
+        "details": [
+            "提供文字放大選項：125%, 150% 等",
+            "實作方式：CSS 變數或系統級設定支援",
+            "測試方法：設定計時器，測試長者完成表單所需時間 (應 ≥ 5 分鐘)"
+        ],
+        "automated": false
+    },
+    {
+        "id": "ZH-06",
+        "title": "螢幕閱讀器測試 - 繁體中文相容性",
+        "category": "screen-reader",
+        "impact": "serious",
+        "description": "測試 NVDA（繁體中文）和 JAWS 螢幕閱讀器的相容性",
+        "details": [
+            "檢查項目：表單標籤、表格表頭、頁面結構、按鈕名稱",
+            "常見問題：拉丁化標點符號朗讀不正確",
+            "測試方法：使用 NVDA 繁體中文版本進行實機測試"
+        ],
+        "automated": false
+    },
+    {
+        "id": "ZH-07",
+        "title": "簡化語言要求 - 避免複雜文案",
+        "category": "cognitive-accessibility",
+        "impact": "minor",
+        "description": "為認知障礙和學習障礙用戶提供簡化的語言",
+        "details": [
+            "用詞：常用字而非罕見字、短句而非長句",
+            "圖解支援：重要步驟應配圖示",
+            "測試工具：Readability Score、Flesch Reading Ease"
+        ],
+        "automated": false
+    },
+    {
+        "id": "ZH-08",
+        "title": "PDF 無障礙標準 - PDF/UA 合規",
+        "category": "document-accessibility",
+        "impact": "serious",
+        "description": "若發佈 PDF，應符合 PDF/UA 標準（標籤結構、Alt 文本、書籤）",
+        "details": [
+            "標籤結構：正確的文件樹結構",
+            "Alt 文本：所有圖片和圖表應有替代文本",
+            "書籤目錄：方便導航",
+            "驗證工具：Adobe Acrobat Pro、VeraPDF"
+        ],
+        "automated": false
+    },
+    {
+        "id": "ZH-09",
+        "title": "多種下載格式支援",
+        "category": "document-accessibility",
+        "impact": "moderate",
+        "description": "提供多種易於輔助技術讀取的文件格式",
+        "details": [
+            "支援格式：DOCX（螢幕閱讀器支援度高）、TXT、HTML",
+            "避免：純掃描 PDF 或圖片格式"
+        ],
+        "automated": false
+    },
+    {
+        "id": "ZH-10",
+        "title": "繁體中文朗讀支援",
+        "category": "screen-reader",
+        "impact": "moderate",
+        "description": "確保繁體中文文字能被螢幕閱讀器正確朗讀",
+        "details": [
+            "檢查：Ruby 標籤注音（<ruby>詞<rt>音</rt></ruby>）的朗讀順序",
+            "測試：繁簡轉換後的朗讀一致性",
+            "支援工具：NVDA 繁體中文版本"
+        ],
+        "automated": false
+    },
+    {
+        "id": "ZH-11",
+        "title": "互動元件語意與 CSP 相容",
+        "category": "interaction-semantics",
+        "impact": "serious",
+        "description": "會換頁的元件用 <a href>，頁內動作用 <button type=\"button\">；不得使用 javascript: 網址與行內事件屬性",
+        "details": [
+            "自動檢查：javascript: 網址、onclick 等行內事件屬性、<a href> 加 role=\"button\"、href=\"#\" 充當按鈕",
+            "人工檢查：中鍵與 Ctrl／Shift／⌘＋點擊導頁連結可另開分頁、可聚焦元件皆有實際作用、換頁按鈕首末頁停用",
+            "人工驗收清單：.github/skills/a11y/review/checklist/interaction-csp.md"
+        ],
+        "automated": true
+    }
+]

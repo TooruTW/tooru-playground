@@ -1,0 +1,21 @@
+name: a11y-landmarks
+version: 1.0.0
+type: tool
+category: [a11y, wcag]
+description: |
+  掃描目標專案目錄，依 WCAG 2.2 AA 標準自動注入無障礙定位點（導盲磚）、
+  語意 HTML landmark 與 accesskey（u/c/z）。
+  適用於 HTML / Vue 3 / Nunjucks 等網頁專案。
+
+dependencies: []
+has_checklist: false
+has_templates: false
+has_reports: false
+has_examples: false
+has_config: false
+
+languages: [zh-TW]
+last_updated: "2026-05-06"
+maintainer: [Anonymous]
+
+related_skills: [a11y, a11y-website-audit, rwd-mobile-first-auditor]

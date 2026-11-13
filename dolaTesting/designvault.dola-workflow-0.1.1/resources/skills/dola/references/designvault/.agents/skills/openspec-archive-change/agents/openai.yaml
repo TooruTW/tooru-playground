@@ -1,0 +1,7 @@
+interface:
+  display_name: "openspec-archive-change"
+  short_description: "驗證並封存已完成的 OpenSpec 變更"
+  default_prompt: "使用 $openspec-archive-change 驗證並封存已完成的 OpenSpec 變更。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "color-scale"
+  short_description: "從錨點色生成完整 OKLCH、RGB 或 HSL 色階"
+  default_prompt: "使用 $color-scale 執行色階生成工作流。"
+
+policy:
+  allow_implicit_invocation: true

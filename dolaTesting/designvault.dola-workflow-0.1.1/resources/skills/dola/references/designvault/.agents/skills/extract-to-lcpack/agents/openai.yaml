@@ -1,0 +1,7 @@
+interface:
+  display_name: "extract-to-lcpack"
+  short_description: "封裝功能或完整工作流為 LC-AI-Pack"
+  default_prompt: "使用 $extract-to-lcpack 封裝指定功能或工作流，確認安裝與市集上架需求。"
+
+policy:
+  allow_implicit_invocation: true

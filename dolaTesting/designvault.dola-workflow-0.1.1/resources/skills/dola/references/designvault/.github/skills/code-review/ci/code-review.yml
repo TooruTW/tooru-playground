@@ -1,0 +1,95 @@
+name: Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+jobs:
+  code-review:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Get current branch
+        id: branch
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BRANCH="${{ github.head_ref }}"
+          else
+            BRANCH=$(git branch --show-current)
+          fi
+          echo "name=$BRANCH" >> $GITHUB_OUTPUT
+          echo "Branch: $BRANCH"
+
+      - name: Get git diff
+        id: diff
+        run: |
+          git fetch origin main:main || git fetch origin master:master || true
+          DIFF=$(git diff origin/main...HEAD -- ':!*.md' 2>/dev/null || git diff HEAD~1...HEAD -- ':!*.md' 2>/dev/null || echo "No changes")
+          echo "diff<<EOF" >> $GITHUB_OUTPUT
+          echo "$DIFF" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: Generate date
+        id: date
+        run: |
+          echo "today=$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
+
+      - name: Create code review report
+        run: |
+          mkdir -p reports
+          cat > "reports/code-review-${{ steps.date.outputs.today }}.md" << 'EOF'
+          # Code Review：${{ steps.branch.outputs.name }}
+
+          **日期**：${{ steps.date.outputs.today }}
+          **比較基準**：origin/main
+
+          ---
+
+          ## 變更清單
+
+          ${{ steps.diff.outputs.diff }}
+
+          ---
+
+          > ⚠️ 此自動報告由工作流程生成。
+          > 詳細分析請複製 diff 到 Copilot Chat 並執行 code-review Skill。
+          EOF
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: code-review-report
+          path: reports/code-review-*.md
+          retention-days: 30
+
+      - name: Comment on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const reportDir = './reports';
+
+            if (fs.existsSync(reportDir)) {
+              const files = fs.readdirSync(reportDir);
+              if (files.length > 0) {
+                const reportContent = fs.readFileSync(path.join(reportDir, files[0]), 'utf8');
+                github.rest.issues.createComment({
+                  issue_number: context.issue.number,
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  body: `📋 **自動 Code Review 報告已生成**\n\n詳細分析，請複製 git diff 到 Copilot Chat 並使用 code-review Skill。\n\n${reportContent}`
+                });
+              }
+            }

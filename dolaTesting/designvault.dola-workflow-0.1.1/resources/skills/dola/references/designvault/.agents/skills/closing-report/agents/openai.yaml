@@ -1,0 +1,7 @@
+interface:
+  display_name: "closing-report"
+  short_description: "跨域讀取 artifacts，產出結案文件草稿"
+  default_prompt: "使用 $closing-report 執行結案報告工作流。"
+
+policy:
+  allow_implicit_invocation: true

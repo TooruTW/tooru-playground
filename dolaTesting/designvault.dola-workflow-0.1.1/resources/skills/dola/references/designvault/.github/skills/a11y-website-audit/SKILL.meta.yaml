@@ -1,0 +1,244 @@
+---
+name: a11y-website-audit
+version: 3.4.0
+description: 網站無障礙自動化審查工具 — 網站無障礙規範 115.05（WCAG 2.2）
+
+author:
+  name: DesignVault Team
+  email: accessibility@designvault.team
+
+category:
+  - Accessibility
+  - Testing
+  - Quality Assurance
+  - WCAG Compliance
+
+tags:
+  - a11y
+  - wcag-2.2
+  - accessibility-audit
+  - taiwan-regulations
+  - automation
+  - testing
+
+triggers:
+  - "/a11y-website-audit"
+  - "@designvault/a11y-website-audit"
+
+inputs:
+  - name: url
+    type: string
+    description: 要掃描的網站 URL
+    required: true
+    example: "https://example.com"
+
+  - name: standard
+    type: "tw|wcag|zh|all"
+    description: 規則來源（all 為 tw 別名）
+    default: "tw"
+    required: false
+
+  - name: level
+    type: "A|AA|AAA"
+    description: 檢測等級（AA 含 A）
+    default: "AA"
+    required: false
+
+  - name: format
+    type: "markdown|json"
+    description: 輸出格式
+    default: "markdown"
+    required: false
+
+  - name: output
+    type: string
+    description: 輸出檔案路徑
+    required: false
+    example: "./audit-report.md"
+
+  - name: checkpoint
+    type: boolean
+    description: 自動存放至 openspec/checkpoints
+    default: false
+    required: false
+
+  - name: wait-for-selector
+    type: string
+    description: 等待特定選擇器載入
+    required: false
+    example: ".main-content"
+
+  - name: skip-images
+    type: boolean
+    description: 跳過圖片載入以加速掃描
+    default: false
+    required: false
+
+  - name: ignore-https-errors
+    type: boolean
+    description: 略過 HTTPS 憑證錯誤（僅限信任的開發環境）
+    default: false
+    required: false
+
+outputs:
+  - name: report
+    type: "markdown|json"
+    description: 無障礙審查報告
+    location: "stdout 或指定的 --output 檔案"
+    format: |
+      合規狀態 → 統計表 → 違規清單（檢測碼／WCAG）→ 驗收慣例 → 人工稽核項目 → 簽核區
+
+  - name: checkpoint
+    type: file
+    description: 自動存放至 checkpoint 的報告
+    location: "openspec/checkpoints/YYYY-MM-DD_HHmmss_<domain>_a11y-website-audit.md"
+    condition: "使用 --checkpoint 參數時"
+
+  - name: fix-report
+    type: "html"
+    description: 修復對照報告（a11y-evidence report）
+    location: "<evidence 目錄>/index.html、index_A4.html、index_完整版.html、screenshots/、evidence.json"
+    condition: "執行 bin/a11y-evidence.js report 時；mode=reply 只產出 index.html"
+
+dependencies:
+  - name: axe-core
+    version: "^4.14.0"
+    description: 無障礙自動化檢測引擎
+
+  - name: playwright
+    version: "^1.64.1"
+    description: 瀏覽器自動化框架
+
+runtime:
+  engine: Node.js
+  version: ">=20"
+  timeout: "60000ms"
+
+useCases:
+  - name: 政府網站合規審查
+    description: 檢查政府網站是否符合 WCAG 2.2 AA 與台灣規範
+    example: |
+      /a11y-website-audit https://agrinetzero.moa.gov.tw \
+        --level AA --checkpoint
+
+  - name: 企業無障礙審計
+    description: 自動化企業網站的定期無障礙稽核
+    example: |
+      /a11y-website-audit https://company.com \
+        --format json --output ./compliance-reports/latest.json
+
+  - name: CI/CD 流程整合
+    description: 在自動化部署流程中檢查無障礙合規
+    example: |
+      npm run audit:a11y  # 在 GitHub Actions 中執行
+
+  - name: 設計交付審查
+    description: 設計完成後的無障礙檢查
+    example: |
+      /a11y-website-audit <staging-url> --checkpoint
+
+documentation:
+  - title: 快速開始
+    url: ./README.md
+
+  - title: 完整指南
+    url: ./SKILL.md
+
+  - title: 整合指南
+    url: ./SETUP-FOR-OTHER-PROJECTS.md
+
+  - title: 完整參考
+    url: ./SKILL-DETAIL.md
+
+changelog:
+  - version: 3.4.0
+    date: 2026-11-04
+    changes:
+      - "JSON 輸出每筆違規新增 nodes／totalNodes（元素位置）"
+      - "新增 --ignore-https-errors（預設關，僅限信任的開發環境）"
+      - "ZH-06／ZH-04／ZH-03 只算可見元素"
+      - "CS2140401C 改以「規則數」表述，補 sheet／origin／unused／zero 與摘要，statistics 新增 thirdParty"
+
+  - version: 3.3.0
+    date: 2026-11-04
+    changes:
+      - "a11y-evidence capture 支援 wait（等元素、等載入遮罩消失、多等毫秒），預設多等網路閒置"
+
+  - version: 3.2.0
+    date: 2026-11-04
+    changes:
+      - "新增修復對照報告工具 a11y-evidence（init／capture／report／check）"
+      - "輸出網頁版、A4 單頁版、完整版與提問回覆版，圖片內嵌"
+
+  - version: 3.1.0
+    date: 2026-11-04
+    changes:
+      - "新增驗收慣例 ZH-11 互動元件語意與 CSP 相容"
+
+  - version: 3.0.0
+    date: 2026-11-04
+    changes:
+      - "規則來源改為網站無障礙規範 115.05，輸出台灣檢測碼（C 碼）"
+      - "--level 實際生效，axe 改用本機 4.14"
+      - "嚴重度統一 High / Medium / Low / Pass"
+      - "新增人工稽核項目（E 碼）清單"
+
+  - version: 1.0.0
+    date: 2026-04-08
+    changes:
+      - "首次發布"
+      - "支援 WCAG 2.2 A/AA 級自動檢查"
+      - "支援 ZH-01 ~ ZH-06 台灣在地規範檢查"
+      - "支援 Markdown 和 JSON 報告格式"
+      - "與 OpenSpec Checkpoint 系統整合"
+      - "支援 CI/CD 整合"
+
+relatedSkills:
+  - name: "/a11y"
+    relationship: "complementary"
+    description: "互動式無障礙檢查與簽核（全功能）"
+
+  - name: "/defensive-design"
+    relationship: "complementary"
+    description: "UI 韌性與防禦性設計審查"
+
+  - name: "/design-rules"
+    relationship: "complementary"
+    description: "設計系統規則檢查"
+
+knownLimitations:
+  - description: "修復對照報告擴大裁切框時需要另一階段的整頁圖"
+    workaround: "缺整頁圖時依警告重跑該 capture 階段"
+
+  - description: "單一 URL 限制"
+    workaround: "需多次執行掃描不同頁面，或修改代碼支援多 URL"
+
+  - description: "動態內容載入"
+    workaround: "使用 --wait-for-selector 參數等待特定元素"
+
+  - description: "認證後頁面"
+    workaround: "提前登入並傳遞 Cookie，或在暫存區測試"
+
+  - description: "人工檢查項目"
+    workaround: "按報告指示手動執行 NVDA/JAWS 測試"
+
+supportedPlatforms:
+  - macOS
+  - Linux
+  - Windows (WSL)
+
+license: MIT
+
+keywords:
+  - wcag
+  - accessibility
+  - a11y
+  - audit
+  - compliance
+  - automation
+  - taiwan
+  - government
+  - website-testing
+  - qa
+
+lastUpdated: 2026-11-04

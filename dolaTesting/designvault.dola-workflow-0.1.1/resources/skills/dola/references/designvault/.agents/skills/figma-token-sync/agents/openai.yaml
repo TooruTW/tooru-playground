@@ -1,0 +1,7 @@
+interface:
+  display_name: "figma-token-sync"
+  short_description: "同步 Figma Tokens Studio 與 Pencil 設計 token"
+  default_prompt: "使用 $figma-token-sync 執行 Figma Token 同步工作流。"
+
+policy:
+  allow_implicit_invocation: true

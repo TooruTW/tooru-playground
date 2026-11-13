@@ -1,0 +1,7 @@
+interface:
+  display_name: "a11y"
+  short_description: "無障礙檢驗：115.05 規範掃描、修復與 gate 簽核（Allow／Block／Defer）"
+  default_prompt: "使用 $a11y 執行無障礙檢驗；交付前檢查用 gate 模式。"
+
+policy:
+  allow_implicit_invocation: true

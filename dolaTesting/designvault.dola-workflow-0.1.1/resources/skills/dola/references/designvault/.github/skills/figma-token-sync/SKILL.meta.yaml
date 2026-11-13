@@ -1,0 +1,20 @@
+name: figma-token-sync
+version: 1.0.0
+type: tool
+category: [design, tokens]
+description: |
+  Synchronizes design tokens from Figma to tokens.css and Pencil.
+  Updates CSS variables automatically when tokens change.
+
+dependencies: []
+has_checklist: false
+has_templates: true
+has_reports: false
+has_examples: false
+has_config: true
+
+languages: [zh-TW, en]
+last_updated: "2026-04-08"
+maintainer: [Anonymous]
+
+related_skills: []

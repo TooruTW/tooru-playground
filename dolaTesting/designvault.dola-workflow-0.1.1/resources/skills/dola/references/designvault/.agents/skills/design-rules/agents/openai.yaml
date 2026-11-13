@@ -1,0 +1,7 @@
+interface:
+  display_name: "design-rules"
+  short_description: "管理硬規則、軟規則與自由空間的設計系統規則"
+  default_prompt: "使用 $design-rules 執行設計規則工作流。"
+
+policy:
+  allow_implicit_invocation: true

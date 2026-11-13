@@ -1,0 +1,7 @@
+interface:
+  display_name: "playwright-cli"
+  short_description: "使用 Playwright 自動化瀏覽器與測試網頁"
+  default_prompt: "使用 $playwright-cli 自動化並測試此瀏覽器流程。"
+
+policy:
+  allow_implicit_invocation: true

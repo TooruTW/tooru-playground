@@ -1,0 +1,7 @@
+interface:
+  display_name: "agent-dispatch-center"
+  short_description: "依關鍵詞調度設計審查的多個視角"
+  default_prompt: "使用 $agent-dispatch-center 執行 Agent 調度工作流。"
+
+policy:
+  allow_implicit_invocation: true

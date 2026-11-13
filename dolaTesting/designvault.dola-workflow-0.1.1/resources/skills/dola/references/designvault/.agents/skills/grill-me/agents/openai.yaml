@@ -1,0 +1,7 @@
+interface:
+  display_name: "grill-me"
+  short_description: "使用者主動呼叫的計畫、決策或想法深度訪談"
+  default_prompt: "使用 $grill-me 執行深度訪談工作流。"
+
+policy:
+  allow_implicit_invocation: true

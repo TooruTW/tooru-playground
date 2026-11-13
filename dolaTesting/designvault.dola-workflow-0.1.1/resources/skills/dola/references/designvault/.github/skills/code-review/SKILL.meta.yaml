@@ -1,0 +1,18 @@
+name: code-review
+version: 1.0.0
+type: review
+category: [code, quality]
+description: 審查代碼安全/性能/可讀性，產出結構化報告。PR review 時使用。
+
+dependencies: []
+has_checklist: false
+has_templates: true
+has_reports: false
+has_examples: true
+has_config: false
+
+languages: [zh-TW, en]
+last_updated: "2026-04-08"
+maintainer: [Anonymous]
+
+related_skills: [defensive-design]

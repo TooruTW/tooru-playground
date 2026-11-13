@@ -1,0 +1,528 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{report_target}} — 設計審核報告 Pass {{report_pass}}</title>
+  <!--
+    design-review-report Template v4
+    ===================================
+    Placeholder variables:
+
+    {{report_pass}}          Pass 編號，例如 1
+    {{report_pass_name}}     Pass 名稱，例如 基線可用性閘口
+    {{report_date}}          審核日期 YYYY-MM-DD
+    {{report_target}}        設計稿名稱
+    {{block_count}}          Block 項目數
+    {{suggest_count}}        Suggest 項目數
+    {{noted_count}}          Noted 項目數
+    {{conclusion}}           結論文字
+    {{conclusion_class}}     CSS class: fail | pass
+    {{issues_total}}         Block + Suggest 總數（用於 section-meta）
+    {{issues_tbody_html}}    Block + Suggest 的 <tr> rows（帶 data-id / data-sev / data-title）
+    {{files_html}}           頁面視角的 .file-card elements
+    {{components_html}}      元件視角的 .comp-card elements + .comp-intro
+    {{noted_tbody_html}}     Noted 的 <tr> rows
+    {{comp_summary}}         元件摘要文字，例如「共識別 8 個元件類型，其中 4 個含 Block 問題」
+
+    Issue row pattern (data attributes are required for checklist auto-generation):
+    <tr data-id="{#}" data-sev="{block|suggest}" data-title="{短標題 / 頁面}">
+      <td>{#}</td>
+      <td><span class="cat {cat-color|cat-a11y|cat-ux}">{類別}</span></td>
+      <td><span class="sev {sev-b|sev-s|sev-n}">{icon} {嚴重度}</span></td>
+      <td>
+        <div class="desc-title">{標題}</div>
+        <ul class="desc-body"><li>...</li></ul>
+        <div class="tags-row"><span class="page-tag {p1|p2|p3|p4|pall}"><span class="dot"></span>{頁面}</span></div>
+        <div class="tip">💡 {建議}</div>
+      </td>
+    </tr>
+
+    Component card pattern:
+    <div class="comp-card">
+      <div class="comp-header">
+        <span class="comp-icon">{emoji}</span>
+        <span class="comp-name">{ComponentName}</span>
+        <span class="comp-name-zh">{中文名稱}</span>
+        <div class="comp-pages"><span class="page-tag {pN|pall}"><span class="dot"></span>{頁面}</span></div>
+        <span class="comp-count {comp-count-b|comp-count-s}">{count} Block / Suggest</span>
+      </div>
+      <div class="comp-issues-list">
+        <div class="ci">
+          <span class="ci-dot {ci-dot-b|ci-dot-s}"></span>
+          <span class="ci-ref">#{#}</span>
+          <span>{問題摘要}</span>
+        </div>
+      </div>
+    </div>
+
+    Page color palette (use in file-thumb gradient):
+      P1: #1e3a8a → #2563eb → #3b82f6 (blue)
+      P2: #4c1d95 → #6d28d9 → #8b5cf6 (purple)
+      P3: #78350f → #b45309 → #f59e0b (amber)
+      P4: #9d174d → #be185d → #ec4899 (pink)
+      P5: #134e4a → #0f766e → #14b8a6 (teal)
+      P6: #7c2d12 → #c2410c → #f97316 (orange)
+  -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --p1: #3b82f6; --p1-bg: #eff6ff; --p1-border: #bfdbfe;
+      --p2: #8b5cf6; --p2-bg: #f5f3ff; --p2-border: #ddd6fe;
+      --p3: #f59e0b; --p3-bg: #fffbeb; --p3-border: #fde68a;
+      --p4: #ec4899; --p4-bg: #fdf2f8; --p4-border: #fbcfe8;
+      --p5: #14b8a6; --p5-bg: #f0fdfa; --p5-border: #99f6e4;
+      --p6: #f97316; --p6-bg: #fff7ed; --p6-border: #fed7aa;
+      --brand: #1a7a6e;
+    }
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-size: 14px; line-height: 1.65; color: #1a1a1a;
+      background: #eef0f3; padding: 2rem 1rem 4rem;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
+
+    /* Header */
+    .header-card {
+      background: linear-gradient(135deg, #155e55 0%, #1e9e8c 60%, #2cc4ae 100%);
+      border-radius: 16px; color: #fff;
+      box-shadow: 0 4px 20px rgba(26,122,110,.3); overflow: hidden;
+    }
+    .header-body { padding: 1.75rem 2rem 1.75rem; }
+    .header-kicker {
+      display: inline-flex; align-items: center;
+      font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      background: rgba(255,255,255,.2); padding: 3px 12px; border-radius: 99px; margin-bottom: .6rem;
+    }
+    .header-card h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: .25rem; }
+    .header-meta { font-size: 12px; opacity: .8; display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; }
+
+    /* Report Tab Bar */
+    .rtab-bar {
+      background: #fff; border-radius: 12px; padding: 0 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06); display: flex; align-items: center;
+    }
+    .rtab {
+      padding: .8rem 1.25rem; font-size: 13px; font-weight: 600;
+      color: #888; background: transparent; border: none;
+      cursor: pointer; border-bottom: 2px solid transparent;
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .rtab.active { color: var(--brand); border-bottom-color: var(--brand); }
+    .rtab:hover:not(.active) { color: #555; }
+    .cl-badge {
+      display: none; align-items: center; justify-content: center;
+      background: #ef4444; color: #fff; font-size: 10px; font-weight: 700;
+      width: 18px; height: 18px; border-radius: 50%; line-height: 1;
+    }
+
+    /* Tab panels */
+    .rtab-panel { display: flex; flex-direction: column; gap: 1.25rem; }
+    .rtab-panel.hidden { display: none; }
+
+    /* Section */
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .85rem; }
+    .section-title { font-size: 13px; font-weight: 700; color: #444; display: flex; align-items: center; gap: .5rem; }
+    .section-title::before { content: ""; display: block; width: 3px; height: 14px; background: var(--brand); border-radius: 2px; }
+    .section-meta { font-size: 11px; color: #aaa; }
+
+    /* Issues Table */
+    .issues-card {
+      background: #fff; border-radius: 14px; padding: 1.5rem 1.75rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
+    }
+    .issues-table { width: 100%; border-collapse: collapse; }
+    .issues-table thead tr { border-bottom: 2px solid #f0f0f0; }
+    .issues-table thead th {
+      font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: #bbb; padding: 0 .75rem .6rem; text-align: left;
+    }
+    .issues-table thead th:first-child { width: 40px; text-align: center; }
+    .issues-table thead th:nth-child(2) { width: 100px; }
+    .issues-table thead th:nth-child(3) { width: 105px; }
+    .issues-table tbody tr { border-bottom: 1px solid #f5f5f5; }
+    .issues-table tbody tr:last-child { border-bottom: none; }
+    .issues-table tbody tr:hover { background: #fafcfc; }
+    .issues-table td { padding: .85rem .75rem; vertical-align: top; }
+    .issues-table td:first-child { text-align: center; font-size: 12px; font-weight: 700; color: #ccc; padding-top: 1rem; }
+    .cat { display: inline-flex; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 6px; white-space: nowrap; line-height: 1.4; }
+    .cat-color { background: #fef3c7; color: #92400e; }
+    .cat-a11y  { background: #fef2f2; color: #991b1b; }
+    .cat-ux    { background: #ecfdf5; color: #065f46; }
+    .sev { display: inline-flex; align-items: center; gap: .25rem; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+    .sev-b { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .sev-s { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+    .sev-n { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+    .desc-title { font-size: 13px; font-weight: 700; color: #111; margin-bottom: .3rem; }
+    .desc-body { font-size: 12px; color: #555; padding-left: 1rem; }
+    .desc-body li { margin-bottom: .15rem; list-style: disc; line-height: 1.55; }
+    .tags-row { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .45rem; }
+    .page-tag { display: inline-flex; align-items: center; gap: .25rem; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1px solid; white-space: nowrap; }
+    .page-tag .dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+    .p1 { background: var(--p1-bg); border-color: var(--p1-border); color: #1d4ed8; }
+    .p1 .dot { background: var(--p1); }
+    .p2 { background: var(--p2-bg); border-color: var(--p2-border); color: #6d28d9; }
+    .p2 .dot { background: var(--p2); }
+    .p3 { background: var(--p3-bg); border-color: var(--p3-border); color: #b45309; }
+    .p3 .dot { background: var(--p3); }
+    .p4 { background: var(--p4-bg); border-color: var(--p4-border); color: #be185d; }
+    .p4 .dot { background: var(--p4); }
+    .p5 { background: var(--p5-bg); border-color: var(--p5-border); color: #0f766e; }
+    .p5 .dot { background: var(--p5); }
+    .p6 { background: var(--p6-bg); border-color: var(--p6-border); color: #c2410c; }
+    .p6 .dot { background: var(--p6); }
+    .pall { background: #f5f5f5; border-color: #ddd; color: #666; }
+    .pall .dot { background: #aaa; }
+    .tip {
+      font-size: 12px; color: #1a5c52; background: #f0fdf8;
+      border-left: 2px solid var(--brand); padding: .45rem .7rem;
+      border-radius: 0 6px 6px 0; margin-top: .55rem; line-height: 1.5;
+    }
+
+    /* Files Summary Bar */
+    .files-summary-bar {
+      background: #fff; border-radius: 14px; padding: .9rem 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+      display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem;
+    }
+    .sum-label { font-size: 12px; font-weight: 700; color: #555; }
+    .sum-chips { display: flex; gap: .45rem; flex-wrap: wrap; }
+    .chip { display: inline-flex; align-items: center; gap: .35rem; font-size: 12px; font-weight: 700; padding: .3rem .8rem; border-radius: 99px; }
+    .chip .n { font-size: 1rem; }
+    .chip-b { background: #fef2f2; color: #b91c1c; }
+    .chip-s { background: #fffbeb; color: #92400e; }
+    .chip-n { background: #f0fdf4; color: #166534; }
+    .conclusion { font-size: 13px; font-weight: 700; border-left: 2px solid #e5e7eb; padding-left: 1rem; }
+    .conclusion.fail { color: #b91c1c; }
+    .conclusion.pass { color: #166534; }
+    .view-switch { display: flex; gap: .3rem; margin-left: auto; }
+    .vsw {
+      font-size: 12px; font-weight: 600; padding: .3rem .85rem; border-radius: 8px;
+      border: 1px solid #e5e7eb; background: #fff; color: #777; cursor: pointer;
+    }
+    .vsw.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+    /* View panels */
+    .view-panel { display: flex; flex-direction: column; gap: .85rem; }
+    .view-panel.hidden { display: none; }
+
+    /* File cards */
+    .file-card {
+      background: #fff; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
+      display: flex; min-height: 150px;
+    }
+    .file-thumb {
+      width: 200px; flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      padding: 1rem; position: relative;
+    }
+    .file-thumb .page-code {
+      font-size: 32px; font-weight: 900; color: rgba(255,255,255,.2);
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -55%);
+    }
+    .file-thumb .thumb-name {
+      font-size: 11px; font-weight: 700; color: rgba(255,255,255,.9);
+      background: rgba(0,0,0,.25); padding: 3px 10px; border-radius: 99px;
+      white-space: nowrap; position: relative; z-index: 1;
+    }
+    .file-body {
+      flex: 1; display: flex; flex-direction: column;
+      padding: 1rem 1.25rem 1rem 1rem; border-left: 1px solid #f0f0f0;
+    }
+    .file-body-header {
+      display: flex; align-items: center; gap: .6rem; margin-bottom: .75rem;
+      padding-bottom: .65rem; border-bottom: 1px solid #f5f5f5;
+    }
+    .file-name { font-size: 14px; font-weight: 700; color: #111; flex: 1; }
+    .file-counts { display: flex; gap: .3rem; }
+    .mini { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; }
+    .mini-b { background: #fef2f2; color: #b91c1c; }
+    .mini-s { background: #fffbeb; color: #92400e; }
+    .mini-n { background: #f0fdf4; color: #166534; }
+    .file-issues { display: flex; flex-direction: column; gap: .4rem; }
+    .fi { display: flex; align-items: flex-start; gap: .5rem; font-size: 12px; color: #333; line-height: 1.5; }
+    .fi-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+    .fi-dot-b { background: #ef4444; }
+    .fi-dot-s { background: #f59e0b; }
+    .fi-text { flex: 1; }
+    .fi-text strong { color: #b91c1c; }
+    .fi-ref { font-size: 10px; font-weight: 700; color: #ccc; margin-left: auto; padding-left: .5rem; white-space: nowrap; align-self: center; }
+
+    /* Component cards */
+    .comp-intro {
+      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px;
+      padding: .7rem 1.1rem; font-size: 12px; color: #666;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .comp-card {
+      background: #fff; border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
+      border: 1px solid #e5e7eb; overflow: hidden;
+    }
+    .comp-header {
+      display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem;
+      padding: .85rem 1.25rem; background: #fafafa; border-bottom: 1px solid #f0f0f0;
+    }
+    .comp-icon { font-size: 1rem; }
+    .comp-name { font-size: 13px; font-weight: 700; color: #111; }
+    .comp-name-zh { font-size: 11px; color: #999; }
+    .comp-pages { display: flex; flex-wrap: wrap; gap: .3rem; margin-left: auto; }
+    .comp-count { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+    .comp-count-b { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .comp-count-s { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+    .comp-issues-list { padding: .7rem 1.25rem; display: flex; flex-direction: column; gap: .4rem; }
+    .ci { display: flex; align-items: center; gap: .5rem; font-size: 12px; color: #444; }
+    .ci-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .ci-dot-b { background: #ef4444; }
+    .ci-dot-s { background: #f59e0b; }
+    .ci-ref { font-size: 10px; font-weight: 700; color: #bbb; min-width: 22px; }
+
+    /* Checklist */
+    .cl-card {
+      background: #fff; border-radius: 14px; padding: 1.5rem 1.75rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
+    }
+    .cl-card-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid #f0f0f0;
+    }
+    .cl-title { font-size: 15px; font-weight: 700; color: #111; margin-bottom: .25rem; }
+    .cl-subtitle { font-size: 12px; color: #888; max-width: 480px; line-height: 1.5; }
+    .cl-reset {
+      font-size: 12px; color: #999; background: transparent; border: 1px solid #e5e7eb;
+      border-radius: 8px; padding: .35rem .85rem; cursor: pointer; white-space: nowrap;
+    }
+    .cl-reset:hover { color: #ef4444; border-color: #fca5a5; }
+    .cl-items { display: flex; flex-direction: column; gap: .5rem; min-height: 60px; }
+    .cl-item {
+      display: flex; align-items: center; gap: .75rem;
+      padding: .7rem 1rem; border-radius: 10px;
+      border: 1px solid #e5e7eb; background: #fafafa; transition: all .15s;
+    }
+    .cl-item.is-done { background: #f0fdf4; border-color: #bbf7d0; }
+    .cl-item.is-done .cl-text { text-decoration: line-through; opacity: .6; }
+    .cl-item.is-na { background: #f5f5f5; border-color: #e5e7eb; }
+    .cl-item.is-na .cl-text { text-decoration: line-through; opacity: .45; }
+    .cl-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .cl-dot-block { background: #ef4444; }
+    .cl-dot-suggest { background: #f59e0b; }
+    .cl-text { flex: 1; font-size: 13px; color: #333; }
+    .cl-btns { display: flex; gap: .3rem; }
+    .cl-btn {
+      font-size: 11px; font-weight: 600; padding: .25rem .7rem; border-radius: 7px;
+      border: 1px solid; cursor: pointer; background: transparent; transition: all .15s;
+    }
+    .cl-check { color: #166534; border-color: #86efac; }
+    .cl-check:hover { background: #dcfce7; }
+    .cl-check.is-active { background: #166534; color: #fff; border-color: #166534; }
+    .cl-na { color: #777; border-color: #d1d5db; }
+    .cl-na:hover { background: #f3f4f6; }
+    .cl-na.is-active { background: #6b7280; color: #fff; border-color: #6b7280; }
+    .cl-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 1rem; padding-top: .75rem; border-top: 1px solid #f0f0f0;
+      font-size: 12px; color: #aaa;
+    }
+    #cl-stats { font-weight: 700; color: #555; }
+
+    .footer { text-align: center; font-size: 11px; color: #bbb; padding: .5rem; margin-top: .25rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header-card">
+    <div class="header-body">
+      <div class="header-kicker">Pass {{report_pass}} · {{report_pass_name}}</div>
+      <h1>{{report_target}}</h1>
+      <div class="header-meta">
+        <span>設計稿：{{report_target}}</span>
+        <span>審核者：AI 設計主管</span>
+        <span>日期：{{report_date}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT TAB BAR -->
+  <div class="rtab-bar">
+    <button class="rtab active" data-tab="report" onclick="switchRTab('report')">審核報告</button>
+    <button class="rtab" data-tab="checklist" onclick="switchRTab('checklist')">
+      我的清單<span class="cl-badge" id="cl-badge"></span>
+    </button>
+  </div>
+
+  <!-- TAB: 審核報告 -->
+  <div id="rtab-report" class="rtab-panel">
+
+    <div class="issues-card">
+      <div class="section-header">
+        <div class="section-title">審核議題</div>
+        <div class="section-meta">共 {{issues_total}} 項（🔴 Block ×{{block_count}} · 🟡 Suggest ×{{suggest_count}}）</div>
+      </div>
+      <table class="issues-table">
+        <thead><tr><th>#</th><th>議題類別</th><th>嚴重度</th><th>說明</th></tr></thead>
+        <tbody>
+          {{issues_tbody_html}}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="files-summary-bar">
+      <span class="sum-label">設計檔審核結果</span>
+      <div class="sum-chips">
+        <div class="chip chip-b"><span class="n">{{block_count}}</span> 🔴 Block</div>
+        <div class="chip chip-s"><span class="n">{{suggest_count}}</span> 🟡 Suggest</div>
+        <div class="chip chip-n"><span class="n">{{noted_count}}</span> 🟢 Noted</div>
+      </div>
+      <span class="conclusion {{conclusion_class}}">{{conclusion}}</span>
+      <div class="view-switch">
+        <button class="vsw active" data-view="page" onclick="switchView('page')">📄 頁面</button>
+        <button class="vsw" data-view="component" onclick="switchView('component')">🧩 元件</button>
+      </div>
+    </div>
+
+    <div id="view-page" class="view-panel">
+      {{files_html}}
+    </div>
+
+    <div id="view-component" class="view-panel hidden">
+      {{components_html}}
+    </div>
+
+    <div class="issues-card">
+      <div class="section-header">
+        <div class="section-title">Noted — 記錄存查</div>
+        <div class="section-meta">共 {{noted_count}} 項，無需立即處理</div>
+      </div>
+      <table class="issues-table">
+        <thead><tr><th>#</th><th>議題類別</th><th>嚴重度</th><th>說明</th></tr></thead>
+        <tbody>
+          {{noted_tbody_html}}
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- end #rtab-report -->
+
+  <!-- TAB: 我的清單 -->
+  <div id="rtab-checklist" class="rtab-panel hidden">
+    <div class="cl-card">
+      <div class="cl-card-header">
+        <div>
+          <div class="cl-title">我的待辦清單</div>
+          <div class="cl-subtitle">
+            勾選「已修正」記錄完成項目；點「不適用」可排除不打算處理的 AI 建議。<br>
+            原始審核報告不受影響，狀態儲存於瀏覽器本機。
+          </div>
+        </div>
+        <button class="cl-reset" onclick="resetChecklist()">重置全部</button>
+      </div>
+      <div class="cl-items" id="cl-items">
+        <div style="padding: 1rem; color: #aaa; font-size: 13px;">載入中...</div>
+      </div>
+      <div class="cl-footer">
+        <span id="cl-stats">—</span>
+        <span>狀態儲存在瀏覽器本機，關閉後仍保留</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">審核基準：design-system-tokens.json &nbsp;·&nbsp; 審核標準：WCAG 2.2 AA &nbsp;·&nbsp; 產出：design-review-report Skill v4</div>
+
+</div>
+
+<script>
+  function switchRTab(id) {
+    document.querySelectorAll(".rtab-panel").forEach(function(p) { p.classList.add("hidden"); });
+    document.getElementById("rtab-" + id).classList.remove("hidden");
+    document.querySelectorAll(".rtab").forEach(function(b) {
+      b.classList.toggle("active", b.dataset.tab === id);
+    });
+    if (id === "checklist") buildChecklist();
+  }
+
+  function switchView(view) {
+    document.querySelectorAll(".view-panel").forEach(function(p) { p.classList.add("hidden"); });
+    document.getElementById("view-" + view).classList.remove("hidden");
+    document.querySelectorAll(".vsw").forEach(function(b) {
+      b.classList.toggle("active", b.dataset.view === view);
+    });
+  }
+
+  var CL_KEY = "dr-checklist::" + document.title;
+
+  function getState() {
+    try { return JSON.parse(localStorage.getItem(CL_KEY)) || {}; }
+    catch(e) { return {}; }
+  }
+
+  function saveState(s) { localStorage.setItem(CL_KEY, JSON.stringify(s)); }
+
+  function updateBadge() {
+    var state = getState();
+    var rows = document.querySelectorAll("tr[data-id]");
+    var pending = 0;
+    rows.forEach(function(r) {
+      if ((state[r.dataset.id] || "pending") === "pending") pending++;
+    });
+    var badge = document.getElementById("cl-badge");
+    if (badge) {
+      badge.textContent = pending > 0 ? pending : "";
+      badge.style.display = pending > 0 ? "inline-flex" : "none";
+    }
+  }
+
+  function buildChecklist() {
+    var state = getState();
+    var rows = document.querySelectorAll("tr[data-id]");
+    var container = document.getElementById("cl-items");
+    if (!container) return;
+    container.innerHTML = "";
+    var total = rows.length;
+    var done = 0;
+    rows.forEach(function(row) {
+      var id = row.dataset.id;
+      var sev = row.dataset.sev;
+      var title = row.dataset.title;
+      var s = state[id] || "pending";
+      if (s === "done") done++;
+      var div = document.createElement("div");
+      div.className = "cl-item" + (s !== "pending" ? " is-" + s : "");
+      var dotClass = sev === "block" ? "cl-dot-block" : "cl-dot-suggest";
+      var checkActive = s === "done" ? " is-active" : "";
+      var naActive = s === "na" ? " is-active" : "";
+      div.innerHTML =
+        "<span class=\"cl-dot " + dotClass + "\"></span>" +
+        "<span class=\"cl-text\">" + title + "</span>" +
+        "<div class=\"cl-btns\">" +
+          "<button class=\"cl-btn cl-check" + checkActive + "\" onclick=\"toggleState('" + id + "', 'done')\">✓ 已修正</button>" +
+          "<button class=\"cl-btn cl-na" + naActive + "\" onclick=\"toggleState('" + id + "', 'na')\">✗ 不適用</button>" +
+        "</div>";
+      container.appendChild(div);
+    });
+    var stats = document.getElementById("cl-stats");
+    if (stats) stats.textContent = done + " / " + total + " 已完成";
+  }
+
+  function toggleState(id, newState) {
+    var state = getState();
+    state[id] = (state[id] === newState) ? "pending" : newState;
+    saveState(state);
+    buildChecklist();
+    updateBadge();
+  }
+
+  function resetChecklist() {
+    if (confirm("確定要重置所有勾選狀態嗎？")) {
+      localStorage.removeItem(CL_KEY);
+      buildChecklist();
+      updateBadge();
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function() { updateBadge(); });
+</script>
+</body>
+</html>

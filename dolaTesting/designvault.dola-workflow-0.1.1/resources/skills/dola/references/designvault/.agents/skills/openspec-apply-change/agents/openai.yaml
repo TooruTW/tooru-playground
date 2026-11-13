@@ -1,0 +1,7 @@
+interface:
+  display_name: "openspec-apply-change"
+  short_description: "實作 OpenSpec 變更中的 tasks"
+  default_prompt: "使用 $openspec-apply-change 實作目前的 OpenSpec 變更。"
+
+policy:
+  allow_implicit_invocation: true

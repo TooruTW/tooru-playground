@@ -1,0 +1,7 @@
+interface:
+  display_name: "ux-docs"
+  short_description: "讀取設計 artifacts，產出開發者可用的 UX 文件"
+  default_prompt: "使用 $ux-docs 產出 UX 文件。"
+
+policy:
+  allow_implicit_invocation: true

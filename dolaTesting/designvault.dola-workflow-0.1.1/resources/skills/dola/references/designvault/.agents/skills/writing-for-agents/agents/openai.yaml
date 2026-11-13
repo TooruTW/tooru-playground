@@ -1,0 +1,7 @@
+interface:
+  display_name: "writing-for-agents"
+  short_description: "檢查給 agent 的 description 與指向句是否清楚有效"
+  default_prompt: "使用 $writing-for-agents 檢查這份 agent 文件的措辭。"
+
+policy:
+  allow_implicit_invocation: true

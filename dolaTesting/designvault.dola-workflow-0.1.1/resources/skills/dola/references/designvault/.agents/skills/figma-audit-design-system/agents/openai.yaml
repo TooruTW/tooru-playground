@@ -1,0 +1,7 @@
+interface:
+  display_name: "figma-audit-design-system"
+  short_description: "稽核並整理既有 Figma 設計系統"
+  default_prompt: "使用 $figma-audit-design-system 執行 Figma 設計系統稽核工作流。"
+
+policy:
+  allow_implicit_invocation: true

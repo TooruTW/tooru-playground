@@ -1,0 +1,271 @@
+/**
+ * PrimeVue 全域自定義樣式
+ *
+ * tooltip-count-text: 白色 tooltip 偽元素箭頭（取代原生 border-trick arrow）
+ */
+
+/* === Tooltip 自訂樣式 === */
+.tooltip-count-text {
+  position: relative;
+}
+
+.tooltip-count-text::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+}
+
+/* top：tooltip 在上方，箭頭在文字框底部朝下 */
+.p-tooltip-top .tooltip-count-text::after {
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* bottom：tooltip 在下方，箭頭在文字框頂部朝上 */
+.p-tooltip-bottom .tooltip-count-text::after {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* left：tooltip 在左方，箭頭在文字框右側朝右 */
+.p-tooltip-left .tooltip-count-text::after {
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* right：tooltip 在右方，箭頭在文字框左側朝左 */
+.p-tooltip-right .tooltip-count-text::after {
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/**
+ * 注意：
+ * - 主題顏色已在 src/config/primePreset.js 定義
+ * - 此檔案僅覆蓋無法透過 preset 設定的樣式
+ * - 使用 PrimeVue CSS 變數：var(--p-primary-color) 等
+ */
+
+/* === 按鈕樣式 === */
+.p-button .pi-pen-to-square {
+  font-weight: 600;
+  color: var(--p-surface-500) !important;
+}
+
+/* === 輸入框樣式 === */
+/* 表單行樣式 */
+.p-dropdown,
+.p-inputtext,
+.p-multiselect {
+  margin-bottom: 0 !important;
+  margin-left: 0 !important;
+}
+.p-select-label,
+.p-treeselect-label {
+  display: flex !important;
+  align-items: center !important;
+}
+.p-treeselect-label {
+  height: 100%;
+}
+
+/* 搜尋區域對齊 */
+.search-section {
+  align-items: flex-end;
+}
+
+/* === 標籤樣式 === */
+.p-float-label label,
+.p-inputtext label,
+.p-dropdown label {
+  text-transform: none !important;
+}
+
+/* === 資料表格樣式 === */
+
+/* 表頭文字換行 */
+.p-datatable th {
+  white-space: pre-wrap;
+  text-transform: none !important;
+}
+
+/* === 卡片樣式 === */
+.p-card {
+  border-radius: 0;
+}
+
+/* 移除特定卡片陰影 */
+.custom-modal .p-card .p-card-content,
+.p-card.card {
+  box-shadow: none;
+}
+
+.p-card.card {
+  padding: 0.5rem;
+}
+
+/* 卡片標題樣式 */
+.p-card .p-card-title {
+  font-size: 1.25rem !important;
+  font-weight: 700;
+  color: var(--p-surface-500);
+  text-transform: none !important;
+}
+
+/* 區域容器標題 */
+.p-card.area-container2 .card-title-custom {
+  background-color: var(--p-primary-color);
+  color: white;
+  padding: 1rem;
+  border-bottom: 1px solid #ccc;
+  border-left: 5px solid gray;
+  border-radius: 0;
+  margin-bottom: 20px;
+}
+
+/* 段落標題 */
+.p-card.area-container2 .section-title {
+  color: white;
+  padding: 1rem;
+  border-bottom: 1px solid #ccc;
+  border-left: 5px solid gray;
+  margin-bottom: 20px;
+  border-radius: 0;
+}
+
+/* === 對話框（Modal）樣式 === */
+/* 對話框標題 */
+.p-dialog .p-dialog-title {
+  font-size: 1.5rem !important;
+  font-weight: 800;
+  margin-bottom: 0 !important;
+  color: var(--p-primary-color) !important;
+  text-transform: none !important;
+}
+
+/* 對話框中的輸入標籤 */
+.p-dialog .p-float-label label,
+.p-dialog .field-label,
+.p-dialog .ui-form-label {
+  color: var(--basic-black) !important;
+  font-weight: 600 !important;
+}
+
+/* 搜尋面板標籤 */
+.search-panel label {
+  color: var(--p-surface-500);
+}
+
+/* === 提示框樣式 === */
+.p-message .p-message-text {
+  font-weight: 600;
+}
+
+/* === Tabs 標籤頁樣式 === */
+.p-tabs {
+  overflow: visible;
+  display: flex;
+}
+
+.p-tablist {
+  border-radius: var(--p-border-radius-medium);
+  overflow: hidden;
+  height: fit-content;
+  align-items: stretch;
+  padding: 0;
+}
+
+/* Tabs 元件包裝層 */
+.custom-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* 隱藏預設的滑動指示器 */
+.p-tabs .p-tablist-nav-container,
+.p-tabs .p-tablist-tab-active-bar {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+}
+
+/* === Toast 通知樣式 === */
+.p-toast {
+  z-index: 10001 !important;
+}
+
+/* === 必填符號樣式 === */
+.p-float-label.require label::before,
+.require label::before,
+[required] label::before {
+  content: "* ";
+  color: var(--p-danger-500);
+}
+
+/* === Popover 陰影效果 === */
+.p-popover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* === 字體大小（跟隨 html font-size） === */
+.p-datatable .p-datatable-thead > tr > th,
+.p-datatable .p-datatable-tbody > tr > td:not(.statistic-cell, .total-cell, .custom-cell),
+.p-inputtext,
+.p-select,
+.p-checkbox-label,
+.p-radiobutton-label,
+.ui-form-label {
+  font-size: 1rem !important;
+}
+
+/* === RocDatePicker 民國年顯示 === */
+.p-datepicker-year[data-roc-year] {
+  font-size: 0 !important;
+  line-height: 1;
+  color: transparent !important;
+}
+
+.p-datepicker-year[data-roc-year]::after {
+  content: attr(data-roc-year);
+  font-size: 1rem;
+  color: var(--p-datepicker-date-color, #334155);
+}
+
+.p-datepicker-year-selected[data-roc-year]::after {
+  color: var(--p-datepicker-date-selected-color, #fff) !important;
+}
+
+.p-datepicker-select-year[data-roc-year] {
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+.p-datepicker-select-year[data-roc-year]::after {
+  content: attr(data-roc-year);
+  font-size: 1rem;
+  color: var(--p-text-color);
+}
+
+/* === Paginator 樣式 === */
+.p-paginator-content > .p-select > .p-select-label {
+  font-size: 14px;
+  padding: 4px 10px;
+  line-height: 1.5;
+}
+
+/* checkbox */
+.p-checkbox .p-checkbox-icon path {
+  stroke: currentColor;
+  stroke-width: 2px; /* 調整這個數值來控制粗細 */
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}

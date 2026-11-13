@@ -1,0 +1,38 @@
+source:
+  repo: "https://github.com/DopplerKuo/a11y-tw-audit-skill"
+  version: "1.0.0"
+  lastUpdated: "2026-03-27"
+  commitHash: "b68999b"
+
+updateStrategy: "manual"
+checkInterval: "monthly"
+notifyChannel: "slack"
+
+changelog:
+  - version: "1.0.0"
+    date: "2026-03-27"
+    source: "Initial import from DopplerKuo/a11y-tw-audit-skill"
+    notes: |
+      - 60 項檢查清單：WCAG 2.2 AA 55 項 + 台灣在地規範 5 項
+      - 靜態分析 + Playwright runtime 雙軌驗證
+      - 結構化報告、三級修復分類
+      - 台灣規範專區
+
+compatibility:
+  - openspec: "spec-driven >= 1.0"
+  - claude-code: ">= 2024.12"
+  - github-copilot: ">= 1.0"
+
+knownLimitations:
+  - 自動化工具只能涵蓋約 30% 的 WCAG 準則
+  - 無法自動化螢幕閱讀器測試（NVDA、VoiceOver）
+  - 無法進行真人使用者測試
+  - 無法進行專業無障礙稽核
+
+dependencies:
+  - node: ">= 18"
+  - playwright: "^1.40"
+  - axe-core: "4.x"
+
+status: "active"
+maintainer: "@Anonymous"

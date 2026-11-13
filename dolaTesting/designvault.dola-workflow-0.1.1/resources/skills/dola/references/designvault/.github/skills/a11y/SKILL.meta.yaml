@@ -1,0 +1,18 @@
+name: a11y
+version: 1.1.0
+type: review
+category: [a11y, wcag]
+description: 網站無障礙規範 115.05（依 WCAG 2.2）＋ TW-01～TW-06 掃描、修復與 gate 簽核（Allow/Block/Defer）。交付前檢查用 gate 模式。
+
+dependencies: [design-rules]
+has_checklist: true
+has_templates: false
+has_reports: true
+has_examples: true
+has_config: false
+
+languages: [zh-TW, en]
+last_updated: "2026-11-04"
+maintainer: [Anonymous]
+
+related_skills: [design-rules, defensive-design, scan, review, a11y-landmarks, a11y-website-audit]

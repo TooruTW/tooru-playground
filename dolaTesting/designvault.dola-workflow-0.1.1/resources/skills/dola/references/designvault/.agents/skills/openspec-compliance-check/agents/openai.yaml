@@ -1,0 +1,7 @@
+interface:
+  display_name: "openspec-compliance-check"
+  short_description: "比對實作與已接受的 OpenSpec artifact"
+  default_prompt: "使用 $openspec-compliance-check 比對實作與已接受的 OpenSpec artifact。"
+
+policy:
+  allow_implicit_invocation: true

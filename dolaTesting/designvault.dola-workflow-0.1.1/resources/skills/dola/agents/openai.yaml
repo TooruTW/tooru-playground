@@ -1,0 +1,6 @@
+interface:
+  display_name: "dola"
+  short_description: "使用 Dola 調度 DesignVault 工作流程"
+  default_prompt: "使用 $dola 處理我的設計或開發需求。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "knowledge-loop"
+  short_description: "持續搜尋直到每個決策都有 Fact 或 Assumption citation"
+  default_prompt: "使用 $knowledge-loop 執行知識迴圈工作流。"
+
+policy:
+  allow_implicit_invocation: true

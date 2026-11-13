@@ -1,0 +1,7 @@
+interface:
+  display_name: "primevue-theme-inspector"
+  short_description: "查詢 PrimeVue 官方主題的元件 design token"
+  default_prompt: "使用 $primevue-theme-inspector 檢查 PrimeVue 主題 token。"
+
+policy:
+  allow_implicit_invocation: true

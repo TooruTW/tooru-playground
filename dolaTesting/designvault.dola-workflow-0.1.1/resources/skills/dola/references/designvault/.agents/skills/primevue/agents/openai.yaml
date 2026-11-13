@@ -1,0 +1,7 @@
+interface:
+  display_name: "primevue"
+  short_description: "提供 PrimeVue 元件查詢、主題 preset 與設計系統工作流"
+  default_prompt: "使用 $primevue 執行 PrimeVue 工作流。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+1. **需要極少的注意力（Require minimal attention）**：不強求使用者隨時分心處理。 [[1](https://www.calmtech.institute/calm-tech-principles)]
+2. **利用周邊感知（Utilize the periphery）**：透過光線、音效、微震動或環境線索傳達資訊，而非不斷跳出語音或彈窗干擾。 [[1](https://en.wikipedia.org/wiki/Calm_technology), [2](https://calmtech.com/)]
+3. **資訊傳達不一定要說話（Communicate without necessarily speaking）**：善用環境暗示、狀態燈或微互動（例如煮水器的笛聲、辦公室的毛玻璃窗）。 [[1](https://calmtech.com/)]
+4. **擴展人與科技的能力（Amplify capabilities）**：科技是用來輔助人類專注於當下的生活與工作，而不是讓機器把人變成奴隸。 [[1](https://www.youtube.com/watch?v=3uv6-QfTBp4), [2](https://www.calmtech.institute/calm-tech-principles)]
+5. **即使故障也能運作（Function effectively during failure）**：系統斷線或出錯時，不應用刺耳的錯誤訊息造成恐慌。 [[1](https://www.calmtech.institute/calm-tech-principles), [2](https://calmtech.com/)]
+6. **使用剛好足夠的技術（Use the minimum amount of technology needed）**：不為了炫技而堆疊過度複雜的互動。 [[1](https://www.calmtech.institute/calm-tech-principles)]
+7. **尊重現有社會規範（Respect existing social norms）**：科技行為不應打擾公共禮儀或讓人感到尷尬。 [[1](https://www.calmtech.institute/calm-tech-principles)]

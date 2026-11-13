@@ -1,0 +1,7 @@
+interface:
+  display_name: "grilling"
+  short_description: "逐題訪談計畫、決策或設計直到形成共識"
+  default_prompt: "使用 $grilling 執行深度訪談工作流。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,45 @@
+{
+    "name": "@designvault/a11y-website-audit",
+    "version": "3.4.0",
+    "description": "依《網站無障礙規範》115.05（WCAG 2.2）掃描網站，產出含台灣檢測碼的無障礙審查報告",
+    "main": "scan/index.js",
+    "bin": {
+        "a11y-website-audit": "./bin/a11y-website-audit.js",
+        "a11y-evidence": "./bin/a11y-evidence.js"
+    },
+    "type": "module",
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "test": "node --test tests/*.test.js",
+        "lint": "eslint scan tests bin",
+        "audit": "node scan/index.js",
+        "start": "node bin/a11y-website-audit.js",
+        "evidence": "node bin/a11y-evidence.js"
+    },
+    "keywords": [
+        "accessibility",
+        "a11y",
+        "wcag",
+        "audit",
+        "taiwan",
+        "website-scanner"
+    ],
+    "author": "DesignVault Team",
+    "license": "MIT",
+    "dependencies": {
+        "axe-core": "^4.14.0",
+        "playwright": "^1.64.1"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.13.0",
+        "globals": "^17.13.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Anonymous/DesignVault.git",
+        "directory": "skills/a11y-website-audit"
+    }
+}

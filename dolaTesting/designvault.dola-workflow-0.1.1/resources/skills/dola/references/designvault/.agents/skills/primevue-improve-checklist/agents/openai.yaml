@@ -1,0 +1,7 @@
+interface:
+  display_name: "primevue-improve-checklist"
+  short_description: "記錄 PrimeVue 待改善項目與技術債清單"
+  default_prompt: "使用 $primevue-improve-checklist 執行 PrimeVue 改善清單工作流。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "openspec-gap-audit"
+  short_description: "稽核實作與 OpenSpec 規格之間的落差"
+  default_prompt: "使用 $openspec-gap-audit 稽核目前 OpenSpec 規格涵蓋的實作落差。"
+
+policy:
+  allow_implicit_invocation: true

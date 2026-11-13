@@ -1,0 +1,7 @@
+interface:
+  display_name: "figma-extract-design-system"
+  short_description: "從既有 Figma 畫面萃取並建立可重用設計系統"
+  default_prompt: "使用 $figma-extract-design-system 執行 Figma 設計系統萃取工作流。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,62 @@
+{
+    "description": "Impact + WCAG Level → Priority Mapping Matrix",
+    "matrix": {
+        "critical": {
+            "level_A": "Critical",
+            "level_AA": "Critical",
+            "level_AAA": "Critical"
+        },
+        "serious": {
+            "level_A": "Critical",
+            "level_AA": "Moderate",
+            "level_AAA": "Serious"
+        },
+        "moderate": {
+            "level_A": "Moderate",
+            "level_AA": "Moderate",
+            "level_AAA": "Moderate"
+        },
+        "minor": {
+            "level_A": "Minor",
+            "level_AA": "Minor",
+            "level_AAA": "Minor"
+        }
+    },
+    "slaMapping": {
+        "Critical": {
+            "sla": "24h",
+            "color": "🔴",
+            "description": "阻擋性缺陷，必須立即修復"
+        },
+        "Moderate": {
+            "sla": "72h",
+            "color": "🟡",
+            "description": "中等問題，應在三天內修復；可使用 Defer 機制先合併"
+        },
+        "Minor": {
+            "sla": "無限",
+            "color": "🟢",
+            "description": "輕微問題，建議納入下一迴圈或 backlog"
+        }
+    },
+    "levelFilter": {
+        "A": {
+            "block_critical": true,
+            "block_moderate": false,
+            "block_minor": false,
+            "description": "只有 Critical 會阻擋合併；Moderate 和 Minor 降級為 Low"
+        },
+        "AA": {
+            "block_critical": true,
+            "block_moderate": false,
+            "block_minor": false,
+            "description": "Critical 和 Moderate 依正常優先度；Minor 不阻擋"
+        },
+        "AAA": {
+            "block_critical": true,
+            "block_moderate": true,
+            "block_minor": false,
+            "description": "Critical 和 Serious 阻擋；Minor 不阻擋"
+        }
+    }
+}

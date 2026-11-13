@@ -1,0 +1,7 @@
+interface:
+  display_name: "openspec-backfill"
+  short_description: "回填缺少的 OpenSpec artifact 或 baseline spec"
+  default_prompt: "使用 $openspec-backfill 將此變更或既有系統補回 OpenSpec 規格。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "tailwind-arbitrary-values"
+  short_description: "判斷 Tailwind arbitrary value 該替換、建 token 或保留"
+  default_prompt: "使用 $tailwind-arbitrary-values 執行 Tailwind 任意值稽核。"
+
+policy:
+  allow_implicit_invocation: true

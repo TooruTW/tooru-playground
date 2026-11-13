@@ -1,0 +1,7 @@
+interface:
+  display_name: "a11y-landmarks"
+  short_description: "注入 WCAG 2.2 AA 定位點、語意 landmark 與 accesskey"
+  default_prompt: "使用 $a11y-landmarks 執行無障礙定位點工作流。"
+
+policy:
+  allow_implicit_invocation: true
