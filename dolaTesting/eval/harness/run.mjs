@@ -1,41 +1,81 @@
-// 用法：node harness/run.mjs <caseId> <arm> [次數=1]
-// 每次：全新複製 fixture → git init → 全新設定目錄 → 執行 → check.js → result.json
+// 用法：node harness/run.mjs <caseId> <arm> [次數=case.json 的 reps] [--keep]
+// 每次：全新 work/ 與 config/ → 開容器 → 多輪執行（dola 發問就送 answers.md）→ 刪容器 → 主機上跑 check.js → result.json
+// --keep：跑完不刪容器，可以 docker exec -it <名稱> bash 進去看現場
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { EVAL_ROOT, RUNS_ROOT, buildConfig, runClaude, parseTranscript } from './lib.mjs';
+import {
+  EVAL_ROOT, RUNS_ROOT, prepareRun, startContainer, removeContainer, claudeVersion,
+  execClaude, parseEvents, parseTranscript, sumResults, looksLikeQuestion, quotaSnapshot, rateLimitBlock,
+} from './lib.mjs';
 
-const [caseId, arm, reps = '1'] = process.argv.slice(2);
-if (!caseId || !arm) { console.error('用法：node harness/run.mjs <caseId> <arm> [次數]'); process.exit(1); }
+const fmt = (sec) => new Date(sec * 1000).toLocaleString('zh-TW', { hour12: false });
+
+const args = process.argv.slice(2);
+const keep = args.includes('--keep');
+const [caseId, arm, repsArg] = args.filter((a) => !a.startsWith('--'));
+if (!caseId || !arm) { console.error('用法：node harness/run.mjs <caseId> <arm> [次數] [--keep]'); process.exit(1); }
 
 const caseDir = path.join(EVAL_ROOT, 'cases', caseId);
 const spec = JSON.parse(fs.readFileSync(path.join(caseDir, 'case.json'), 'utf8'));
-const prompt = fs.readFileSync(path.join(caseDir, 'task.md'), 'utf8').trim();
+const task = fs.readFileSync(path.join(caseDir, 'task.md'), 'utf8').trim();
+const answersFile = path.join(caseDir, 'answers.md');
+const answers = fs.existsSync(answersFile) ? fs.readFileSync(answersFile, 'utf8').trim() : null;
+const reps = Number(repsArg ?? spec.reps ?? 1);
 
-for (let i = 0; i < Number(reps); i++) {
+for (let i = 0; i < reps; i++) {
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   const runDir = path.join(RUNS_ROOT, caseId, arm, stamp);
-  const work = path.join(runDir, 'work');
-  const configDir = path.join(runDir, 'config');
+  const { work, config, armSpec } = prepareRun(path.join(caseDir, 'fixture'), arm, runDir);
+  const transcriptPath = path.join(runDir, 'transcript.jsonl');
+  const name = `dola-eval-${caseId}-${arm}-${stamp}`.toLowerCase().replace(/[^a-z0-9_.-]/g, '-');
 
-  fs.cpSync(path.join(caseDir, 'fixture'), work, { recursive: true });
-  // fixture 先 commit 成基準點，事後用 git diff 就能看出 agent 改了什麼
-  execFileSync('git', ['init', '-q'], { cwd: work });
-  execFileSync('git', ['add', '-A'], { cwd: work });
-  execFileSync('git', ['-c', 'user.name=eval', '-c', 'user.email=eval@local', 'commit', '-q', '--allow-empty', '-m', 'fixture'], { cwd: work });
-  const armSpec = buildConfig(arm, configDir);
-
-  // 有 dola 的組別可以在 prompt 前加觸發詞（arm.json 的 promptPrefix），讓兩組任務本體完全相同。
-  const fullPrompt = (armSpec.promptPrefix ?? '') + prompt;
   console.log(`▶ ${caseId} / ${arm} #${i + 1} → ${runDir}`);
-  const proc = await runClaude({
-    cwd: work, configDir, prompt: fullPrompt,
-    model: spec.model ?? 'sonnet', maxTurns: spec.maxTurns ?? 60,
-    timeoutMs: (spec.timeoutMin ?? 30) * 60_000,
-    transcriptPath: path.join(runDir, 'transcript.jsonl'),
-  });
-  fs.writeFileSync(path.join(runDir, 'stderr.txt'), proc.stderr);
+  startContainer(name, { work, config });
+  const cliVersion = claudeVersion(name);
 
+  // 第 1 輪送題目；之後只要看起來在發問，就用同一個 session 送 answers.md
+  const deadline = Date.now() + (spec.timeoutMin ?? 30) * 60_000;
+  const turns = [];
+  let prompt = (armSpec.promptPrefix ?? '') + task;
+  let sessionId = null;
+  let stderr = '';
+  let replies = 0;
+  let blocked = null;
+  while (true) {
+    const before = fs.existsSync(transcriptPath) ? fs.readFileSync(transcriptPath, 'utf8').split('\n').length : 0;
+    const proc = await execClaude(name, {
+      prompt, resume: sessionId, model: spec.model, maxTurns: spec.maxTurns ?? 60,
+      timeoutMs: Math.max(deadline - Date.now(), 1), transcriptPath,
+    });
+    stderr += proc.stderr;
+    const ev = parseEvents(fs.readFileSync(transcriptPath, 'utf8').split('\n').slice(Math.max(before - 1, 0)));
+    const r = ev.results.at(-1);
+    sessionId = r?.session_id ?? ev.inits.at(-1)?.session_id ?? sessionId;
+    blocked = rateLimitBlock(ev);
+    const asked = !blocked && !!r && !r.is_error && looksLikeQuestion(work, r.result);
+    const quota = quotaSnapshot(ev.rateLimits.at(-1));
+    turns.push({ exitCode: proc.code, timedOut: proc.timedOut, stopReason: r?.subtype, isError: !!r?.is_error, asked, quota });
+    const q = quota ? Object.entries(quota).map(([k, v]) => `${k}=${Math.round((v.utilization ?? 0) * 100)}%`).join(' ') : '';
+    console.log(`  輪 ${turns.length}：${blocked ? `被額度擋下（${blocked.window}）` : (r?.subtype ?? '無結果')}${asked ? '（發問）' : ''}  ${q}`);
+    if (blocked || proc.timedOut || !r || !asked || !answers || replies >= (spec.maxUserReplies ?? 0)) break;
+    prompt = answers;
+    replies++;
+  }
+  fs.writeFileSync(path.join(runDir, 'stderr.txt'), stderr);
+  if (keep && !blocked) console.log(`  容器保留：docker exec -it ${name} bash`);
+  else removeContainer(name);
+
+  // 被額度擋下：這次不算失敗，標記作廢並停止整批，等額度重置後再手動補跑
+  if (blocked) {
+    fs.writeFileSync(path.join(runDir, 'result.json'), JSON.stringify({ case: caseId, arm, run: stamp, discarded: true, rateLimited: blocked, turns }, null, 2));
+    const left = reps - i;
+    console.error(`\n✋ 額度用完（${blocked.window}），已暫停。${blocked.resetsAt ? `預計 ${fmt(blocked.resetsAt)} 重置。` : ''}`);
+    console.error(`   已完成 ${i}/${reps} 次，這次作廢不計。之後再測：node harness/run.mjs ${caseId} ${arm} ${left}`);
+    process.exit(2);
+  }
+
+  // 評分在主機上做：check.js 不進容器，agent 看不到
   let check;
   try {
     check = JSON.parse(execFileSync('node', [path.join(caseDir, 'check.js'), work], { encoding: 'utf8' }));
@@ -43,22 +83,27 @@ for (let i = 0; i < Number(reps); i++) {
     check = { pass: false, error: String(e.stdout || e.message) };
   }
 
-  const t = parseTranscript(path.join(runDir, 'transcript.jsonl'));
-  const r = t.result ?? {};
+  const t = parseTranscript(transcriptPath);
+  const last = t.results.at(-1) ?? {};
+  const init = t.inits[0];
   const result = {
-    case: caseId, arm, run: stamp, model: t.init?.model,
-    pass: !!check.pass, checks: check.checks ?? [], checkError: check.error,
-    exitCode: proc.code, timedOut: proc.timedOut, isError: !!r.is_error, stopReason: r.subtype,
-    durationMs: r.duration_ms ?? proc.wallMs, numTurns: r.num_turns, costUsd: r.total_cost_usd,
-    usage: r.usage, toolCalls: t.toolCalls, toolErrors: t.toolErrors,
+    case: caseId, arm, run: stamp, model: init?.model, cliVersion,
+    pass: !!check.pass, score: check.score, checks: check.checks ?? [], checkError: check.error,
+    userReplies: replies, turns,
+    timedOut: turns.some((x) => x.timedOut), isError: !!last.is_error, stopReason: last.subtype,
+    ...sumResults(t.results),
+    // 訂閱額度：開始與結束時各視窗的使用率，相減約等於這次用掉多少
+    quota: { start: quotaSnapshot(t.rateLimits[0]), end: quotaSnapshot(t.rateLimits.at(-1)) },
+    toolCalls: t.toolCalls, toolErrors: t.toolErrors, webCalls: t.webCalls,
     skillReads: t.skillReads, skillInvocations: t.skillInvocations,
     // 隔離稽核：有任何非預期的東西載入就標記，該次結果不採計
     isolation: {
-      mcpServers: t.init?.mcp_servers ?? null,
-      skills: t.init?.skills ?? null,
-      plugins: (t.init?.plugins ?? []).map((p) => p.source),
+      mcpServers: init?.mcp_servers ?? null,
+      skills: init?.skills ?? null,
+      plugins: (init?.plugins ?? []).map((p) => p.source),
     },
   };
   fs.writeFileSync(path.join(runDir, 'result.json'), JSON.stringify(result, null, 2));
-  console.log(`  pass=${result.pass} turns=${result.numTurns} cost=$${result.costUsd?.toFixed(3)} toolErrors=${result.toolErrors}`);
+  const used = (w) => { const s = result.quota.start?.[w]?.utilization, e = result.quota.end?.[w]?.utilization; return s != null && e != null ? `${w}+${Math.round((e - s) * 100)}%` : ''; };
+  console.log(`  pass=${result.pass} 回答=${replies} 輪數=${result.numTurns} token(out)=${result.usage.output_tokens ?? '?'} 工具錯誤=${result.toolErrors} 額度 ${used('five_hour')} ${used('seven_day')}`);
 }

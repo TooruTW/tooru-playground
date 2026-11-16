@@ -55,6 +55,22 @@ Docker 容器（用完即丟）
 
 容器只看得到掛進去的資料夾，image 固定也讓結果可以重現。
 
+### 容器設計決定（2026-11-16）
+
+| 項目 | 決定 | 理由 |
+|---|---|---|
+| image | `docker/Dockerfile`：node:22-slim（Debian Linux）＋ git、python3；claude CLI 寫死 `2.1.325`，關閉自動更新；以 `node` 使用者執行 | 版本固定才能比較；用 root 執行時 claude 會拒絕 bypassPermissions |
+| 生命週期 | 一次執行開一個容器，待命後每一輪用 `docker exec` 執行，結束後刪除 | `--resume` 多輪自然可用，各次執行彼此獨立 |
+| 掛載 | 只掛 `work/`、`config/`；`check.js`、`golden/`、`answers.md` 不進容器 | 避免 agent 看到答案 |
+| 評分 | 在主機上跑 `check.js` 讀 `work/` | check 不必進容器，沿用主機的 node_modules |
+| token | `-e CLAUDE_CODE_OAUTH_TOKEN`，不寫值，由 harness 的環境變數帶入 | token 不出現在指令列或任何檔案 |
+| 網路 | 開放；WebFetch／WebSearch 呼叫次數記成指標 | 跟真實使用情況一致，兩組條件相同 |
+| model | `case.json` 寫死完整 ID，不用別名 | 跨週比較或補跑時結果才能直接比 |
+| 發問偵測 | 規則判斷：這一輪 `work/` 沒有變動，且最後一則訊息是問句，就送出 `answers.md`，最多 `maxUserReplies` 次 | 先求簡單；用除錯模式看過 dola 實際的問法後再調整 |
+| 資源限制 | `--memory 4g --cpus 2 --pids-limit 512 --cap-drop ALL --security-opt no-new-privileges` | 防止失控程序拖垮主機 |
+
+已知限制：容器是 Linux，套件中少數 Windows 專用內容（`bootstrap-windows.ps1`，以及 playwright-cli、quick-tunnel 等的 PowerShell 說明）可能失敗。這些大多屬於 B／C／X 層，不在第一批範圍。
+
 ## 汙染來源與對策
 
 以下是 2026-11-13 在本機實測的結果。
@@ -136,10 +152,12 @@ dola 裝在設定目錄（使用者層級），不放在 `work/.claude/`，這�
 
 - [ ] 取得 token 並存成 `DOLA_EVAL_OAUTH_TOKEN`（README 步驟 1～3）
 - [ ] 啟動 Docker Desktop
-- [ ] 寫 Dockerfile，把 `harness/lib.mjs` 的 `runClaude` 從本機程序改成 `docker run`
-- [ ] 建 `arms/baseline`、`arms/dola` 的 `arm.json` 與 `settings.json`
-- [ ] harness 支援多輪：dola 會先停下來確認目標（見 catalog.md 發現 1），偵測到提問時用 `--resume` 送出案例的 `answers.md`；同時拿掉 `--no-session-persistence`
-- [ ] 做一個 `_smoke` 案例，驗證整條流程
+- [ ] 建置 image（README「一次性設定：Docker」步驟 3）
+- [x] 寫 Dockerfile，harness 改成 Docker 版（2026-11-16）
+- [x] 建 `arms/baseline`、`arms/dola` 的 `arm.json` 與 `settings.json`
+- [x] harness 支援多輪：偵測到 dola 發問就用 `--resume` 送出 `answers.md`；已拿掉 `--no-session-persistence`
+- [x] 做 `_smoke` 案例（check 已用空 fixture 與正解驗證）
 - [ ] 在容器內跑 `probe.mjs`，五項全部通過
+- [ ] 跑 `_smoke` 兩組，確認多輪、指標、評分整條流程
 
-> 目前 `harness/` 的三支腳本是本機程序版，尚未實際執行過；case 格式、check、transcript 解析和隔離檢查可以沿用到 Docker 版。
+> harness 中不需要 Docker 的部分（建立執行資料夾、發問偵測、transcript 解析與多輪加總）已用假資料測過；跟 Docker 和 claude 實際互動的部分尚未執行過。

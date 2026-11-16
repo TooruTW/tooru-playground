@@ -1,0 +1,10 @@
+{
+  "id": "_smoke",
+  "skill": null,
+  "domain": "流程驗證",
+  "model": "claude-sonnet-5-5",
+  "maxTurns": 15,
+  "timeoutMin": 10,
+  "maxUserReplies": 2,
+  "reps": 1
+}
