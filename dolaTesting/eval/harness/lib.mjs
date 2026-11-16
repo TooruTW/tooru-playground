@@ -111,15 +111,43 @@ export function parseEvents(lines) {
       if (c.type === 'tool_use') {
         m.toolCalls++;
         if (c.name === 'WebFetch' || c.name === 'WebSearch') m.webCalls++;
-        const p = c.input?.file_path ?? c.input?.path ?? '';
-        // 保留 /config/skills/ 之後的完整路徑，才分得出 dola 本體與 references 裡的子 skill（例如 dola/references/designvault/.agents/skills/a11y-landmarks/SKILL.md）
-        if (/SKILL(-DETAIL)?\.md$/i.test(p)) m.skillReads.push(p.replace(/\\/g, '/').replace(/^.*?\/config\/skills\//, ''));
+        // 讀 skill 的方式不只 Read：agent 常用 Bash（cat $V/a11y-landmarks/SKILL.md）或 Grep。
+        // 所以掃整個工具輸入，抓所有「<skill 名稱>/SKILL.md」或「SKILL-DETAIL.md」（2026-11-16 實測 Read 以外的讀法被漏算）
+        const input = JSON.stringify(c.input ?? {}).replace(/\\\\/g, '/');
+        for (const [, name, detail] of input.matchAll(/([\w-]+)\/SKILL(-DETAIL)?\.md/gi)) m.skillReads.push(`${name}/SKILL${detail ?? ''}.md`);
         if (c.name === 'Skill') m.skillInvocations.push(c.input?.skill);
       }
       if (c.type === 'tool_result' && c.is_error) m.toolErrors++;
     }
   }
   return m;
+}
+
+// 路由的可靠判斷：看 agent 實際「讀到的內容」，不看指令裡出現的檔名。
+// 檔名判斷有兩種誤差：用 Bash cat 讀會漏算；只讀到 .agents 底下的轉址 adapter（沒有任何規則）會多算。
+// 做法：取 canonical 檔（.github/skills/<skill>/SKILL.md 或 SKILL-DETAIL.md）中 adapter 沒有的句子當指紋，
+// 只要任何 tool_result 出現至少 3 句，就算真的讀到。
+// 指紋只取說明文字：含 < > { } ; 或 =" 的程式碼行與屬性行（HTML、CSS 範本）會跟 agent 讀自己網頁時看到的內容撞在一起，排除；
+// fixtureDir 裡本來就有的句子也排除。
+export function skillContentSeen(transcriptFile, skill, fixtureDir) {
+  const vault = path.join(SKILL_SRC, 'references/designvault');
+  const adapter = fs.readFileSync(path.join(vault, '.agents/skills', skill, 'SKILL.md'), 'utf8');
+  const fixtureText = fixtureDir && fs.existsSync(fixtureDir)
+    ? fs.readdirSync(fixtureDir, { recursive: true }).map((f) => path.join(fixtureDir, f)).filter((f) => fs.statSync(f).isFile()).map((f) => fs.readFileSync(f, 'utf8')).join('\n')
+    : '';
+  const fingerprint = (file) => {
+    const p = path.join(vault, '.github/skills', skill, file);
+    if (!fs.existsSync(p)) return [];
+    return [...new Set(fs.readFileSync(p, 'utf8').split('\n').map((l) => l.trim())
+      .filter((l) => l.length >= 15 && !/[<>{};]|="/.test(l) && !adapter.includes(l) && !fixtureText.includes(l)))];
+  };
+  const seen = fs.existsSync(transcriptFile) ? fs.readFileSync(transcriptFile, 'utf8').split('\n').filter(Boolean).flatMap((line) => {
+    let e; try { e = JSON.parse(line); } catch { return []; }
+    return (e.message?.content ?? []).filter((c) => c.type === 'tool_result')
+      .map((c) => (typeof c.content === 'string' ? c.content : (c.content ?? []).map((x) => x.text ?? '').join('\n')));
+  }).join('\n') : '';
+  const hit = (lines) => lines.length > 0 && lines.filter((l) => seen.includes(l)).length >= Math.min(3, lines.length);
+  return { skill: hit(fingerprint('SKILL.md')), detail: hit(fingerprint('SKILL-DETAIL.md')) };
 }
 
 export const parseTranscript = (file) =>
@@ -157,8 +185,9 @@ export function rateLimitBlock(ev) {
   return null;
 }
 
-// 發問偵測（規則版）：work/ 仍跟基準點完全相同（還沒動手），且最後回覆的結尾段落有問號
-export function looksLikeQuestion(work, finalText) {
-  const dirty = execFileSync('git', ['status', '--porcelain'], { cwd: work, encoding: 'utf8' }).trim() !== '';
-  return !dirty && /[?？]/.test((finalText ?? '').slice(-400));
+// 發問偵測（規則版）：這一輪正常結束，但 work/ 仍跟基準點完全相同（還沒動手），就當作在等使用者回覆。
+// 不看問號：dola 常用「可以直接回覆 1、1、1」這種沒有問號的句子收尾（2026-11-16 實測漏判）。
+// 題目都要求改檔案，正常結束卻沒改任何檔案，送出 answers.md 也是真實使用者會做的事；兩組套用同一條規則。
+export function looksLikeQuestion(work) {
+  return execFileSync('git', ['status', '--porcelain'], { cwd: work, encoding: 'utf8' }).trim() === '';
 }

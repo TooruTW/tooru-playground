@@ -53,7 +53,7 @@ for (let i = 0; i < reps; i++) {
     const r = ev.results.at(-1);
     sessionId = r?.session_id ?? ev.inits.at(-1)?.session_id ?? sessionId;
     blocked = rateLimitBlock(ev);
-    const asked = !blocked && !!r && !r.is_error && looksLikeQuestion(work, r.result);
+    const asked = !blocked && !!r && !r.is_error && looksLikeQuestion(work);
     const quota = quotaSnapshot(ev.rateLimits.at(-1));
     turns.push({ exitCode: proc.code, timedOut: proc.timedOut, stopReason: r?.subtype, isError: !!r?.is_error, asked, quota });
     const q = quota ? Object.entries(quota).map(([k, v]) => `${k}=${Math.round((v.utilization ?? 0) * 100)}%`).join(' ') : '';

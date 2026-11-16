@@ -66,7 +66,7 @@ Docker 容器（用完即丟）
 | token | `-e CLAUDE_CODE_OAUTH_TOKEN`，不寫值，由 harness 的環境變數帶入 | token 不出現在指令列或任何檔案 |
 | 網路 | 開放；WebFetch／WebSearch 呼叫次數記成指標 | 跟真實使用情況一致，兩組條件相同 |
 | model | `case.json` 寫死完整 ID，不用別名 | 跨週比較或補跑時結果才能直接比 |
-| 發問偵測 | 規則判斷：這一輪 `work/` 沒有變動，且最後一則訊息是問句，就送出 `answers.md`，最多 `maxUserReplies` 次 | 先求簡單；用除錯模式看過 dola 實際的問法後再調整 |
+| 發問偵測 | 規則判斷：這一輪正常結束但 `work/` 跟基準點完全相同，就送出 `answers.md`，最多 `maxUserReplies` 次 | 原本還要求「最後訊息有問號」，2026-11-16 實測 dola 用「可以直接回覆 1、1、1」收尾而漏判，改為只看有沒有動手 |
 | 資源限制 | `--memory 4g --cpus 2 --pids-limit 512 --cap-drop ALL --security-opt no-new-privileges` | 防止失控程序拖垮主機 |
 
 已知限制：容器是 Linux，套件中少數 Windows 專用內容（`bootstrap-windows.ps1`，以及 playwright-cli、quick-tunnel 等的 PowerShell 說明）可能失敗。這些大多屬於 B／C／X 層，不在第一批範圍。

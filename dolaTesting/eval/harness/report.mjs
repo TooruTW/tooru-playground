@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { EVAL_ROOT, RUNS_ROOT } from './lib.mjs';
+import { EVAL_ROOT, RUNS_ROOT, parseTranscript, skillContentSeen } from './lib.mjs';
 
 const args = process.argv.slice(2);
 const caseId = args.find((a) => !a.startsWith('--'));
@@ -31,6 +31,11 @@ for (const arm of fs.existsSync(caseRuns) ? fs.readdirSync(caseRuns) : []) {
     let check;
     try { check = JSON.parse(execFileSync('node', [path.join(caseDir, 'check.js'), path.join(armDir, stamp, 'work')], { encoding: 'utf8' })); }
     catch { check = { pass: false, score: {}, checks: [] }; }
+    // 路由也從 transcript 重新解析，解析規則修正後不必重跑實驗
+    const t = parseTranscript(path.join(armDir, stamp, 'transcript.jsonl'));
+    r.skillReads = t.skillReads;
+    r.skillInvocations = t.skillInvocations;
+    r.seen = spec.skill ? skillContentSeen(path.join(armDir, stamp, 'transcript.jsonl'), spec.skill, path.join(caseDir, 'fixture')) : null;
     rows.push({ arm, stamp, r, check });
   }
 }
@@ -39,7 +44,9 @@ if (!rows.length) { console.error('沒有可彙總的執行結果'); process.exi
 const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : NaN);
 const fmt = (x, d = 0) => (Number.isFinite(x) ? x.toFixed(d) : '—');
 const range = (xs, d = 3) => (xs.length ? `${fmt(mean(xs), d)}（${fmt(Math.min(...xs), d)}～${fmt(Math.max(...xs), d)}）` : '—');
-const routed = (r) => (r.skillReads ?? []).some((p) => p.includes(`/${spec.skill}/SKILL`)) || (r.skillInvocations ?? []).includes(spec.skill);
+// 路由命中＝實際讀到 canonical SKILL.md 的內容（不是只碰到檔名或 adapter）
+const routed = (r) => !!r.seen?.skill;
+const routedDetail = (r) => !!r.seen?.detail;
 const quotaUsed = (r, w) => { const s = r.quota?.start?.[w]?.utilization, e = r.quota?.end?.[w]?.utilization; return s != null && e != null ? (e - s) * 100 : NaN; };
 const tokens = (u = {}) => (u.input_tokens ?? 0) + (u.output_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
 
@@ -56,7 +63,8 @@ out.push(`| 次數 | ${col((xs) => xs.length)} |`);
 out.push(`| 通過率 | ${col((xs) => `${xs.filter((x) => x.check.pass).length}/${xs.length}`)} |`);
 out.push(`| 規範層分數 平均（最低～最高） | ${col((xs) => range(xs.map((x) => x.check.score?.normative).filter(Number.isFinite)))} |`);
 out.push(`| 慣例層分數 平均（最低～最高） | ${col((xs) => range(xs.map((x) => x.check.score?.convention).filter(Number.isFinite)))} |`);
-out.push(`| 路由命中（讀到 \`${spec.skill}\`） | ${col((xs) => (xs[0].arm === 'baseline' ? '—' : `${xs.filter((x) => routed(x.r)).length}/${xs.length}`))} |`);
+out.push(`| 路由命中（讀到 \`${spec.skill}\` 本體內容） | ${col((xs) => `${xs.filter((x) => routed(x.r)).length}/${xs.length}`)} |`);
+out.push(`| 也讀到 SKILL-DETAIL | ${col((xs) => `${xs.filter((x) => routedDetail(x.r)).length}/${xs.length}`)} |`);
 out.push(`| 回答 dola 提問次數 平均 | ${col((xs) => fmt(mean(xs.map((x) => x.r.userReplies ?? 0)), 1))} |`);
 out.push(`| 耗時（秒）平均 | ${col((xs) => range(xs.map((x) => (x.r.durationMs ?? 0) / 1000), 0))} |`);
 out.push(`| agent 輪數 平均 | ${col((xs) => fmt(mean(xs.map((x) => x.r.numTurns ?? 0)), 1))} |`);
@@ -82,7 +90,7 @@ if (failing.length) {
 out.push('## 各次執行', '');
 out.push('| 組別 | 時間戳 | 通過 | 規範 | 慣例 | 路由 | 回答 | 秒 | output token |', '|---|---|---|---|---|---|---|---|---|');
 for (const x of rows) {
-  out.push(`| ${x.arm} | ${x.stamp} | ${x.check.pass ? '✓' : '✗'} | ${fmt(x.check.score?.normative, 3)} | ${fmt(x.check.score?.convention, 3)} | ${x.arm === 'baseline' ? '—' : routed(x.r) ? '✓' : '✗'} | ${x.r.userReplies ?? 0} | ${fmt((x.r.durationMs ?? 0) / 1000)} | ${x.r.usage?.output_tokens ?? '—'} |`);
+  out.push(`| ${x.arm} | ${x.stamp} | ${x.check.pass ? '✓' : '✗'} | ${fmt(x.check.score?.normative, 3)} | ${fmt(x.check.score?.convention, 3)} | ${routed(x.r) ? (routedDetail(x.r) ? '✓＋DETAIL' : '✓') : '✗'} | ${x.r.userReplies ?? 0} | ${fmt((x.r.durationMs ?? 0) / 1000)} | ${x.r.usage?.output_tokens ?? '—'} |`);
 }
 
 const md = out.join('\n') + '\n';
