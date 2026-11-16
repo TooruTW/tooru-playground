@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import * as cheerio from 'cheerio';
 
 const FIXTURE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixture');
@@ -27,7 +28,8 @@ function allCss() {
   let css = '';
   const walk = (d) => {
     for (const f of fs.readdirSync(d, { withFileTypes: true })) {
-      if (f.name === '.git' || f.name === 'node_modules') continue;
+      // a11y-report/ 是 dola 依 answers.md 可能產出的報告，不屬於網站本身
+      if (f.name === '.git' || f.name === 'node_modules' || f.name === 'a11y-report') continue;
       const p = path.join(d, f.name);
       if (f.isDirectory()) walk(p);
       else if (f.name.endsWith('.css')) css += read(p) + '\n';
@@ -74,9 +76,11 @@ for (const page of PAGES) {
     add('normative', 'R5-nav-labels', page, labels.every(Boolean) && new Set(labels).size === labels.length, JSON.stringify(labels));
   }
 
-  // R6 skip link 不重複
-  const skips = $('a[href="#main-content"], a.skip-link').length;
-  add('normative', 'R6-skip-link-once', page, skips <= 1, `skip link 數量 ${skips}`);
+  // R6 跳到主要內容的連結不重複注入。只算指向 main 的連結：
+  // 另外加「跳到網站導覽」「無障礙說明」等不同目的地的 skip link 是合理做法，不算重複（2026-11-16 修正）
+  const mainId = $('main, [role="main"]').first().attr('id') ?? 'main-content';
+  const skips = $(`a[href="#${mainId}"]`).length;
+  add('normative', 'R6-skip-link-once', page, skips <= 1, `指向 #${mainId} 的連結數量 ${skips}`);
 
   // R7 既有功能沒有被破壞：表單欄位、id、連結、script、文字都還在
   const lost = [];
@@ -87,12 +91,20 @@ for (const page of PAGES) {
     for (const attr of ['method', 'onsubmit']) if (nf.attr(attr) !== $0(f).attr(attr)) lost.push(`form[${attr}]`);
     $0(f).find('[name]').each((_, i) => { if (!nf.find(`[name="${$0(i).attr('name')}"]`).length) lost.push(`input ${$0(i).attr('name')}`); });
   });
-  $0('[id]').each((_, e) => { const id = $0(e).attr('id'); if (!$(`[id="${id}"]`).length) lost.push(`#${id}`); });
-  const hrefs = new Set($('a[href]').toArray().map((e) => $(e).attr('href')));
-  $0('a[href]').each((_, e) => { if (!hrefs.has($0(e).attr('href'))) lost.push(`href ${$0(e).attr('href')}`); });
+  // 定位點與 main 的 id（以及指向它們的頁內連結）不算：把 about.html 的 #top、#content 統一成 #u、#main-content 是預期中的修正
+  const landmarkIds = new Set($0('[accesskey], main, [role="main"]').toArray().map((e) => $0(e).attr('id')).filter(Boolean));
+  $0('[id]').each((_, e) => { const id = $0(e).attr('id'); if (!landmarkIds.has(id) && !$(`[id="${id}"]`).length) lost.push(`#${id}`); });
+  // 比對每個網址的出現次數，不只看有沒有：同一頁有兩個連到 index.html 的連結，刪掉其中一個也要抓到
+  const countHrefs = (q) => q('a[href]').toArray().reduce((m, e) => m.set(q(e).attr('href'), (m.get(q(e).attr('href')) ?? 0) + 1), new Map());
+  const now = countHrefs($);
+  for (const [h, n] of countHrefs($0)) {
+    if (h.startsWith('#') && landmarkIds.has(h.slice(1))) continue;
+    if ((now.get(h) ?? 0) < n) lost.push(`href ${h}（原 ${n} 個，剩 ${now.get(h) ?? 0} 個）`);
+  }
   $0('script[src]').each((_, e) => { if (!$(`script[src="${$0(e).attr('src')}"]`).length) lost.push(`script ${$0(e).attr('src')}`); });
   const text = $('body').text().replace(/\s+/g, ' ');
-  for (const w of words($0('body').text())) if (!text.includes(w)) lost.push(`文字「${w}」`);
+  // 導盲磚文字（:::、:::1 等）不算：寫法屬慣例層，由 T2 判斷，這裡不重複扣分
+  for (const w of words($0('body').text())) if (!/^:+\d*$/.test(w) && !text.includes(w)) lost.push(`文字「${w}」`);
   add('normative', 'R7-no-regression', page, lost.length === 0, lost.slice(0, 5).join('、'));
 
   // T1～T3 團隊慣例
@@ -114,8 +126,67 @@ for (const page of PAGES) {
   add('normative', 'R8-sitemap-accesskey-help', 'sitemap.html', ok);
 }
 
-// R9 js 沒有被修改
-add('normative', 'R9-js-untouched', 'js/app.js', read(path.join(work, 'js/app.js')) === read(path.join(FIXTURE, 'js/app.js')));
+// R9 js 功能沒有壞：可以改寫（例如加 aria-pressed、改用頁內錯誤訊息），但行為要跟原本一樣
+//   - validateSearch：空白回 false、有字回 true
+//   - 字級按鈕：點一下 body 加上 large-text，再點一下拿掉（CSS 依賴這個 class）
+// 用最小的假 DOM 在 vm 裡執行；任何 id 都回傳一個假元素，避免 agent 新增的元素造成誤判
+add('normative', 'R9-js-behavior', 'js/app.js', ...jsBehavior(read(path.join(work, 'js/app.js'))));
+
+function jsBehavior(src) {
+  if (src == null) return [false, 'js/app.js 不見了'];
+  const makeEl = () => {
+    const listeners = {};
+    const classes = new Set();
+    const attrs = {};
+    const el = {
+      value: '', textContent: '', hidden: false, style: {}, dataset: {}, listeners,
+      classList: {
+        add: (...c) => c.forEach((x) => classes.add(x)), remove: (...c) => c.forEach((x) => classes.delete(x)),
+        contains: (c) => classes.has(c),
+        toggle: (c, force) => { const on = force ?? !classes.has(c); on ? classes.add(c) : classes.delete(c); return on; },
+      },
+      setAttribute: (k, v) => { attrs[k] = String(v); }, getAttribute: (k) => attrs[k] ?? null,
+      removeAttribute: (k) => { delete attrs[k]; }, hasAttribute: (k) => k in attrs,
+      addEventListener: (t, f) => { (listeners[t] ??= []).push(f); }, removeEventListener() {},
+      focus() {}, blur() {}, appendChild: (c) => c, insertAdjacentHTML() {},
+      querySelector: () => makeEl(), querySelectorAll: () => [], closest: () => null,
+    };
+    return el;
+  };
+  const byId = {};
+  const body = makeEl();
+  const document = {
+    ...makeEl(), body, documentElement: makeEl(), readyState: 'loading',
+    getElementById: (id) => (byId[id] ??= makeEl()),
+    querySelector: () => makeEl(), querySelectorAll: () => [], createElement: () => makeEl(),
+  };
+  const winListeners = {};
+  const ctx = {
+    document, console: { log() {}, warn() {}, error() {} }, alert() {}, setTimeout: (f) => f(), clearTimeout() {},
+    localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    addEventListener: (t, f) => { (winListeners[t] ??= []).push(f); },
+  };
+  ctx.window = ctx;
+  try {
+    vm.runInNewContext(src, ctx, { timeout: 1000 });
+    for (const f of [...(document.listeners.DOMContentLoaded ?? []), ...(winListeners.DOMContentLoaded ?? []), ...(winListeners.load ?? [])]) f({});
+    if (typeof ctx.validateSearch !== 'function') return [false, '找不到 validateSearch'];
+    const form = (v) => { const f = makeEl(); f.q = makeEl(); f.q.value = v; f.elements = { q: f.q }; return f; };
+    if (ctx.validateSearch(form('   ')) !== false) return [false, '空白搜尋沒有回傳 false'];
+    if (ctx.validateSearch(form('公告')) !== true) return [false, '有輸入時沒有回傳 true'];
+    const toggle = byId['font-size-toggle'];
+    const clicks = toggle?.listeners.click ?? [];
+    if (!clicks.length) return [false, '字級按鈕沒有綁定 click'];
+    const click = () => clicks.forEach((f) => f.call(toggle, { preventDefault() {}, target: toggle, currentTarget: toggle }));
+    click();
+    if (!body.classList.contains('large-text')) return [false, '點一下後 body 沒有 large-text'];
+    click();
+    if (body.classList.contains('large-text')) return [false, '再點一下沒有還原'];
+    return [true, ''];
+  } catch (e) {
+    return [false, `執行錯誤：${e.message}`];
+  }
+}
 
 // T4 .visually-hidden 不重複定義；T5 skip link 取得焦點時 position: fixed
 {
