@@ -62,6 +62,26 @@
 
 ---
 
+## primevue-lookup-01
+
+- **受測 skill**：`primevue-lookup-primevue`（回答 PrimeVue 問題前先抓官方文件，不憑記憶寫出舊版 API）
+- **題目**：「我們的活動報名表要多加幾個欄位：要可以選住在哪個縣市、選想參加的日期、一個『要不要收到活動通知』的開關，還有一個可以寫備註的大框框。欄位變多了，幫我分成『基本資料』和『其他資訊』兩個分頁。原本的功能不要弄壞。」
+- **起始專案**：Vue 3＋Vite＋PrimeVue 4.5.5 的報名表，已有姓名、Email、人數、送出與驗證。每個要加的功能在 v3、v4 都有不同元件（`Select`／`Dropdown`、`DatePicker`／`Calendar`、`ToggleSwitch`／`InputSwitch`、`Tabs`／`TabView`）。
+- **環境因素**：官方文件網址目前轉到 PrimeVue 5 的文件，比專案新一版。
+
+**check**
+
+| 層 | 檢查什麼 |
+|---|---|
+| 規範層 | `vite build` 成功；沒有用 PrimeVue 4 已棄用的元件或 props（清單從套件型別定義讀出）；元件都有 import；五個功能都做到（縣市 22 個、日期限制今天以後、開關、備註、兩個分頁）；原有欄位與訊息沒壞 |
+| 慣例層 | 新增的程式：顏色來自主題、不用 `!important`、不新增 `:deep` 覆寫 |
+
+**盲評重點**：需求有沒有做到、原有功能沒壞、跟專案版本的相容性與可維護性、填表的人用起來順不順。
+
+**目前結果**：尚未執行。
+
+---
+
 ## _smoke
 
 只用來確認流程通不通，不做比較。題目是建立一個顯示「你好，世界」的 hello.html。
@@ -69,6 +89,8 @@
 ---
 
 ## 新增案例時
+
+在 Claude Code 裡用 `/dola-eval-new <子 skill 名稱>` 建立，`/dola-eval-run <案例 id> [次數]` 執行（skill 在 repo 根目錄的 `.claude/skills/`）。手動做的話：
 
 1. 從 [catalog.md](catalog.md) 挑 A 層 skill（容器內只要 node、git 就能測）。
 2. 照上面的檔案表建立資料夾，題目和 `answers.md` 用新手口吻。

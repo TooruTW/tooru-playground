@@ -35,7 +35,7 @@ for (const arm of fs.existsSync(caseRuns) ? fs.readdirSync(caseRuns) : []) {
     const t = parseTranscript(path.join(armDir, stamp, 'transcript.jsonl'));
     r.skillReads = t.skillReads;
     r.skillInvocations = t.skillInvocations;
-    r.seen = spec.skill ? skillContentSeen(path.join(armDir, stamp, 'transcript.jsonl'), spec.skill, path.join(caseDir, 'fixture')) : null;
+    r.seen = spec.skill ? skillContentSeen(path.join(armDir, stamp, 'transcript.jsonl'), spec.skill, path.join(caseDir, 'fixture'), spec.skillPath) : null;
     rows.push({ arm, stamp, r, check });
   }
 }

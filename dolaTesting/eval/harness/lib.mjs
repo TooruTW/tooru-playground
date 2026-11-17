@@ -129,14 +129,15 @@ export function parseEvents(lines) {
 // 只要任何 tool_result 出現至少 3 句，就算真的讀到。
 // 指紋只取說明文字：含 < > { } ; 或 =" 的程式碼行與屬性行（HTML、CSS 範本）會跟 agent 讀自己網頁時看到的內容撞在一起，排除；
 // fixtureDir 裡本來就有的句子也排除。
-export function skillContentSeen(transcriptFile, skill, fixtureDir) {
+// skillPath：canonical 本體不在 .github/skills/<skill>/ 時（例如 primevue-lookup-primevue 在 primevue/lookup-primevue/），由 case.json 的 skillPath 指定。
+export function skillContentSeen(transcriptFile, skill, fixtureDir, skillPath = skill) {
   const vault = path.join(SKILL_SRC, 'references/designvault');
   const adapter = fs.readFileSync(path.join(vault, '.agents/skills', skill, 'SKILL.md'), 'utf8');
   const fixtureText = fixtureDir && fs.existsSync(fixtureDir)
     ? fs.readdirSync(fixtureDir, { recursive: true }).map((f) => path.join(fixtureDir, f)).filter((f) => fs.statSync(f).isFile()).map((f) => fs.readFileSync(f, 'utf8')).join('\n')
     : '';
   const fingerprint = (file) => {
-    const p = path.join(vault, '.github/skills', skill, file);
+    const p = path.join(vault, '.github/skills', skillPath, file);
     if (!fs.existsSync(p)) return [];
     return [...new Set(fs.readFileSync(p, 'utf8').split('\n').map((l) => l.trim())
       .filter((l) => l.length >= 15 && !/[<>{};]|="/.test(l) && !adapter.includes(l) && !fixtureText.includes(l)))];
