@@ -1,4 +1,5 @@
 {
-  "description": "對照組：不裝任何 skill",
-  "skills": []
+  "description": "對照組：不裝任何 skill；answers.md 直接附在題目後面，跟 dola 組拿到一樣的資訊",
+  "skills": [],
+  "answersUpfront": true
 }

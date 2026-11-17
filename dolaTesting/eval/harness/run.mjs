@@ -1,4 +1,5 @@
-// 用法：node harness/run.mjs <caseId> <arm> [次數=case.json 的 reps] [--keep]
+// 用法：node harness/run.mjs <caseId> <arm|arm1,arm2|all> [次數=case.json 的 reps] [--keep]
+// 指定多個組別時交錯執行：每一回合每組各跑一次、組別順序隨機，避免時段差異（模型服務、額度狀態）只落在某一組。
 // 每次：全新 work/ 與 config/ → 開容器 → 多輪執行（dola 發問就送 answers.md）→ 刪容器 → 主機上跑 check.js → result.json
 // --keep：跑完不刪容器，可以 docker exec -it <名稱> bash 進去看現場
 import fs from 'node:fs';
@@ -13,8 +14,9 @@ const fmt = (sec) => new Date(sec * 1000).toLocaleString('zh-TW', { hour12: fals
 
 const args = process.argv.slice(2);
 const keep = args.includes('--keep');
-const [caseId, arm, repsArg] = args.filter((a) => !a.startsWith('--'));
-if (!caseId || !arm) { console.error('用法：node harness/run.mjs <caseId> <arm> [次數] [--keep]'); process.exit(1); }
+const [caseId, armArg, repsArg] = args.filter((a) => !a.startsWith('--'));
+if (!caseId || !armArg) { console.error('用法：node harness/run.mjs <caseId> <arm|arm1,arm2|all> [次數] [--keep]'); process.exit(1); }
+const arms = armArg === 'all' ? fs.readdirSync(path.join(EVAL_ROOT, 'arms')).sort() : armArg.split(',');
 
 const caseDir = path.join(EVAL_ROOT, 'cases', caseId);
 const spec = JSON.parse(fs.readFileSync(path.join(caseDir, 'case.json'), 'utf8'));
@@ -23,21 +25,38 @@ const answersFile = path.join(caseDir, 'answers.md');
 const answers = fs.existsSync(answersFile) ? fs.readFileSync(answersFile, 'utf8').trim() : null;
 const reps = Number(repsArg ?? spec.reps ?? 1);
 
+const done = Object.fromEntries(arms.map((a) => [a, 0]));
 for (let i = 0; i < reps; i++) {
+  const order = [...arms].sort(() => Math.random() - 0.5);
+  for (const arm of order) {
+    if (await runOnce(arm) === 'blocked') {
+      const left = arms.map((a) => [a, reps - done[a]]).filter(([, n]) => n > 0);
+      console.error(`   已完成：${arms.map((a) => `${a} ${done[a]}/${reps}`).join('、')}，這次作廢不計。之後補跑：`);
+      if (new Set(left.map(([, n]) => n)).size === 1) console.error(`   node harness/run.mjs ${caseId} ${left.map(([a]) => a).join(',')} ${left[0][1]}`);
+      else for (const [a, n] of left) console.error(`   node harness/run.mjs ${caseId} ${a} ${n}`);
+      process.exit(2);
+    }
+    done[arm]++;
+  }
+}
+
+async function runOnce(arm) {
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   const runDir = path.join(RUNS_ROOT, caseId, arm, stamp);
   const { work, config, armSpec } = prepareRun(path.join(caseDir, 'fixture'), arm, runDir);
   const transcriptPath = path.join(runDir, 'transcript.jsonl');
   const name = `dola-eval-${caseId}-${arm}-${stamp}`.toLowerCase().replace(/[^a-z0-9_.-]/g, '-');
 
-  console.log(`▶ ${caseId} / ${arm} #${i + 1} → ${runDir}`);
+  console.log(`▶ ${caseId} / ${arm} #${done[arm] + 1} → ${runDir}`);
   startContainer(name, { work, config });
   const cliVersion = claudeVersion(name);
 
   // 第 1 輪送題目；之後只要看起來在發問，就用同一個 session 送 answers.md
   const deadline = Date.now() + (spec.timeoutMin ?? 30) * 60_000;
   const turns = [];
-  let prompt = (armSpec.promptPrefix ?? '') + task;
+  // answersUpfront：不會主動發問的組別（baseline）一開始就拿到 answers.md，兩組資訊量才相同（DESIGN.md「評分的公平性」原則 3）
+  const upfront = !!(armSpec.answersUpfront && answers);
+  let prompt = (armSpec.promptPrefix ?? '') + task + (upfront ? `\n\n${answers}` : '');
   let sessionId = null;
   let stderr = '';
   let replies = 0;
@@ -69,10 +88,8 @@ for (let i = 0; i < reps; i++) {
   // 被額度擋下：這次不算失敗，標記作廢並停止整批，等額度重置後再手動補跑
   if (blocked) {
     fs.writeFileSync(path.join(runDir, 'result.json'), JSON.stringify({ case: caseId, arm, run: stamp, discarded: true, rateLimited: blocked, turns }, null, 2));
-    const left = reps - i;
     console.error(`\n✋ 額度用完（${blocked.window}），已暫停。${blocked.resetsAt ? `預計 ${fmt(blocked.resetsAt)} 重置。` : ''}`);
-    console.error(`   已完成 ${i}/${reps} 次，這次作廢不計。之後再測：node harness/run.mjs ${caseId} ${arm} ${left}`);
-    process.exit(2);
+    return 'blocked';
   }
 
   // 評分在主機上做：check.js 不進容器，agent 看不到
@@ -89,7 +106,7 @@ for (let i = 0; i < reps; i++) {
   const result = {
     case: caseId, arm, run: stamp, model: init?.model, cliVersion,
     pass: !!check.pass, score: check.score, checks: check.checks ?? [], checkError: check.error,
-    userReplies: replies, turns,
+    answersUpfront: upfront, userReplies: replies, turns,
     timedOut: turns.some((x) => x.timedOut), isError: !!last.is_error, stopReason: last.subtype,
     ...sumResults(t.results),
     // 訂閱額度：開始與結束時各視窗的使用率，相減約等於這次用掉多少

@@ -129,6 +129,38 @@ dola 裝在設定目錄（使用者層級），不放在 `work/.claude/`，這�
 
 每組每個案例至少跑 3～5 次，報告呈現平均值與分布。LLM 的結果變異大，只跑一次的差異不採計。
 
+## 評分的公平性（2026-11-17）
+
+### 要回答的問題
+
+「用 dola」是否比「直接寫 prompt」好。只量測，不修改 dola：路由沒命中等問題照實算進 dola 的成績。
+
+### 原則
+
+1. **skill 帶進來的知識算是 dola 的價值**：使用者沒提、但真實情境中該做的事，dola 做到了就該得分。判斷標準是「對真實的成品有沒有用」，而不是「是不是 skill 規定的」。只是 DesignVault 內部寫法的項目（例如 id 叫 `u` 還是 `top`）放慣例層，不算品質。
+2. **check 不能只獎勵 skill 知道的事**：如果 check 照 skill 的規則清單設計，baseline 自己做到的改善就拿不到分，量到的會變成「dola 符不符合 dola」。每個案例都要有一個**不參考 skill 內容**的評分方式。
+3. **兩組拿到的資訊要一樣**：dola 發問時收到的 `answers.md`，baseline 也要拿到，否則資訊量不同。dola 多花的發問輪次照樣算進它的成本。
+4. **差距要能說出來源**：報告不只寫通過率，還要寫差距來自哪幾個檢查項、那幾項是不是 skill 帶來的。
+
+### 哪些做法可以套到所有案例
+
+| 做法 | 範圍 |
+|---|---|
+| baseline 也收到 `answers.md` 的內容 | 通用，改在 harness |
+| 兩組交錯執行，不要整批跑完一組再跑另一組 | 通用，改在 harness |
+| 每組 8～10 次 | 通用 |
+| 盲評：去掉組別後讓另一個模型比較兩份成品，每個案例只寫一份 `rubric.md` | 通用，任何 skill 都能用 |
+| 客觀的通用檢查（例如 a11y 用 axe-core、color-scale 算對比度、Vue 看 build 和測試） | 依領域而定；做得到就加，盲評是沒有客觀標準時的退路 |
+
+### 由來：a11y-landmarks-01 第一批 5×2
+
+- 通過率 baseline 0/5、dola 3/5，**差距完全來自 R8**（網站導覽頁要有快速鍵說明）。其他規範項兩組全部通過。
+- R8 出自 `a11y-landmarks/SKILL-DETAIL.md` 的「如有 Sitemap 頁，插入說明段落」。dola 讀到 skill 的 3 次都通過，沒讀到的 2 次和 baseline 一樣失敗。
+- 結論：R8 是台灣政府網站常見的做法，屬於真實需求，所以留在規範層，算 dola 的價值（原則 1）。但 baseline 自己加的 `viewport`、`aria-current`、快速鍵提示文字都沒計分，check 有偏向（原則 2）。
+- `catalog.md` 寫「baseline 組則一次拿到同樣的資訊」，harness 卻沒這樣做（原則 3）。
+- 隔離環境（model、CLI 版本、MCP、skill、plugin）兩組一致，沒有問題。
+- 樣本數：3/5 對 0/5 用 Fisher 檢定，雙尾 p 約 0.17，還不顯著。
+
 ## 認證與執行限制
 
 - 使用**訂閱 token**（`claude setup-token`），不付費走 API key。取得與保存步驟見 [README.md](README.md)。
@@ -159,5 +191,8 @@ dola 裝在設定目錄（使用者層級），不放在 `work/.claude/`，這�
 - [x] 做 `_smoke` 案例（check 已用空 fixture 與正解驗證）
 - [ ] 在容器內跑 `probe.mjs`，五項全部通過
 - [ ] 跑 `_smoke` 兩組，確認多輪、指標、評分整條流程
+- [x] harness：baseline 的題目後面附上 `answers.md`（`arm.json` 的 `answersUpfront`）；兩組交錯執行（`run.mjs <case> all`）（2026-11-17，已用 `_smoke` 驗證）
+- [ ] 盲評：harness 加上通用的兩兩比較，每個案例一份 `rubric.md`；先拿 a11y-landmarks-01 現有結果試
+- [ ] 報告加一欄：組間差距來自哪些檢查項
 
 > harness 中不需要 Docker 的部分（建立執行資料夾、發問偵測、transcript 解析與多輪加總）已用假資料測過；跟 Docker 和 claude 實際互動的部分尚未執行過。

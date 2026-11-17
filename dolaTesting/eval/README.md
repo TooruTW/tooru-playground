@@ -88,13 +88,15 @@ HKCU\Environment ──► 本機 harness 讀 DOLA_EVAL_OAUTH_TOKEN
 npm install                                   # 第一次：裝 check.js 用的 cheerio
 node harness/probe.mjs                        # 隔離檢查，全部 PASS 才往下
 node harness/run.mjs _smoke dola --keep       # 冒煙測試；--keep 會保留容器方便檢查
-node harness/run.mjs a11y-landmarks-01 baseline   # 次數預設取 case.json 的 reps
-node harness/run.mjs a11y-landmarks-01 dola 1     # 只跑 1 次
+node harness/run.mjs a11y-landmarks-01 all       # 兩組交錯執行（正式實驗用這個）；次數預設取 case.json 的 reps
+node harness/run.mjs a11y-landmarks-01 dola 1    # 只跑某一組 1 次（除錯用）
 node harness/report.mjs a11y-landmarks-01         # 彙總兩組；用目前的 check.js 重新評分
 node harness/report.mjs a11y-landmarks-01 --since 2026-11-16T02:00Z   # 只算某個時間之後的執行
 ```
 
 - 額度用完時，run.mjs 會暫停並印出補跑指令；那次執行標記作廢，report 不計。
+- 指定多個組別（`all` 或 `baseline,dola`）時，每一回合每組各跑一次，組別順序隨機。整批跑完一組再跑另一組，時段差異會只落在某一組。
+- baseline 的 `arm.json` 設了 `answersUpfront`：題目後面直接附上 `answers.md`，跟 dola 組拿到一樣的資訊。2026-11-17 之前的 baseline 執行沒有附，彙總時要用 `--since` 排除。
 
 - 結果寫在 `testing/dola-eval-runs/<case>/<arm>/<時間戳>/`：`work/`（改完的檔案）、`transcript.jsonl`、`result.json`。
 - 執行中想看進度：`Get-Content <runDir>\transcript.jsonl -Wait`。
