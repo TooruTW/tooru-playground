@@ -6,5 +6,10 @@
   "maxTurns": 60,
   "timeoutMin": 20,
   "maxUserReplies": 2,
-  "reps": 5
+  "reps": 5,
+  "judge": {
+    "exclude": [
+      "a11y-report/"
+    ]
+  }
 }

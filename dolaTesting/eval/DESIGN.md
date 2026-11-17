@@ -192,7 +192,9 @@ dola 裝在設定目錄（使用者層級），不放在 `work/.claude/`，這�
 - [ ] 在容器內跑 `probe.mjs`，五項全部通過
 - [ ] 跑 `_smoke` 兩組，確認多輪、指標、評分整條流程
 - [x] harness：baseline 的題目後面附上 `answers.md`（`arm.json` 的 `answersUpfront`）；兩組交錯執行（`run.mjs <case> all`）（2026-11-17，已用 `_smoke` 驗證）
-- [ ] 盲評：harness 加上通用的兩兩比較，每個案例一份 `rubric.md`；先拿 a11y-landmarks-01 現有結果試
+- [x] 盲評：`harness/judge.mjs`，每個案例一份 `rubric.md`（2026-11-17）
+  - 兩組各自打亂後一對一配對；每對評兩次、A／B 對調，兩次一致才算勝，否則平手
+  - 評審只看相對 fixture 的 diff，不看 transcript；diff 標頭換成相對路徑，dola／DesignVault／SKILL 字樣遮蔽並記錄次數
 - [ ] 報告加一欄：組間差距來自哪些檢查項
 
 > harness 中不需要 Docker 的部分（建立執行資料夾、發問偵測、transcript 解析與多輪加總）已用假資料測過；跟 Docker 和 claude 實際互動的部分尚未執行過。

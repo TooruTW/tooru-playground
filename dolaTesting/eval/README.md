@@ -4,7 +4,7 @@
 - **Docker**：實際執行 claude。每次執行開一個用完即丟的容器，只掛進該次的 `work/` 與 `config/`。
 - **執行結果**：寫到 repo 外的 `testing/dola-eval-runs/`，不進 git。
 
-完整設計（汙染來源、指標、範圍分層、待辦）見 [DESIGN.md](DESIGN.md)。
+完整設計（汙染來源、指標、範圍分層、待辦）見 [DESIGN.md](DESIGN.md)。各案例的題目與比較原則見 [CASES.md](CASES.md)。
 
 ## 一次性設定：實驗用 token
 
@@ -92,9 +92,12 @@ node harness/run.mjs a11y-landmarks-01 all       # 兩組交錯執行（正式�
 node harness/run.mjs a11y-landmarks-01 dola 1    # 只跑某一組 1 次（除錯用）
 node harness/report.mjs a11y-landmarks-01         # 彙總兩組；用目前的 check.js 重新評分
 node harness/report.mjs a11y-landmarks-01 --since 2026-11-16T02:00Z   # 只算某個時間之後的執行
+node harness/judge.mjs a11y-landmarks-01 --since 2026-11-16T02:36Z --dry-run   # 盲評：只產生評審會看到的 prompt，先檢查有沒有洩漏組別
+node harness/judge.mjs a11y-landmarks-01 --since 2026-11-16T02:36Z             # 盲評：兩組成品兩兩比較，結果寫到 <runs>/<case>/judge.md
 ```
 
 - 額度用完時，run.mjs 會暫停並印出補跑指令；那次執行標記作廢，report 不計。
+- 盲評需要案例資料夾裡有 `rubric.md`（評分重點，從使用者角度寫，不照抄 skill 規則）。`case.json` 的 `judge.exclude` 可以排除不屬於成品的資料夾；`judge.model` 可以換評審模型（預設 `claude-opus-5-5`，跟執行任務的模型不同）。
 - 指定多個組別（`all` 或 `baseline,dola`）時，每一回合每組各跑一次，組別順序隨機。整批跑完一組再跑另一組，時段差異會只落在某一組。
 - baseline 的 `arm.json` 設了 `answersUpfront`：題目後面直接附上 `answers.md`，跟 dola 組拿到一樣的資訊。2026-11-17 之前的 baseline 執行沒有附，彙總時要用 `--since` 排除。
 
