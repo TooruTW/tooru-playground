@@ -54,6 +54,10 @@ skill 的作用是「回答 PrimeVue 問題前先抓官方文件，不憑記憶�
 | 新增寫死色碼／`!important`／`:deep` | T1／T2／T3 |
 | 合理的不同寫法：原生 `<textarea>`、`Checkbox` 當開關 | 無（通過） |
 
+## check 修正（2026-11-17，第一批 10×2 執行中）
+
+T3 誤判：agent 把 fixture 原有的 `.field :deep(.p-inputnumber) {` 改成 `...,` 再接新選擇器，那一行被當成新增的 `:deep`。改為比對時去掉行尾的 `,`、`{` 與空白。修正後只抓真正新增的 `:deep(.p-select)` 等，golden、fixture、突變測試結果不變。
+
 ## 其他注意事項
 
 - 路由量測：這個 skill 的 SKILL.md 和 SKILL-DETAIL.md 有共同的句子，讀到其中一份，「讀到 DETAIL」也會成立。只看「讀到 skill」那一欄。

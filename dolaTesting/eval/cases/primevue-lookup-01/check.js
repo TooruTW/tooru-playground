@@ -177,8 +177,11 @@ const hasModel = (us) => us.some((u) => u.model);
 // T1～T3 DesignVault PrimeVue 團隊規範：只看「新增的行」（fixture 原本就有的寫法不算）
 {
   const added = srcFiles.flatMap((f) => {
-    const before = new Set((read(FIXTURE, f) ?? '').split('\n').map((l) => l.trim()));
-    return read(work, f).split('\n').map((l) => l.trim()).filter((l) => l && !before.has(l)).map((l) => `${f}: ${l}`);
+    // 比對時去掉行尾的 , { 與空白：把原本的 `.field :deep(.p-inputnumber) {` 改成 `...,` 再接新選擇器，原本那行不算新增
+    // （2026-11-17 第一批執行時誤判）
+    const key = (l) => l.trim().replace(/[\s,{]+$/, '');
+    const before = new Set((read(FIXTURE, f) ?? '').split('\n').map(key));
+    return read(work, f).split('\n').filter((l) => key(l) && !before.has(key(l))).map((l) => `${f}: ${l.trim()}`);
   });
   const find = (re) => added.filter((l) => re.test(l));
   const hex = find(/#[0-9a-f]{3,8}\b(?![\w-])|rgba?\(|hsla?\(/i).filter((l) => !/^\S+: (\/\/|<!--|\*)/.test(l));

@@ -4,7 +4,7 @@
 - **Docker**：實際執行 claude。每次執行開一個用完即丟的容器，只掛進該次的 `work/` 與 `config/`。
 - **執行結果**：寫到 repo 外的 `testing/dola-eval-runs/`，不進 git。
 
-完整設計（汙染來源、指標、範圍分層、待辦）見 [DESIGN.md](DESIGN.md)。各案例的題目與比較原則見 [CASES.md](CASES.md)。
+第一次使用請先看 [MANUAL.md](MANUAL.md)（使用說明書）。完整設計（汙染來源、指標、範圍分層、待辦）見 [DESIGN.md](DESIGN.md)。各案例的題目與比較原則見 [CASES.md](CASES.md)。
 
 ## 一次性設定：實驗用 token
 
