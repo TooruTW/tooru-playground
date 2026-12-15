@@ -1,0 +1,4 @@
+CredReadW
+CredWriteW
+CredFree
+WIN32_ERROR
