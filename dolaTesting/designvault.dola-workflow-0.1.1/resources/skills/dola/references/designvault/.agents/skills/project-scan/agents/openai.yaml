@@ -1,0 +1,7 @@
+interface:
+  display_name: "project-scan"
+  short_description: "掃描既有專案設計模式並產出 design.md"
+  default_prompt: "使用 $project-scan 執行專案掃描工作流。"
+
+policy:
+  allow_implicit_invocation: true

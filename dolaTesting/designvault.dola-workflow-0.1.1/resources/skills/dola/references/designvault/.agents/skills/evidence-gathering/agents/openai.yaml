@@ -1,0 +1,7 @@
+interface:
+  display_name: "evidence-gathering"
+  short_description: "單輪有界證據蒐集，區分 Fact、Assumption 與 Unknown"
+  default_prompt: "使用 $evidence-gathering 執行證據蒐集工作流。"
+
+policy:
+  allow_implicit_invocation: true

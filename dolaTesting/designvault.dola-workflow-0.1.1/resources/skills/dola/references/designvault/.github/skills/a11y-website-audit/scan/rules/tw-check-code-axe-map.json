@@ -1,0 +1,55 @@
+{
+  "description": "網站無障礙規範 115.05 軟體檢測碼（C 碼）與檢測方式對應：axe 為 axe-core 規則、custom 為本 skill 自建檢查（同碼也列在 axe 者為補 axe 未涵蓋的部分）、unmapped 為無法可靠自動化而列入人工稽核",
+  "spec": "../../../a11y/scan/references/tw-accessibility-115.05.json",
+  "axeVersion": "4.14",
+  "axe": {
+    "HM1110100C": ["image-alt"],
+    "HM1110101C": ["area-alt"],
+    "HM1110104C": ["input-image-alt"],
+    "HM1110105C": ["object-alt"],
+    "HM1130100C": ["heading-order"],
+    "HM1130101C": ["scope-attr-valid", "th-has-data-cells"],
+    "HM1130102C": ["td-headers-attr"],
+    "HM1130104C": ["label", "select-name"],
+    "HM1240200C": ["document-title"],
+    "HM1240401C": ["link-name"],
+    "HM1310100C": ["html-has-lang", "html-lang-valid"],
+    "HM1410200C": [
+      "aria-allowed-attr",
+      "aria-required-attr",
+      "aria-valid-attr",
+      "aria-valid-attr-value",
+      "aria-roles",
+      "aria-prohibited-attr",
+      "aria-deprecated-role",
+      "aria-conditional-attr",
+      "button-name",
+      "input-button-name",
+      "aria-command-name",
+      "aria-input-field-name",
+      "aria-toggle-field-name",
+      "nested-interactive"
+    ],
+    "HM1410201C": ["frame-title"],
+    "HM2310200C": ["valid-lang"]
+  },
+  "custom": [
+    "HM1110106C",
+    "HM1130103C",
+    "HM1130104C",
+    "HM1130105C",
+    "HM1240400C",
+    "ME1320200C",
+    "CS2140401C",
+    "CS3140802C",
+    "HM3240900C",
+    "HM3241000C"
+  ],
+  "unmapped": [
+    "HM1110103C",
+    "HM1130200C",
+    "HM1240102C",
+    "CS3140800C",
+    "CS3140801C"
+  ]
+}

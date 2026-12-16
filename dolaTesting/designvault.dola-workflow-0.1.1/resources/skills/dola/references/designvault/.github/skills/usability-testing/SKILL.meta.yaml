@@ -1,0 +1,20 @@
+﻿name: usability-testing
+version: 1.0.0
+type: workflow
+category: [ux, research, design]
+description: |
+  引導設計師完成任務式易用性測試全流程，整合 SUS/NPS/十原則，
+  產出 PM / 老闆版修改建議報告。支援從任意階段切入。
+
+dependencies: []
+has_checklist: false
+has_templates: true
+has_reports: true
+has_examples: true
+has_config: false
+
+languages: [zh-TW]
+last_updated: "2026-05-12"
+maintainer: [Anonymous]
+
+related_skills: [defensive-design, closing-report, a11y]

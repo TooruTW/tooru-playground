@@ -1,0 +1,7 @@
+interface:
+  display_name: "primevue-preset-create"
+  short_description: "建立第一份 PrimeVue v4 Theme Preset"
+  default_prompt: "使用 $primevue-preset-create 建立 PrimeVue Theme Preset。"
+
+policy:
+  allow_implicit_invocation: true

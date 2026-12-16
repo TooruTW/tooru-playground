@@ -1,0 +1,18 @@
+name: demo-html-admin-reference
+version: 1.0.0
+type: reference
+category: [frontend, demo, tender]
+description: 標案前期後台 demo 的公版後台參考 skill，提供 tender admin reference contract 給 demo-html-generator 使用。
+
+dependencies: []
+has_checklist: false
+has_templates: true
+has_reports: false
+has_examples: true
+has_config: false
+
+languages: [zh-TW]
+last_updated: "2026-06-04"
+maintainer: [github-copilot]
+
+related_skills: [design-rules]

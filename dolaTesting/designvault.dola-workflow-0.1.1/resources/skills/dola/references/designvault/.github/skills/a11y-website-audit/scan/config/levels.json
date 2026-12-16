@@ -1,0 +1,83 @@
+{
+    "A": {
+        "name": "WCAG 2.2 Level A",
+        "description": "基礎無障礙要求",
+        "wcagScore": 85,
+        "violationCategories": {
+            "critical": {
+                "name": "Critical",
+                "threshold": 4.5,
+                "sla": "24h",
+                "description": "必須立即修復（阻擋性缺陷）"
+            },
+            "serious": {
+                "name": "Serious",
+                "threshold": 3.0,
+                "sla": "72h",
+                "description": "應在合理時間內修復"
+            },
+            "moderate": {
+                "name": "Moderate",
+                "threshold": 1.5,
+                "sla": "無限",
+                "description": "建議納入下一迴圈"
+            },
+            "minor": {
+                "name": "Minor",
+                "threshold": 1.0,
+                "sla": "無限",
+                "description": "輕微問題，可延後解決"
+            }
+        }
+    },
+    "AA": {
+        "name": "WCAG 2.2 Level AA",
+        "description": "國際標準（台灣政府網站通常要求此級別）",
+        "wcagScore": 90,
+        "violationCategories": {
+            "critical": {
+                "name": "Critical",
+                "threshold": 4.5,
+                "sla": "24h",
+                "description": "必須立即修復"
+            },
+            "serious": {
+                "name": "Serious",
+                "threshold": 3.0,
+                "sla": "72h",
+                "description": "應在合理時間內修復"
+            },
+            "moderate": {
+                "name": "Moderate",
+                "threshold": 1.5,
+                "sla": "無限",
+                "description": "建議納入下一迴圈"
+            },
+            "minor": {
+                "name": "Minor",
+                "threshold": 1.0,
+                "sla": "無限",
+                "description": "輕微問題，可延後解決"
+            }
+        }
+    },
+    "AAA": {
+        "name": "WCAG 2.2 Level AAA",
+        "description": "增強無障礙要求（高端應用）",
+        "wcagScore": 95,
+        "violationCategories": {
+            "critical": {
+                "name": "Critical",
+                "threshold": 7.0,
+                "sla": "24h",
+                "description": "AAA 的嚴重問題"
+            },
+            "serious": {
+                "name": "Serious",
+                "threshold": 4.5,
+                "sla": "72h",
+                "description": "AAA 的中等問題"
+            }
+        }
+    }
+}

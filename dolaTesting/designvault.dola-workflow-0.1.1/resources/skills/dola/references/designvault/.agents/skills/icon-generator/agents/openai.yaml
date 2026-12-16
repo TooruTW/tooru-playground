@@ -1,0 +1,7 @@
+interface:
+  display_name: "icon-generator"
+  short_description: "產出 Lucide 風格新 icon，可直接建成 Figma 元件"
+  default_prompt: "使用 $icon-generator 畫出 Lucide 沒有的 icon，驗證後輸出 SVG，需要時建成 Figma 元件。"
+
+policy:
+  allow_implicit_invocation: true

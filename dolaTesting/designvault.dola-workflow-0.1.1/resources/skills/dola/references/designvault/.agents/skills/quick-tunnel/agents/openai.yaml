@@ -1,0 +1,7 @@
+interface:
+  display_name: "quick-tunnel"
+  short_description: "快速產生 localhost 開發網站的臨時 HTTPS 對外預覽網址"
+  default_prompt: "使用 $quick-tunnel 為本機網站產生臨時 HTTPS 預覽網址。"
+
+policy:
+  allow_implicit_invocation: true

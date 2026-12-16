@@ -1,0 +1,7 @@
+interface:
+  display_name: "sa-openspec-mapper"
+  short_description: "把 SA 互動原型轉成 OpenSpec capability、change 與 drift 報告"
+  default_prompt: "使用 $sa-openspec-mapper 把這份 SA 原型轉成 OpenSpec capability map。"
+
+policy:
+  allow_implicit_invocation: true

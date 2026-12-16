@@ -1,0 +1,7 @@
+interface:
+  display_name: "to-questionnaire"
+  short_description: "將答不出的決策整理成問卷交給知道答案的人"
+  default_prompt: "使用 $to-questionnaire 將此決策整理成問卷。"
+
+policy:
+  allow_implicit_invocation: true

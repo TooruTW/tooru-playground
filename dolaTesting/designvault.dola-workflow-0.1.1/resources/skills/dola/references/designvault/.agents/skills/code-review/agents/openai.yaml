@@ -1,0 +1,7 @@
+interface:
+  display_name: "code-review"
+  short_description: "審查程式碼變更，產出安全、錯誤與改善建議報告"
+  default_prompt: "使用 $code-review 執行程式碼審查工作流。"
+
+policy:
+  allow_implicit_invocation: true

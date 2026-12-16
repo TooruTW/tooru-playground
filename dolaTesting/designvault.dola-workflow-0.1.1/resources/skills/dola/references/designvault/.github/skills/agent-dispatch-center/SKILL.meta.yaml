@@ -1,0 +1,13 @@
+name: agent-dispatch-center
+description: "AI 調度中心 — 自動分析用戶問題、分流至對應 Agent/Skill、主動執行並彙總成果。輸入 /dispatch、/調度、/幫我看，或直接說「幫我看看這個設計」「幫我 review」「這個設計有什麼問題」「幫我評估」等自然語言即可啟動，無需記指令。"
+version: "1.0"
+author: Anonymous
+tags:
+  - dispatch
+  - routing
+  - agent
+  - automation
+compatibility:
+  tools:
+    - Claude Code
+    - GitHub Copilot

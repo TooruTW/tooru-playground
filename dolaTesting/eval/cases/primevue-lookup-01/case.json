@@ -1,0 +1,14 @@
+{
+  "id": "primevue-lookup-01",
+  "skill": "primevue-lookup-primevue",
+  "skillPath": "primevue/lookup-primevue",
+  "domain": "Vue、PrimeVue",
+  "model": "claude-sonnet-5-5",
+  "maxTurns": 60,
+  "timeoutMin": 30,
+  "maxUserReplies": 2,
+  "reps": 10,
+  "judge": {
+    "exclude": ["node_modules/", "dist/", "package-lock.json"]
+  }
+}

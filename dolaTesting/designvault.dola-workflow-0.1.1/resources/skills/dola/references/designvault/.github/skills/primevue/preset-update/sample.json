@@ -1,0 +1,221 @@
+{
+  "styles": {
+    "colors": [
+      {
+        "name": "text",
+        "token": "text",
+        "type": "solid"
+      },
+      {
+        "name": "danger",
+        "token": "danger",
+        "type": "solid"
+      },
+      {
+        "name": "succeee",
+        "token": "succeee",
+        "type": "solid"
+      },
+      {
+        "name": "link",
+        "token": "link",
+        "type": "solid"
+      },
+      {
+        "name": "white",
+        "token": "white",
+        "type": "solid"
+      },
+      {
+        "name": "black",
+        "token": "black",
+        "type": "solid"
+      },
+      {
+        "name": "color01/100",
+        "token": "color01-100",
+        "type": "solid"
+      },
+      {
+        "name": "color01/200",
+        "token": "color01-200",
+        "type": "solid"
+      },
+      {
+        "name": "color01/300",
+        "token": "color01-300",
+        "type": "solid"
+      },
+      {
+        "name": "color01/400",
+        "token": "color01-400",
+        "type": "solid"
+      },
+      {
+        "name": "color01/500",
+        "token": "color01-500",
+        "type": "solid"
+      },
+      {
+        "name": "color01/600",
+        "token": "color01-600",
+        "type": "solid"
+      },
+      {
+        "name": "color01/700",
+        "token": "color01-700",
+        "type": "solid"
+      },
+      {
+        "name": "color01/800",
+        "token": "color01-800",
+        "type": "solid"
+      },
+      {
+        "name": "color01/900",
+        "token": "color01-900",
+        "type": "solid"
+      },
+      {
+        "name": "color02/light",
+        "token": "color02-light",
+        "type": "solid"
+      },
+      {
+        "name": "color02/main",
+        "token": "color02-main",
+        "type": "solid"
+      },
+      {
+        "name": "color02/dark",
+        "token": "color02-dark",
+        "type": "solid"
+      },
+      {
+        "name": "color03/light",
+        "token": "color03-light",
+        "type": "solid"
+      },
+      {
+        "name": "color03/main",
+        "token": "color03-main",
+        "type": "solid"
+      },
+      {
+        "name": "color04/light",
+        "token": "color04-light",
+        "type": "solid"
+      },
+      {
+        "name": "color04/main",
+        "token": "color04-main",
+        "type": "solid"
+      },
+      {
+        "name": "color04/dark",
+        "token": "color04-dark",
+        "type": "solid"
+      },
+      {
+        "name": "gray/100",
+        "token": "gray-100",
+        "type": "solid"
+      },
+      {
+        "name": "gray/200",
+        "token": "gray-200",
+        "type": "solid"
+      },
+      {
+        "name": "gray/300",
+        "token": "gray-300",
+        "type": "solid"
+      },
+      {
+        "name": "gray/400",
+        "token": "gray-400",
+        "type": "solid"
+      },
+      {
+        "name": "gray/500",
+        "token": "gray-500",
+        "type": "solid"
+      },
+      {
+        "name": "gray/600",
+        "token": "gray-600",
+        "type": "solid"
+      },
+      {
+        "name": "gray/700",
+        "token": "gray-700",
+        "type": "solid"
+      },
+      {
+        "name": "gray/800",
+        "token": "gray-800",
+        "type": "solid"
+      },
+      {
+        "name": "gray/900",
+        "token": "gray-900",
+        "type": "solid"
+      }
+    ],
+    "textStyles": [],
+    "effectStyles": [],
+    "gridStyles": [
+      {
+        "name": "boostrap",
+        "token": "boostrap",
+        "type": "grid",
+        "grids": [
+          {
+            "pattern": "columns",
+            "count": 12,
+            "gutter": 20,
+            "margin": 120
+          }
+        ]
+      }
+    ]
+  },
+  "collections": {
+    "Collection 1": {
+      "id": "VariableCollectionId:2868:10962",
+      "modes": [
+        {
+          "id": "2868:0",
+          "name": "Mode 1"
+        }
+      ],
+      "variables": {
+        "colors": [
+          {
+            "name": "Color",
+            "token": "color",
+            "type": "color",
+            "value": "#ffffff"
+          },
+          {
+            "name": "Color 2",
+            "token": "color-2",
+            "type": "color",
+            "value": "#ffffff"
+          }
+        ],
+        "numbers": [],
+        "strings": [],
+        "booleans": []
+      }
+    }
+  },
+  "metadata": {
+    "exportDate": "2026-05-21T09:16:02.900Z",
+    "figmaFileKey": "unknown",
+    "fileName": "一站式農業服務平台",
+    "pluginVersion": "1.0.0",
+    "collectionsFound": 1,
+    "collectionsExported": 1
+  }
+}

@@ -1,0 +1,18 @@
+name: defensive-design
+version: 1.0.0
+type: review
+category: [design, ux]
+description: UI 韌性四層審查，產出 Allow/Revise/Block 決策。設計完成後使用。
+
+dependencies: [design-rules]
+has_checklist: true
+has_templates: false
+has_reports: true
+has_examples: false
+has_config: false
+
+languages: [zh-TW, en]
+last_updated: "2026-04-08"
+maintainer: [Anonymous]
+
+related_skills: [design-rules, a11y]

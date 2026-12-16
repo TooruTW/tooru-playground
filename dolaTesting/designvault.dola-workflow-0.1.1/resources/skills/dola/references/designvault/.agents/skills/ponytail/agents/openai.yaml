@@ -1,0 +1,7 @@
+interface:
+  display_name: "ponytail"
+  short_description: "以七階梯判斷並只實作最小必要程式碼"
+  default_prompt: "使用 $ponytail 執行 Ponytail 極簡實作判斷。"
+
+policy:
+  allow_implicit_invocation: true

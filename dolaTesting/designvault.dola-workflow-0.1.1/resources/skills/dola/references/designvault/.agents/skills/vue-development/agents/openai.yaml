@@ -1,0 +1,7 @@
+interface:
+  display_name: "vue-development"
+  short_description: "Vue 開發任務的強制載入入口，依詳細規則處理元件、狀態與驗收"
+  default_prompt: "使用 $vue-development 處理這個 Vue 任務。"
+
+policy:
+  allow_implicit_invocation: true

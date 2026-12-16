@@ -1,0 +1,7 @@
+interface:
+  display_name: "dola"
+  short_description: "以 Dola 路由並完成完整多代理工作流"
+  default_prompt: "使用 $dola 透過完整多代理工作流處理此需求。"
+
+policy:
+  allow_implicit_invocation: true

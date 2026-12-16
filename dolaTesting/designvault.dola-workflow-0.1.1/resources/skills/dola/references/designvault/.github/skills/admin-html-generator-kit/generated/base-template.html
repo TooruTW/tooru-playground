@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<!-- Canonical admin demo framework shell for demo-html-generator and SA output. -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>後台公版頁面</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    :root {
+      --color-bg: var(--bg-page);
+      --color-surface: var(--bg-surface);
+      --color-panel: var(--bg-subtle);
+      --color-line: var(--border);
+      --color-table-head: var(--primary-100);
+      --color-text: var(--text-main);
+      --color-muted: var(--text-muted);
+      --color-inverse: var(--white);
+      --color-teal-50: var(--primary-100);
+      --color-teal-100: var(--primary-100);
+      --color-teal-200: var(--primary-200);
+      --color-teal-700: var(--primary-500);
+      --color-teal-800: var(--primary-600);
+      --color-primary: var(--primary-500);
+      --color-primary-hover: var(--primary-600);
+      --color-secondary: var(--secondary-500);
+      --color-secondary-hover: var(--secondary-600);
+      --color-success: var(--success);
+      --color-warning-surface: var(--pending-100);
+      --color-warning: var(--pending-900);
+      --color-danger: var(--danger);
+      --color-danger-surface: var(--warning-soft);
+      --shadow-card: var(--shadow-1);
+      --sidebar-width: 64px;
+      --sidebar-expanded-width: 320px;
+      --sidebar-collapsed-width: 64px;
+      --current-sidebar-width: var(--sidebar-collapsed-width);
+      --topbar-height: 80px;
+      --radius-card: var(--radius-md);
+      --radius-control: var(--radius-sm);
+      --font-base: "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+      --text-sm: 14px;
+      --text-base: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    html { font-size: 16px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-base);
+      font-size: var(--text-base);
+      line-height: 1.5;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+      background: var(--color-bg);
+    }
+    .app-layout.is-sidebar-expanded {
+      --current-sidebar-width: var(--sidebar-expanded-width);
+    }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex: 0 0 var(--sidebar-width);
+      flex-direction: column;
+      width: var(--sidebar-width);
+      height: 100vh;
+      border-right: 1px solid var(--color-line);
+      background: var(--color-surface);
+      transition: width 0.2s ease, flex-basis 0.2s ease;
+    }
+    .sidebar.is-expanded {
+      flex-basis: var(--sidebar-expanded-width);
+      width: var(--sidebar-expanded-width);
+    }
+    .sidebar__brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 80px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--color-line);
+      font-weight: 800;
+      font-size: var(--text-base);
+    }
+    .sidebar__brand-main {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .sidebar.is-expanded .sidebar__brand {
+      justify-content: space-between;
+    }
+    .sidebar.is-expanded .sidebar__brand-main {
+      display: flex;
+    }
+    .sidebar__logo {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      background: var(--color-teal-700);
+      color: var(--color-inverse);
+    }
+    .sidebar__toggle {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--color-muted);
+    }
+    .sidebar__toggle:hover { background: var(--color-panel); }
+    .sidebar__nav {
+      display: grid;
+      gap: 4px;
+      padding: 16px 8px;
+      overflow: visible;
+      font-size: var(--text-base);
+    }
+    .sidebar__item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      width: 44px;
+      min-height: 44px;
+      border-radius: 4px;
+      padding: 0;
+      color: var(--color-text);
+      font-weight: 700;
+    }
+    .sidebar__item:hover { background: var(--color-panel); }
+    .sidebar__item.is-active {
+      background: var(--color-teal-50);
+      color: var(--color-teal-700);
+      box-shadow: inset 0 0 0 1px var(--color-teal-100);
+    }
+    .icon {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      color: currentColor;
+      flex: 0 0 auto;
+    }
+    .icon svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .sidebar__label,
+    .sidebar__brand-text {
+      display: none;
+    }
+    .sidebar.is-expanded .sidebar__label,
+    .sidebar.is-expanded .sidebar__brand-text {
+      display: inline;
+    }
+    .sidebar.is-expanded .sidebar__nav {
+      padding: 16px 8px;
+    }
+    .sidebar.is-expanded .sidebar__item {
+      justify-content: flex-start;
+      gap: 8px;
+      width: auto;
+      padding: 8px 12px;
+    }
+
+    .app-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(to bottom, var(--color-primary) 0, var(--color-primary) 248px, var(--color-bg) 248px, var(--color-bg) 100%);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--topbar-height);
+      padding: 0 24px;
+      color: var(--color-inverse);
+      background: var(--color-primary);
+    }
+    .topbar__start {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--text-sm);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    .breadcrumb > span:first-child {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
+    }
+    .breadcrumb__sep {
+      color: rgba(255, 255, 255, 0.66);
+    }
+    .topbar__meta {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 400;
+      font-size: var(--text-base);
+    }
+    .topbar__divider {
+      color: rgba(255, 255, 255, 0.54);
+      font-weight: 400;
+    }
+    .topbar__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--color-inverse);
+      font-weight: 400;
+      text-decoration: none;
+    }
+    .topbar__title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .mobile-nav-toggle,
+    .mobile-user-toggle {
+      display: none;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--color-inverse);
+    }
+    .mobile-nav-toggle:hover,
+    .mobile-user-toggle:hover { background: rgba(255, 255, 255, 0.16); }
+    .sidebar-overlay { display: none; }
+    .font-size-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .font-size-pill button {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .font-size-pill button { font-size: var(--text-base); }
+    .font-size-pill .is-active {
+      background: var(--color-surface);
+      color: var(--color-teal-800);
+      font-weight: 400;
+    }
+
+    .page {
+      display: grid;
+      gap: 16px;
+      padding: 0 16px 48px;
+    }
+    .page-card {
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-card);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-card);
+    }
+    .page-card--lift { margin-top: 0; }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .title-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .section-accent {
+      width: 4px;
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--primary-400) 0%, var(--primary-500) 100%);
+      flex: 0 0 auto;
+    }
+    h1, h2, p { margin: 0; }
+    .page-title,
+    .section-title {
+      font-size: var(--text-base);
+      line-height: 1.35;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+    .page-desc,
+    .tag,
+    .count,
+    .status {
+      font-size: var(--text-sm);
+    }
+    .field label,
+    table {
+      font-size: var(--text-base);
+    }
+    .page-desc {
+      margin-top: 4px;
+      color: var(--color-muted);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: var(--color-teal-50);
+      color: var(--color-teal-700);
+      padding: 4px 8px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .filter {
+      display: grid;
+      gap: 16px;
+      padding: 16px;
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .field {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+      font-weight: 700;
+    }
+    .field label {
+      color: var(--color-text);
+      font-weight: 800;
+    }
+    .field.is-required label::after {
+      content: " *";
+      color: var(--color-danger);
+    }
+    .field-error {
+      margin: 0;
+      color: var(--color-danger);
+      font-size: var(--text-sm);
+    }
+    .control.is-invalid {
+      border-color: var(--color-danger);
+    }
+    .control {
+      width: 100%;
+      height: 40px;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-control);
+      background: var(--color-surface);
+      color: var(--color-text);
+      padding: 0 12px;
+      outline: none;
+    }
+    textarea.control {
+      min-height: 104px;
+      padding: 8px 12px;
+      resize: vertical;
+    }
+    .control:focus {
+      border-color: var(--color-teal-200);
+      box-shadow: 0 0 0 3px rgba(43, 111, 101, 0.12);
+    }
+    .select-like {
+      appearance: none;
+      display: grid;
+      grid-template-columns: 1fr 40px;
+      align-items: stretch;
+      overflow: hidden;
+      width: 100%;
+      height: 40px;
+      border: 1px solid var(--gray-500);
+      border-radius: var(--radius-control);
+      background: var(--color-surface);
+      color: var(--color-muted);
+      padding: 0;
+      text-align: left;
+    }
+    .select-like__value {
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+    }
+    .select-like__arrow {
+      display: grid;
+      place-items: center;
+      border-left: 1px solid var(--gray-400);
+      background: var(--bg-subtle);
+      color: var(--color-text);
+    }
+    .filter-actions {
+      display: flex;
+      align-items: end;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-control);
+      padding: 8px 10px;
+      max-height: 36px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .button--primary {
+      background: var(--color-teal-700);
+      color: var(--color-inverse);
+    }
+    .button--primary:hover { background: var(--color-teal-800); }
+    .button--secondary {
+      background: var(--color-secondary);
+      color: var(--color-inverse);
+    }
+    .button--secondary:hover { background: var(--color-secondary-hover); }
+    .button--small {
+      gap: 4px;
+      padding: 6px 8px;
+      max-height: 32px;
+      font-size: var(--text-sm);
+    }
+    .button--gray {
+      background: var(--gray-600);
+      color: var(--color-inverse);
+    }
+    .button--gray:hover { background: var(--gray-700); }
+    .button--outline {
+      border-color: var(--color-teal-700);
+      background: transparent;
+      color: var(--color-teal-700);
+    }
+    .button--outline:hover { background: var(--color-teal-100); }
+    .button--danger {
+      background: var(--danger);
+      color: var(--color-inverse);
+    }
+    .button--danger:hover { background: var(--danger-hover); }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 16px 16px 0;
+    }
+    .toolbar__actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--color-line);
+      padding: 16px 16px 0;
+      font-weight: 700;
+    }
+    .tab {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--color-text);
+      padding: 0 0 8px;
+      font-weight: 400;
+    }
+    .tab.is-active {
+      border-bottom-color: var(--color-teal-700);
+      color: var(--color-teal-700);
+    }
+    .count {
+      margin-left: 4px;
+      border-radius: 999px;
+      background: var(--color-panel);
+      color: var(--color-muted);
+      padding: 2px 8px;
+      font-weight: 800;
+    }
+    .category-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .category-tab {
+      height: 48px;
+      border: 1px solid var(--primary-600);
+      border-bottom: 0;
+      border-radius: 8px 8px 0 0;
+      background: var(--primary-600);
+      color: var(--color-inverse);
+      padding: 0 16px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .category-tab:not(.is-active):hover {
+      border-color: var(--primary-700);
+      background: var(--primary-700);
+    }
+    .category-tab.is-active {
+      border-color: var(--secondary-500);
+      background: var(--secondary-500);
+      color: var(--color-inverse);
+    }
+    .filter-card {
+      border-top-left-radius: 0;
+    }
+
+    .table-wrap {
+      margin: 12px;
+      overflow-x: auto;
+      border: 1px solid var(--color-line);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      min-width: 920px;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+    }
+    thead { background: var(--color-table-head); }
+    th, td {
+      border-bottom: 1px solid var(--color-line);
+      padding: 12px;
+      vertical-align: middle;
+    }
+    th {
+      color: var(--color-text);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    tbody tr:nth-child(even) { background: var(--color-panel); }
+    tbody tr:hover { background: var(--color-teal-100); }
+    tbody tr:last-child td { border-bottom: 0; }
+    .link {
+      color: var(--color-teal-700);
+      font-weight: 800;
+    }
+    .table-action-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .table-action-icon {
+      display: inline-grid;
+      place-items: center;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--color-teal-700);
+      padding: 6px 8px;
+    }
+    .table-action-icon:hover {
+      background: var(--color-teal-100);
+    }
+    .table-action-text {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-teal-200);
+      border-radius: 4px;
+      background: var(--color-surface);
+      color: var(--color-teal-700);
+      padding: 6px 8px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .table-action-text:hover {
+      background: var(--color-teal-100);
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      width: fit-content;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .status--success {
+      background: var(--color-teal-50);
+      color: var(--color-success);
+    }
+    .status--warning {
+      background: var(--color-warning-surface);
+      color: var(--color-warning);
+    }
+    .status--neutral {
+      background: var(--color-panel);
+      color: var(--color-muted);
+      box-shadow: inset 0 0 0 1px var(--color-line);
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--color-line);
+      margin-top: 16px;
+      padding: 16px;
+      font-weight: 400;
+    }
+    .pager {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--color-muted);
+    }
+    .pager button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      min-height: 32px;
+      border: 0;
+      border-radius: var(--radius-control);
+      background: transparent;
+      color: inherit;
+      font-weight: 400;
+    }
+    .pager button:hover { background: var(--color-panel); }
+    .pager .is-current {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--color-teal-700);
+      color: var(--color-inverse);
+    }
+    .pagination__size {
+      width: auto;
+      height: 32px;
+    }
+
+    .info-grid,
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding: 16px;
+    }
+    .info-card,
+    .stat-card {
+      border: 1px solid var(--color-line);
+      border-radius: 8px;
+      background: var(--color-surface);
+      padding: 16px;
+    }
+    .info-card__label,
+    .stat-card__label {
+      color: var(--color-muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+    .info-card__value,
+    .stat-card__value {
+      margin-top: 8px;
+      font-size: var(--text-base);
+      font-weight: 900;
+    }
+    .action-bar {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: var(--current-sidebar-width);
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--color-line);
+      background: var(--color-surface);
+      box-shadow: 0 -4px 16px rgba(156, 161, 186, 0.25);
+      padding: 16px max(16px, env(safe-area-inset-bottom));
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(31, 41, 51, 0.44);
+    }
+    .modal-container {
+      width: min(560px, 100%);
+      border-radius: 12px;
+      background: var(--color-surface);
+      box-shadow: 0 16px 60px rgba(31, 41, 51, 0.24);
+    }
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+      padding: 16px;
+    }
+    .modal-header,
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .modal-header { border-bottom: 1px solid var(--color-line); }
+    .modal-title {
+      font-size: var(--text-base);
+      font-weight: 900;
+      color: var(--color-teal-700);
+      line-height: 1.25;
+    }
+    .modal-close {
+      display: inline-grid;
+      place-items: center;
+      border: 0;
+      border-radius: 4px;
+      max-height: 32px;
+      background: transparent;
+      color: var(--color-muted);
+      padding: 6px 8px;
+    }
+    .modal-close:hover {
+      background: var(--color-panel);
+      color: var(--color-text);
+    }
+    .modal-body {
+      display: grid;
+      gap: 16px;
+    }
+    .modal-footer {
+      border-top: 1px solid var(--color-line);
+      justify-content: flex-end;
+    }
+    .chart-panel {
+      min-height: 220px;
+      border: 1px dashed var(--color-line);
+      border-radius: 12px;
+      background: var(--color-panel);
+      padding: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .app-layout { display: block; }
+      .sidebar,
+      .sidebar.is-expanded {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: min(280px, calc(100vw - 48px));
+        height: 100vh;
+        min-height: 0;
+        border-right: 1px solid var(--color-line);
+        border-bottom: 0;
+        box-shadow: var(--shadow-card);
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .app-layout.is-mobile-drawer-open .sidebar { transform: translateX(0); }
+      .sidebar__brand,
+      .sidebar.is-expanded .sidebar__brand {
+        min-height: 56px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--color-line);
+      }
+      .sidebar__nav,
+      .sidebar.is-expanded .sidebar__nav {
+        display: grid;
+        flex: 0 1 auto;
+        flex-wrap: nowrap;
+        gap: 4px;
+        padding: 8px;
+      }
+      .sidebar__item,
+      .sidebar.is-expanded .sidebar__item {
+        justify-content: flex-start;
+        width: auto;
+        min-height: 44px;
+        padding: 8px 12px;
+      }
+      .sidebar__label,
+      .sidebar__brand-text,
+      .sidebar.is-expanded .sidebar__label,
+      .sidebar.is-expanded .sidebar__brand-text { display: inline; }
+      .sidebar__brand-main,
+      .sidebar.is-expanded .sidebar__brand-main { display: flex; }
+      .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        border: 0;
+        background: rgba(31, 41, 51, 0.44);
+      }
+      .sidebar-overlay.is-visible { display: block; }
+      .app-main {
+        background: linear-gradient(to bottom, var(--color-primary) 0, var(--color-primary) 296px, var(--color-bg) 296px, var(--color-bg) 100%);
+      }
+      .topbar {
+        position: relative;
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr) 40px;
+        align-items: center;
+        min-height: 0;
+        padding: 12px 16px;
+      }
+      .mobile-nav-toggle,
+      .mobile-user-toggle { display: grid; }
+      .mobile-nav-toggle { grid-column: 1; }
+      .mobile-user-toggle { grid-column: 3; }
+      .topbar__start {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        margin: 8px 0;
+      }
+      .topbar__context {
+        display: block;
+        flex: 0 0 auto;
+      }
+      .topbar__title {
+        text-align: left;
+      }
+      .breadcrumb {
+        flex-wrap: wrap;
+        gap: 4px;
+        justify-content: flex-end;
+        width: auto;
+        margin-left: auto;
+        text-align: right;
+      }
+      .topbar__meta {
+        position: absolute;
+        top: 56px;
+        right: 16px;
+        z-index: 40;
+        display: none;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 176px;
+        margin-left: 0;
+        border: 1px solid var(--color-line);
+        border-radius: 8px;
+        background: var(--color-surface);
+        box-shadow: var(--shadow-card);
+        color: var(--color-text);
+        font-size: var(--text-sm);
+        padding: 12px;
+      }
+      .topbar__meta.is-open { display: flex; }
+      .topbar__meta .topbar__user,
+      .topbar__divider { display: none; }
+      .topbar__link { color: var(--color-text); }
+      .topbar__meta .font-size-pill { color: var(--color-text); }
+      .page > *,
+      .page-card { min-width: 0; }
+      .filter-grid,
+      .info-grid,
+      .stat-grid { grid-template-columns: 1fr; }
+      .filter-actions { justify-content: flex-start; }
+      .category-tabs { overflow-x: auto; }
+      .table-wrap { max-width: 100%; }
+      table { min-width: 720px; }
+      .pagination { gap: 8px; }
+      .action-bar { left: 0; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="後台導覽" id="appSidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__brand-main">
+          <div class="sidebar__logo"><span class="icon" data-lucide="building-2" aria-hidden="true"></span></div>
+          <span class="sidebar__brand-text">資訊系統</span>
+        </div>
+        <button class="sidebar__toggle" type="button" id="sidebarToggle" aria-label="展開選單" aria-expanded="false">
+          <span class="icon" data-lucide="panel-left-open" aria-hidden="true"></span>
+        </button>
+      </div>
+      <nav class="sidebar__nav">
+        <a class="sidebar__item is-active" href="#" title="目前功能"><span class="icon" data-lucide="layout-dashboard" aria-hidden="true"></span><span class="sidebar__label">目前功能</span></a>
+        <a class="sidebar__item" href="#" title="資料管理"><span class="icon" data-lucide="database" aria-hidden="true"></span><span class="sidebar__label">資料管理</span></a>
+        <a class="sidebar__item" href="#" title="系統設定"><span class="icon" data-lucide="settings" aria-hidden="true"></span><span class="sidebar__label">系統設定</span></a>
+      </nav>
+    </aside>
+    <button class="sidebar-overlay" type="button" id="sidebarOverlay" aria-label="關閉選單" hidden></button>
+
+    <main class="app-main">
+      <header class="topbar">
+        <button class="mobile-nav-toggle" type="button" id="mobileNavToggle" aria-label="展開選單" aria-expanded="false" aria-controls="appSidebar"><span class="icon" data-lucide="menu" aria-hidden="true"></span></button>
+        <div class="topbar__start">
+          <div class="topbar__context"><div class="topbar__title">此頁標題</div></div>
+          <div class="breadcrumb" aria-label="目前位置"><span aria-label="首頁"><span class="icon" data-lucide="home" aria-hidden="true"></span></span><span class="breadcrumb__sep">/</span><span>上層功能</span><span class="breadcrumb__sep">/</span><span>此頁標題</span></div>
+        </div>
+        <button class="mobile-user-toggle" type="button" id="mobileUserToggle" aria-label="開啟使用者選單" aria-expanded="false" aria-controls="topbarMeta"><span class="icon" data-lucide="user-round" aria-hidden="true"></span></button>
+        <div class="topbar__meta" id="topbarMeta">
+          <span>字體大小</span>
+          <div class="font-size-pill" role="group" aria-label="字體大小">
+            <button type="button" aria-pressed="false">大</button>
+            <button class="is-active" type="button" aria-pressed="true">中</button>
+            <button type="button" aria-pressed="false">小</button>
+          </div>
+          <span class="topbar__divider">|</span>
+          <span class="topbar__user">王小明</span>
+          <span class="topbar__divider">|</span>
+          <a class="topbar__link" href="#">前台</a>
+          <span class="topbar__divider">|</span>
+          <a class="topbar__link" href="#"><span class="icon" data-lucide="log-out" aria-hidden="true"></span><span>登出</span></a>
+        </div>
+      </header>
+
+      <div class="page">
+        <div>
+          <div class="category-tabs" role="tablist" aria-label="分類頁籤">
+            <button class="category-tab is-active" type="button" role="tab" aria-selected="true">分類一</button>
+            <button class="category-tab" type="button" role="tab" aria-selected="false">分類二</button>
+            <button class="category-tab" type="button" role="tab" aria-selected="false">分類三</button>
+          </div>
+          <section class="page-card page-card--lift filter-card" aria-label="查詢條件">
+            <div class="filter">
+              <div class="filter-grid">
+                <div class="field">
+                  <label for="filterField">依欄位查詢</label>
+                  <button id="filterField" class="select-like" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="select-like__value">不拘</span>
+                    <span class="select-like__arrow"><span class="icon" data-lucide="chevron-down" aria-hidden="true"></span></span>
+                  </button>
+                </div>
+                <div class="field">
+                  <label for="keyword">關鍵字</label>
+                  <input id="keyword" class="control" type="text" placeholder="請輸入">
+                </div>
+                <div class="field">
+                  <label for="departmentFilter">部門</label>
+                  <button id="departmentFilter" class="select-like" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="select-like__value">不拘</span>
+                    <span class="select-like__arrow"><span class="icon" data-lucide="chevron-down" aria-hidden="true"></span></span>
+                  </button>
+                </div>
+                <div class="field">
+                  <label for="statusFilter">狀態</label>
+                  <button id="statusFilter" class="select-like" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="select-like__value">不拘</span>
+                    <span class="select-like__arrow"><span class="icon" data-lucide="chevron-down" aria-hidden="true"></span></span>
+                  </button>
+                </div>
+              </div>
+              <div class="filter-actions">
+                <button class="button button--primary" type="button"><span class="icon" data-lucide="search" aria-hidden="true"></span>查詢</button>
+                <button class="button button--gray" type="button"><span class="icon" data-lucide="list" aria-hidden="true"></span>列出全部</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="page-card">
+          <div class="toolbar">
+            <div class="toolbar__actions">
+              <button class="button button--small button--primary" type="button"><span class="icon" data-lucide="plus" aria-hidden="true"></span>新增</button>
+              <button class="button button--small button--gray" type="button"><span class="icon" data-lucide="download" aria-hidden="true"></span>匯出</button>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <button class="tab is-active" type="button">全部 <span class="count">29</span></button>
+            <button class="tab" type="button">啟用 <span class="count">20</span></button>
+            <button class="tab" type="button">停用 <span class="count">9</span></button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>序號</th>
+                  <th>欄位一</th>
+                  <th>欄位二</th>
+                  <th>狀態</th>
+                  <th>建立時間</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><span class="link">範例資料</span></td>
+                  <td>範例內容</td>
+                  <td><span class="status status--success">啟用</span></td>
+                  <td>2026/07/02 10:30</td>
+                  <td>
+                    <div class="table-action-group">
+                      <button class="table-action-icon" type="button" aria-label="檢視">
+                        <span class="icon" data-lucide="eye"></span>
+                      </button>
+                      <button class="table-action-icon" type="button" aria-label="編輯">
+                        <span class="icon" data-lucide="square-pen"></span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><span class="link">範例資料</span></td>
+                  <td>範例內容</td>
+                  <td><span class="status status--warning">待確認</span></td>
+                  <td>2026/07/01 09:20</td>
+                  <td>
+                    <div class="table-action-group">
+                      <button class="table-action-text" type="button">歷程</button>
+                      <button class="table-action-text" type="button">維護</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <p>第 1/3 頁，共 29 筆</p>
+            <div class="pager">
+              <button type="button">前頁</button>
+              <button class="is-current" type="button">1</button>
+              <button type="button">2</button>
+              <button type="button">3</button>
+              <button type="button">後頁</button>
+            </div>
+            <label class="sr-only" for="pageSize">每頁筆數</label>
+            <select id="pageSize" class="control pagination__size">
+              <option>10</option>
+              <option>20</option>
+              <option>50</option>
+            </select>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- component.modalOverlay reference: real overlay runtime covering the whole viewport, not a preview panel or window.alert(). Hidden by default; demo-html-generator output must reveal this pattern via CSS class toggling, never inline style. -->
+    <div class="modal-overlay" id="exampleModal" hidden>
+      <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="exampleModalTitle">
+        <div class="modal-header">
+          <h2 class="modal-title" id="exampleModalTitle">新增部門</h2>
+          <button class="modal-close" type="button" aria-label="關閉">
+            <span class="icon" data-lucide="x" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="field is-required">
+            <label for="exampleModalName">部門名稱</label>
+            <input id="exampleModalName" class="control" type="text" placeholder="請輸入部門名稱">
+          </div>
+          <div class="field is-required">
+            <label for="exampleModalCode">部門代碼</label>
+            <input id="exampleModalCode" class="control is-invalid" type="text" placeholder="請輸入部門代碼" aria-invalid="true" aria-describedby="exampleModalCodeError">
+            <p class="field-error" id="exampleModalCodeError">部門代碼不得重複，請重新輸入。</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="button button--gray" type="button">取消</button>
+          <button class="button button--primary" type="button"><span class="icon" data-lucide="save" aria-hidden="true"></span>儲存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const appLayout = document.querySelector(".app-layout");
+    const sidebar = document.getElementById("appSidebar");
+    const sidebarToggle = document.getElementById("sidebarToggle");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+    const mobileNavToggle = document.getElementById("mobileNavToggle");
+    const mobileUserToggle = document.getElementById("mobileUserToggle");
+    const topbarMeta = document.getElementById("topbarMeta");
+    const mobileQuery = window.matchMedia("(max-width: 768px)");
+
+    const setMobileDrawer = (isOpen) => {
+      appLayout.classList.toggle("is-mobile-drawer-open", isOpen);
+      sidebarOverlay.hidden = !isOpen;
+      sidebarOverlay.classList.toggle("is-visible", isOpen);
+      mobileNavToggle.setAttribute("aria-expanded", String(isOpen));
+      mobileNavToggle.setAttribute("aria-label", isOpen ? "關閉選單" : "展開選單");
+    };
+
+    const closeMobileUserMenu = () => {
+      topbarMeta.classList.remove("is-open");
+      mobileUserToggle.setAttribute("aria-expanded", "false");
+    };
+
+    sidebarToggle.addEventListener("click", () => {
+      if (mobileQuery.matches) {
+        setMobileDrawer(false);
+        return;
+      }
+      const expanded = sidebar.classList.toggle("is-expanded");
+      appLayout.classList.toggle("is-sidebar-expanded", expanded);
+      sidebarToggle.setAttribute("aria-expanded", String(expanded));
+      sidebarToggle.setAttribute("aria-label", expanded ? "收合選單" : "展開選單");
+      const toggleIcon = sidebarToggle.querySelector("[data-lucide]");
+      if (toggleIcon) {
+        toggleIcon.dataset.lucide = expanded ? "panel-left-close" : "panel-left-open";
+      }
+      if (window.lucide) {
+        window.lucide.createIcons({ attrs: { "stroke-width": "1.8" } });
+      }
+    });
+
+    mobileNavToggle.addEventListener("click", () => {
+      setMobileDrawer(!appLayout.classList.contains("is-mobile-drawer-open"));
+      closeMobileUserMenu();
+    });
+    sidebarOverlay.addEventListener("click", () => setMobileDrawer(false));
+    mobileUserToggle.addEventListener("click", () => {
+      const isOpen = topbarMeta.classList.toggle("is-open");
+      mobileUserToggle.setAttribute("aria-expanded", String(isOpen));
+      setMobileDrawer(false);
+    });
+    document.addEventListener("click", (event) => {
+      if (!topbarMeta.contains(event.target) && !mobileUserToggle.contains(event.target)) {
+        closeMobileUserMenu();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setMobileDrawer(false);
+        closeMobileUserMenu();
+      }
+    });
+    mobileQuery.addEventListener("change", () => {
+      setMobileDrawer(false);
+      closeMobileUserMenu();
+    });
+  </script>
+</body>
+</html>

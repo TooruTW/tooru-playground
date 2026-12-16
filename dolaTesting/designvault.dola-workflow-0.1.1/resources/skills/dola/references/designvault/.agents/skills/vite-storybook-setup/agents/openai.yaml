@@ -1,0 +1,7 @@
+interface:
+  display_name: "vite-storybook-setup"
+  short_description: "整合 Vite + Vue Storybook，完成安裝、掃描、設定與部署"
+  default_prompt: "使用 $vite-storybook-setup 執行 Vite Storybook 設定工作流。"
+
+policy:
+  allow_implicit_invocation: true

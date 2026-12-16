@@ -1,0 +1,7 @@
+interface:
+  display_name: "primevue-lookup-primevue"
+  short_description: "查詢 PrimeVue v4 官方元件、API 與 design tokens 文件"
+  default_prompt: "使用 $primevue-lookup-primevue 查詢 PrimeVue 官方文件。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "repo-hygiene"
+  short_description: "掃描垃圾檔、重複產物、ignore drift 與可清理輸出"
+  default_prompt: "使用 $repo-hygiene 執行 repo 衛生檢查工作流。"
+
+policy:
+  allow_implicit_invocation: true

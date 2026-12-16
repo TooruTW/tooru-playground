@@ -1,0 +1,7 @@
+interface:
+  display_name: "collab"
+  short_description: "多代理協作與 worker 分工、回呼及 fallback 工作流"
+  default_prompt: "使用 $collab 執行多代理協作工作流。"
+
+policy:
+  allow_implicit_invocation: true

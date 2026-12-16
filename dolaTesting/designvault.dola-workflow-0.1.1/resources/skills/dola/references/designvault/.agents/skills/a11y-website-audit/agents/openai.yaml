@@ -1,0 +1,7 @@
+interface:
+  display_name: "a11y-website-audit"
+  short_description: "掃描單一 URL 的台灣規範與 WCAG 2.2 無障礙問題"
+  default_prompt: "使用 $a11y-website-audit 執行網站無障礙掃描工作流。"
+
+policy:
+  allow_implicit_invocation: true

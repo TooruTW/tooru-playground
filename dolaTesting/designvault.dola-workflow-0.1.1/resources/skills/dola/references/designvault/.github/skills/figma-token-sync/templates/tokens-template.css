@@ -1,0 +1,225 @@
+/**
+ * tokens-template.css — 設計系統 Token 命名規範範本
+ *
+ * 此檔案為空白填入版，用於說明命名規範。
+ * 實際的 tokens.css 由 Style Dictionary 自動生成，請勿手動編輯生成後的檔案。
+ *
+ * 命名規則：--[category]-[variant]-[modifier]
+ *   category  = 頂層分類（color / spacing / radius / typography / shadow / opacity）
+ *   variant   = 次層分組（brand / semantic / base / size / weight）
+ *   modifier  = 具體 token 名（primary / error / 4 / body / semibold）
+ *
+ * 分組層數：最多三層（對應 Figma Tokens Studio 的 / 分組結構）
+ */
+
+:root {
+
+    /* ─────────────────────────────────────────
+     COLOR — 色彩
+     Figma: color/brand/...  → --color-brand-*
+     Figma: color/semantic/. → --color-semantic-*
+     Figma: color/base/...   → --color-base-*
+     ───────────────────────────────────────── */
+
+    /* 品牌色 */
+    --color-brand-primary:
+        /* 主要品牌色，CTA 按鈕、連結 */
+    ;
+    --color-brand-secondary:
+        /* 輔助品牌色 */
+    ;
+    --color-brand-accent:
+        /* 強調色 */
+    ;
+
+    /* 語意色（功能性） */
+    --color-semantic-error:
+        /* 錯誤狀態 */
+    ;
+    --color-semantic-success:
+        /* 成功狀態 */
+    ;
+    --color-semantic-warning:
+        /* 警告狀態 */
+    ;
+    --color-semantic-info:
+        /* 資訊狀態 */
+    ;
+    --color-semantic-action:
+        /* 可互動元素 */
+    ;
+
+    /* 基礎色（中性色） */
+    --color-base-white: ;
+    --color-base-black: ;
+    --color-base-100:
+        /* 最淺背景 */
+    ;
+    --color-base-200: ;
+    --color-base-300: ;
+    --color-base-400: ;
+    --color-base-500:
+        /* 中性基準 */
+    ;
+    --color-base-600: ;
+    --color-base-700: ;
+    --color-base-800: ;
+    --color-base-900:
+        /* 最深文字 */
+    ;
+
+
+    /* ─────────────────────────────────────────
+     SPACING — 間距
+     Figma: spacing/...  → --spacing-*
+     對應 Tailwind spacing scale（1 unit = 4px = 0.25rem）
+     ───────────────────────────────────────── */
+
+    --spacing-1:
+        /* 4px  = 0.25rem */
+    ;
+    --spacing-2:
+        /* 8px  = 0.5rem  */
+    ;
+    --spacing-3:
+        /* 12px = 0.75rem */
+    ;
+    --spacing-4:
+        /* 16px = 1rem    */
+    ;
+    --spacing-5:
+        /* 20px = 1.25rem */
+    ;
+    --spacing-6:
+        /* 24px = 1.5rem  */
+    ;
+    --spacing-8:
+        /* 32px = 2rem    */
+    ;
+    --spacing-10:
+        /* 40px = 2.5rem  */
+    ;
+    --spacing-12:
+        /* 48px = 3rem    */
+    ;
+    --spacing-16:
+        /* 64px = 4rem    */
+    ;
+    --spacing-20:
+        /* 80px = 5rem    */
+    ;
+    --spacing-24:
+        /* 96px = 6rem    */
+    ;
+
+
+    /* ─────────────────────────────────────────
+     RADIUS — 圓角
+     Figma: radius/... → --radius-*
+     ───────────────────────────────────────── */
+
+    --radius-none:
+        /* 0 */
+    ;
+    --radius-sm:
+        /* 4px  = 0.25rem */
+    ;
+    --radius-md:
+        /* 8px  = 0.5rem  */
+    ;
+    --radius-lg:
+        /* 16px = 1rem    */
+    ;
+    --radius-xl:
+        /* 24px = 1.5rem  */
+    ;
+    --radius-full:
+        /* 9999px，完全圓形 */
+    ;
+
+
+    /* ─────────────────────────────────────────
+     TYPOGRAPHY — 字體
+     Figma: typography/size/...   → --typography-size-*
+     Figma: typography/weight/... → --typography-weight-*
+     Figma: typography/leading/.. → --typography-leading-*
+     ───────────────────────────────────────── */
+
+    /* 字體大小 */
+    --typography-size-xs:
+        /* 12px = 0.75rem */
+    ;
+    --typography-size-sm:
+        /* 14px = 0.875rem */
+    ;
+    --typography-size-body:
+        /* 16px = 1rem    */
+    ;
+    --typography-size-lg:
+        /* 18px = 1.125rem */
+    ;
+    --typography-size-xl:
+        /* 20px = 1.25rem */
+    ;
+    --typography-size-heading-3:
+        /* 22px = 1.375rem */
+    ;
+    --typography-size-heading-2:
+        /* 28px = 1.75rem */
+    ;
+    --typography-size-heading-1:
+        /* 36px = 2.25rem */
+    ;
+
+    /* 字重 */
+    --typography-weight-regular:
+        /* 400 */
+    ;
+    --typography-weight-medium:
+        /* 500 */
+    ;
+    --typography-weight-semibold:
+        /* 600 */
+    ;
+    --typography-weight-bold:
+        /* 700 */
+    ;
+
+    /* 行高 */
+    --typography-leading-tight:
+        /* 1.25 */
+    ;
+    --typography-leading-normal:
+        /* 1.5  */
+    ;
+    --typography-leading-relaxed:
+        /* 1.75 */
+    ;
+
+
+    /* ─────────────────────────────────────────
+     SHADOW — 陰影
+     Figma: shadow/... → --shadow-*
+     ───────────────────────────────────────── */
+
+    --shadow-sm: ;
+    --shadow-md: ;
+    --shadow-lg: ;
+
+
+    /* ─────────────────────────────────────────
+     OPACITY — 透明度
+     Figma: opacity/... → --opacity-*
+     ───────────────────────────────────────── */
+
+    --opacity-disabled:
+        /* 0.4，停用狀態 */
+    ;
+    --opacity-overlay:
+        /* 0.6，遮罩層 */
+    ;
+    --opacity-subtle:
+        /* 0.08，淡底色 */
+    ;
+
+}

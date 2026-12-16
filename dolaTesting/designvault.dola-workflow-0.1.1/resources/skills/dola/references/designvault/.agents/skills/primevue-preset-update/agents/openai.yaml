@@ -1,0 +1,7 @@
+interface:
+  display_name: "primevue-preset-update"
+  short_description: "修改既有 PrimeVue Theme Preset 的 token 與主題色"
+  default_prompt: "使用 $primevue-preset-update 更新 PrimeVue Theme Preset。"
+
+policy:
+  allow_implicit_invocation: true

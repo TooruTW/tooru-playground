@@ -1,0 +1,41 @@
+{
+    "white": { "name": "white", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(255,255,255)", "hex": "#ffffff", "opacity": 1, "hex8": "#ffffffff" },
+    "black": { "name": "black", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(0,0,0)", "hex": "#000000", "opacity": 1, "hex8": "#000000ff" },
+    "link": { "name": "link", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(17,95,212)", "hex": "#115fd4", "opacity": 1, "hex8": "#115fd4ff" },
+    "danger": { "name": "danger", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(211,68,60)", "hex": "#d3443c", "opacity": 1, "hex8": "#d3443cff" },
+    "warning": { "name": "warning", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(254,160,60)", "hex": "#fea03c", "opacity": 1, "hex8": "#fea03cff" },
+    "success": { "name": "success", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(26,148,121)", "hex": "#1a9479", "opacity": 1, "hex8": "#1a9479ff" },
+    "gray": {
+        "100": { "name": "gray/100", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(248,249,250)", "hex": "#f8f9fa", "opacity": 1, "hex8": "#f8f9faff" },
+        "200": { "name": "gray/200", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(233,236,239)", "hex": "#e9ecef", "opacity": 1, "hex8": "#e9ecefff" },
+        "300": { "name": "gray/300", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(222,226,230)", "hex": "#dee2e6", "opacity": 1, "hex8": "#dee2e6ff" },
+        "400": { "name": "gray/400", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(206,212,218)", "hex": "#ced4da", "opacity": 1, "hex8": "#ced4daff" },
+        "500": { "name": "gray/500", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(173,181,189)", "hex": "#adb5bd", "opacity": 1, "hex8": "#adb5bdff" },
+        "600": { "name": "gray/600", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(108,117,125)", "hex": "#6c757d", "opacity": 1, "hex8": "#6c757dff" },
+        "700": { "name": "gray/700", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(73,80,87)", "hex": "#495057", "opacity": 1, "hex8": "#495057ff" },
+        "800": { "name": "gray/800", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(52,58,64)", "hex": "#343a40", "opacity": 1, "hex8": "#343a40ff" },
+        "900": { "name": "gray/900", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(33,37,41)", "hex": "#212529", "opacity": 1, "hex8": "#212529ff" }
+    },
+    "color01": {
+        "100": { "name": "color01/100", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(229,239,251)", "hex": "#e5effb", "opacity": 1, "hex8": "#e5effbff" },
+        "200": { "name": "color01/200", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(146,194,245)", "hex": "#92c2f5", "opacity": 1, "hex8": "#92c2f5ff" },
+        "300": { "name": "color01/300", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(113,173,241)", "hex": "#71adf1", "opacity": 1, "hex8": "#71adf1ff" },
+        "400": { "name": "color01/400", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(53,132,231)", "hex": "#3584e7", "opacity": 1, "hex8": "#3584e7ff" },
+        "500": { "name": "color01/500", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(0,96,187)", "hex": "#0060bb", "opacity": 1, "hex8": "#0060bbff" },
+        "600": { "name": "color01/600", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(1,95,184)", "hex": "#015fb8", "opacity": 1, "hex8": "#015fb8ff" },
+        "700": { "name": "color01/700", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(3,71,137)", "hex": "#034789", "opacity": 1, "hex8": "#034789ff" },
+        "800": { "name": "color01/800", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(3,56,105)", "hex": "#033869", "opacity": 1, "hex8": "#033869ff" },
+        "900": { "name": "color01/900", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(1,34,62)", "hex": "#01223e", "opacity": 1, "hex8": "#01223eff" }
+    },
+    "color02": {
+        "100": { "name": "color02/100", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(213,236,232)", "hex": "#d5ece8", "opacity": 1, "hex8": "#d5ece8ff" },
+        "200": { "name": "color02/200", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(159,212,205)", "hex": "#9fd4cd", "opacity": 1, "hex8": "#9fd4cdff" },
+        "300": { "name": "color02/300", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(120,194,182)", "hex": "#78c2b6", "opacity": 1, "hex8": "#78c2b6ff" },
+        "400": { "name": "color02/400", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(66,167,152)", "hex": "#42a798", "opacity": 1, "hex8": "#42a798ff" },
+        "500": { "name": "color02/500", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(6,136,119)", "hex": "#068877", "opacity": 1, "hex8": "#068877ff" },
+        "600": { "name": "color02/600", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(3,139,121)", "hex": "#038b79", "opacity": 1, "hex8": "#038b79ff" },
+        "700": { "name": "color02/700", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(4,128,111)", "hex": "#04806f", "opacity": 1, "hex8": "#04806fff" },
+        "800": { "name": "color02/800", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(2,101,85)", "hex": "#026555", "opacity": 1, "hex8": "#026555ff" },
+        "900": { "name": "color02/900", "type": "SOLID", "blendMode": "NORMAL", "description": "", "rgb": "rgb(1,80,67)", "hex": "#015043", "opacity": 1, "hex8": "#015043ff" }
+    }
+}

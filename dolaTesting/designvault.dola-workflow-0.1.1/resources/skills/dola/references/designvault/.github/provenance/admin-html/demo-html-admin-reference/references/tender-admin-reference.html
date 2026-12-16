@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>標案後台參考節點</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: 'hsl(var(--color-bg) / <alpha-value>)',
+            surface: 'hsl(var(--color-surface) / <alpha-value>)',
+            panel: 'hsl(var(--color-panel) / <alpha-value>)',
+            line: 'hsl(var(--color-line) / <alpha-value>)',
+            table: 'hsl(var(--color-table-head) / <alpha-value>)',
+            text: 'hsl(var(--color-text) / <alpha-value>)',
+            muted: 'hsl(var(--color-muted) / <alpha-value>)',
+            inverse: 'hsl(var(--color-inverse) / <alpha-value>)',
+            overlay: 'hsl(var(--color-overlay) / <alpha-value>)',
+            neutral: {
+              50: 'hsl(var(--color-neutral-50) / <alpha-value>)',
+              600: 'hsl(var(--color-neutral-600) / <alpha-value>)',
+              900: 'hsl(var(--color-neutral-900) / <alpha-value>)',
+              950: 'hsl(var(--color-neutral-950) / <alpha-value>)'
+            },
+            warningSurface: 'hsl(var(--color-warning-surface) / <alpha-value>)',
+            dangerSurface: 'hsl(var(--color-danger-surface) / <alpha-value>)',
+            teal: {
+              50: 'hsl(var(--color-teal-50) / <alpha-value>)',
+              100: 'hsl(var(--color-teal-100) / <alpha-value>)',
+              200: 'hsl(var(--color-teal-200) / <alpha-value>)',
+              400: 'hsl(var(--color-teal-400) / <alpha-value>)',
+              500: 'hsl(var(--color-teal-500) / <alpha-value>)',
+              600: 'hsl(var(--color-teal-600) / <alpha-value>)',
+              700: 'hsl(var(--color-teal-700) / <alpha-value>)',
+              800: 'hsl(var(--color-teal-800) / <alpha-value>)'
+            },
+            success: 'hsl(var(--color-success) / <alpha-value>)',
+            warning: 'hsl(var(--color-warning) / <alpha-value>)',
+            danger: 'hsl(var(--color-danger) / <alpha-value>)'
+          },
+          borderRadius: {
+            xl2: '1.25rem'
+          },
+          boxShadow: {
+            soft: '0 10px 30px -18px hsl(var(--color-shadow) / 0.55)',
+            card: '0 8px 24px -18px hsl(var(--color-shadow) / 0.35)'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Noto Sans TC', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    :root {
+      --color-primary: 172 40% 28%;
+      --color-primary-hue: 172;
+      --color-neutral-50: 210 24% 97%;
+      --color-neutral-600: 210 10% 31%;
+      --color-neutral-900: 220 24% 11%;
+      --color-neutral-950: 215 28% 15%;
+      --color-bg: 140 35% 97%;
+      --color-surface: 0 0% 100%;
+      --color-panel: 210 33% 98%;
+      --color-line: 144 22% 88%;
+      --color-table-head: 210 24% 97%;
+      --color-text: var(--color-neutral-900);
+      --color-muted: var(--color-neutral-600);
+      --color-inverse: 0 0% 100%;
+      --color-overlay: var(--color-neutral-950);
+      --color-shadow: var(--color-neutral-950);
+      --color-teal-50: var(--color-primary-hue) 34% 95%;
+      --color-teal-100: var(--color-primary-hue) 30% 88%;
+      --color-teal-200: var(--color-primary-hue) 25% 76%;
+      --color-teal-400: var(--color-primary-hue) 28% 60%;
+      --color-teal-500: var(--color-primary-hue) 32% 36%;
+      --color-teal-600: var(--color-primary-hue) 36% 32%;
+      --color-teal-700: var(--color-primary);
+      --color-teal-800: var(--color-primary-hue) 44% 22%;
+      --color-success: var(--color-teal-500);
+      --color-warning-surface: 38 100% 96%;
+      --color-warning: 38 92% 50%;
+      --color-danger-surface: 0 100% 98%;
+      --color-danger: 0 84% 60%;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: hsl(var(--color-bg));
+      color: hsl(var(--color-text));
+      font-size: 14px;
+    }
+
+    [x-cloak] {
+      display: none !important;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .lucide {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .main-content-shell {
+      background: linear-gradient(to bottom,
+          transparent 0,
+          transparent 92px,
+          hsl(var(--color-bg)) 92px,
+          hsl(var(--color-bg)) 100%);
+    }
+
+    .topbar-shell {
+      background: hsl(var(--color-teal-700));
+      border-bottom: 1px solid hsl(var(--color-line) / 0.15);
+    }
+
+    .reference-card {
+      border-radius: 1.25rem;
+      border: 1px solid hsl(var(--color-line));
+      background: hsl(var(--color-surface));
+      box-shadow: 0 8px 24px -18px hsl(var(--color-shadow) / 0.35);
+    }
+
+    .section-accent {
+      width: 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, hsl(var(--color-teal-500)) 0%, hsl(var(--color-teal-700)) 100%);
+      flex-shrink: 0;
+    }
+
+    .ghost-panel {
+      border: 1px dashed hsl(var(--color-line));
+      background: hsl(var(--color-panel));
+      border-radius: 1rem;
+    }
+
+    .component-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .component-card {
+      border: 1px solid hsl(var(--color-line));
+      border-radius: 1.125rem;
+      background: hsl(var(--color-surface));
+      padding: 1rem;
+      box-shadow: 0 8px 24px -20px hsl(var(--color-shadow) / 0.18);
+    }
+
+    .component-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      border-radius: 999px;
+      background: hsl(var(--color-teal-50));
+      padding: 0.25rem 0.625rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: hsl(var(--color-teal-700));
+    }
+
+    .component-stack>*+* {
+      margin-top: 0.75rem;
+    }
+
+    .node-preview {
+      border: 1px solid hsl(var(--color-line));
+      border-radius: 1rem;
+      background: hsl(var(--color-surface));
+      padding: 1rem;
+    }
+
+    .tab-shell {
+      border-radius: 0.875rem;
+      background: linear-gradient(180deg, hsl(var(--color-table-head)) 0%, hsl(var(--color-bg)) 100%);
+      padding: 0.5rem 0.5rem 0.75rem;
+    }
+
+    .tab-rail {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.25rem;
+      overflow-x: auto;
+      padding-bottom: 0.375rem;
+    }
+
+    .tab-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem 0.5rem 0 0;
+      padding: 0.625rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      color: hsl(var(--color-surface));
+      background: hsl(var(--color-muted) / 0.45);
+      box-shadow: inset 0 -1px 0 hsl(var(--color-line) / 0.3);
+    }
+
+    .tab-chip.is-active {
+      background: hsl(var(--color-teal-700));
+      color: white;
+    }
+
+    .tab-panel {
+      min-height: 14rem;
+      border-radius: 0.875rem;
+      border: 1px solid hsl(var(--color-line));
+      background: hsl(var(--color-surface));
+      padding: 0.875rem;
+      box-shadow: 0 1px 2px 0 hsl(var(--color-shadow) / 0.08);
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased">
+  <div class="min-h-screen"
+    x-data="{ menuOpen: false, sidebarCollapsed: false, toggleSidebar() { this.sidebarCollapsed = !this.sidebarCollapsed } }">
+    <div class="flex min-h-screen">
+      <aside class="hidden shrink-0 border-r border-line bg-surface transition-[width] duration-200 lg:flex lg:flex-col"
+        aria-label="桌面版範本導覽側欄" :class="sidebarCollapsed ? 'w-16' : 'w-80'">
+        <div class="flex min-h-20 items-center justify-between border-b border-line px-4"
+          :class="sidebarCollapsed ? 'justify-center px-2' : ''">
+          <div class="flex items-center gap-2" :class="sidebarCollapsed ? 'hidden' : 'flex'">
+            <div class="flex h-7 w-7 items-center justify-center rounded bg-teal-700 text-inverse">
+              <span data-lucide="globe" aria-hidden="true"></span>
+            </div>
+            <h1 class="text-base font-bold leading-6 tracking-tight">資訊系統</h1>
+          </div>
+          <button class="inline-flex h-8 w-8 items-center justify-center rounded text-muted hover:bg-panel"
+            @click="toggleSidebar()" :aria-label="sidebarCollapsed ? '展開選單' : '收合選單'" type="button">
+            <span x-show="!sidebarCollapsed" x-cloak data-lucide="panel-left-close" class="h-4 w-4"
+              aria-hidden="true"></span>
+            <span x-show="sidebarCollapsed" x-cloak data-lucide="panel-left-open" class="h-4 w-4"
+              aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <nav class="flex-1 py-3 text-base" aria-label="桌面版範本導覽" :class="sidebarCollapsed ? 'px-1' : 'px-2'">
+          <a class="mb-1 flex items-center gap-3 rounded-lg bg-teal-50 px-3 py-3 font-semibold text-teal-700 ring-1 ring-teal-100"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '範本總覽' : ''" href="#template-overview">
+            <span data-lucide="layout-template" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>範本總覽</span>
+          </a>
+          <a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-text hover:bg-panel"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '頁框結構' : ''" href="#template-shell">
+            <span data-lucide="panel-left-open" class="text-muted" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>頁框結構</span>
+          </a>
+          <a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-text hover:bg-panel"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '字級與層級' : ''" href="#template-type">
+            <span data-lucide="type" class="text-muted" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>字級與層級</span>
+          </a>
+          <a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-text hover:bg-panel"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '色彩系統' : ''" href="#template-color-system">
+            <span data-lucide="palette" class="text-muted" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>色彩系統</span>
+          </a>
+          <a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-text hover:bg-panel"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '頁首與麵包屑' : ''" href="#template-page-header">
+            <span data-lucide="panel-top" class="text-muted" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>頁首與麵包屑</span>
+          </a>
+          <a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-text hover:bg-panel"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '篩選區' : ''" href="#template-filter">
+            <span data-lucide="filter" class="text-muted" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>篩選區</span>
+          </a>
+          <a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-text hover:bg-panel"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '欄位控制項' : ''" href="#template-form-controls">
+            <span data-lucide="form-input" class="text-muted" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>欄位控制項</span>
+          </a>
+          <a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-text hover:bg-panel"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '進階查詢' : ''" href="#template-query-toggle">
+            <span data-lucide="sliders-horizontal" class="text-muted" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>進階查詢</span>
+          </a>
+          <a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-text hover:bg-panel"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '工具列與分頁' : ''" href="#template-toolbar">
+            <span data-lucide="square-menu" class="text-muted" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>工具列與分頁</span>
+          </a>
+          <a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-text hover:bg-panel"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '頁籤區塊' : ''" href="#template-tabs">
+            <span data-lucide="between-horizontal-start" class="text-muted" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>頁籤區塊</span>
+          </a>
+          <a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-text hover:bg-panel"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '區塊標題列' : ''" href="#template-section-header">
+            <span data-lucide="heading-2" class="text-muted" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>區塊標題列</span>
+          </a>
+          <a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-text hover:bg-panel"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '狀態徽章' : ''" href="#template-status-badges">
+            <span data-lucide="tags" class="text-muted" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>狀態徽章</span>
+          </a>
+          <a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-text hover:bg-panel"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '分頁控制' : ''" href="#template-pagination">
+            <span data-lucide="ellipsis" class="text-muted" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>分頁控制</span>
+          </a>
+          <a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-text hover:bg-panel"
+            :class="sidebarCollapsed ? 'mx-auto h-11 w-11 justify-center gap-0 rounded-xl px-0' : ''"
+            :title="sidebarCollapsed ? '空狀態卡片' : ''" href="#template-empty-state">
+            <span data-lucide="inbox" class="text-muted" aria-hidden="true"></span>
+            <span x-show="!sidebarCollapsed" x-cloak>空狀態卡片</span>
+          </a>
+        </nav>
+      </aside>
+
+      <div class="fixed inset-0 z-30 bg-overlay/30 lg:hidden" x-show="menuOpen" x-cloak @click="menuOpen = false"></div>
+      <aside class="fixed inset-y-0 left-0 z-40 w-80 shrink-0 border-r border-line bg-surface shadow-2xl lg:hidden"
+        aria-label="手機版範本導覽側欄" x-show="menuOpen" x-cloak x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0"
+        x-transition:leave="transition ease-in duration-150" x-transition:leave-start="translate-x-0"
+        x-transition:leave-end="-translate-x-full">
+        <div class="flex min-h-20 items-center justify-between border-b border-line px-4">
+          <div class="flex items-center gap-2">
+            <div class="flex h-7 w-7 items-center justify-center rounded bg-teal-700 text-inverse">
+              <span data-lucide="globe" aria-hidden="true"></span>
+            </div>
+            <h1 class="text-base font-bold leading-6 tracking-tight">樹木保護專業人員培訓考選資訊系統</h1>
+          </div>
+          <button class="inline-flex h-8 w-8 items-center justify-center rounded text-muted hover:bg-panel"
+            @click="menuOpen = false" aria-label="關閉選單" type="button">
+            <span data-lucide="panel-left-close" class="h-4 w-4" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <nav class="flex-1 px-2 py-3 text-base" aria-label="手機版範本導覽">
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg bg-teal-50 px-3 py-3 text-left font-semibold text-teal-700 ring-1 ring-teal-100"
+            href="#template-overview" @click="menuOpen = false">
+            <span data-lucide="layout-template" aria-hidden="true"></span>
+            範本總覽
+          </a>
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left font-medium text-text hover:bg-panel"
+            href="#template-shell" @click="menuOpen = false"><span data-lucide="panel-left-open" class="text-muted"
+              aria-hidden="true"></span>頁框結構</a>
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left font-medium text-text hover:bg-panel"
+            href="#template-type" @click="menuOpen = false"><span data-lucide="type" class="text-muted"
+              aria-hidden="true"></span>字級與層級</a>
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left font-medium text-text hover:bg-panel"
+            href="#template-color-system" @click="menuOpen = false"><span data-lucide="palette" class="text-muted"
+              aria-hidden="true"></span>色彩系統</a>
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left font-medium text-text hover:bg-panel"
+            href="#template-page-header" @click="menuOpen = false"><span data-lucide="panel-top" class="text-muted"
+              aria-hidden="true"></span>頁首與麵包屑</a>
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left font-medium text-text hover:bg-panel"
+            href="#template-filter" @click="menuOpen = false"><span data-lucide="filter" class="text-muted"
+              aria-hidden="true"></span>篩選區</a>
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left font-medium text-text hover:bg-panel"
+            href="#template-form-controls" @click="menuOpen = false"><span data-lucide="form-input" class="text-muted"
+              aria-hidden="true"></span>欄位控制項</a>
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left font-medium text-text hover:bg-panel"
+            href="#template-query-toggle" @click="menuOpen = false"><span data-lucide="sliders-horizontal"
+              class="text-muted" aria-hidden="true"></span>進階查詢</a>
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left font-medium text-text hover:bg-panel"
+            href="#template-toolbar" @click="menuOpen = false"><span data-lucide="square-menu" class="text-muted"
+              aria-hidden="true"></span>工具列與分頁</a>
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left font-medium text-text hover:bg-panel"
+            href="#template-tabs" @click="menuOpen = false"><span data-lucide="between-horizontal-start"
+              class="text-muted" aria-hidden="true"></span>頁籤區塊</a>
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left font-medium text-text hover:bg-panel"
+            href="#template-section-header" @click="menuOpen = false"><span data-lucide="heading-2" class="text-muted"
+              aria-hidden="true"></span>區塊標題列</a>
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left font-medium text-text hover:bg-panel"
+            href="#template-status-badges" @click="menuOpen = false"><span data-lucide="tags" class="text-muted"
+              aria-hidden="true"></span>狀態徽章</a>
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left font-medium text-text hover:bg-panel"
+            href="#template-pagination" @click="menuOpen = false"><span data-lucide="ellipsis" class="text-muted"
+              aria-hidden="true"></span>分頁控制</a>
+          <a class="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left font-medium text-text hover:bg-panel"
+            href="#template-empty-state" @click="menuOpen = false"><span data-lucide="inbox" class="text-muted"
+              aria-hidden="true"></span>空狀態卡片</a>
+        </nav>
+      </aside>
+
+      <div class="flex h-screen min-w-0 flex-1 flex-col overflow-hidden topbar-shell">
+        <header
+          class="relative z-20 flex min-h-20 items-center justify-between gap-4 bg-transparent px-4 text-inverse shadow-soft">
+          <div class="flex w-full items-center justify-between gap-4">
+            <div class="flex min-w-0 items-center gap-3">
+              <button
+                class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-inverse/15 text-inverse lg:hidden"
+                @click="menuOpen = !menuOpen" aria-label="展開選單">
+                <span data-lucide="menu" aria-hidden="true"></span>
+              </button>
+              <div class="flex min-w-0 items-center gap-2 whitespace-nowrap text-base font-semibold">
+                <span data-lucide="layout-dashboard" class="text-inverse/90" aria-hidden="true"></span>
+                <span class="text-inverse/70">></span>
+                <span>範本功能導覽</span>
+              </div>
+            </div>
+
+            <div class="flex min-w-0 items-center gap-2 text-base font-medium sm:gap-3">
+              <div class="hidden items-center gap-2 whitespace-nowrap sm:flex">
+                <span class="text-inverse/85">字體大小</span>
+                <button class="rounded-full px-1.5 py-0.5 text-inverse/85">大</button>
+                <button
+                  class="flex h-6 w-6 items-center justify-center rounded-full bg-surface text-teal-700">中</button>
+                <button class="rounded-full px-1.5 py-0.5 text-inverse/85">小</button>
+              </div>
+              <span class="hidden h-5 w-px bg-inverse/30 sm:block"></span>
+              <div class="flex items-center gap-1 whitespace-nowrap">
+                <span>你好，</span>
+                <span class="font-semibold">超級管理者(superAdmin)</span>
+              </div>
+              <span class="hidden h-5 w-px bg-inverse/30 sm:block"></span>
+              <button class="flex items-center gap-1 whitespace-nowrap">
+                <span>前台</span>
+              </button>
+              <span class="hidden h-5 w-px bg-inverse/30 sm:block"></span>
+              <button class="flex items-center gap-1 whitespace-nowrap">
+                <span data-lucide="log-out" aria-hidden="true"></span>
+                登出
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main class="main-content-shell flex-1 overflow-y-auto px-4 pb-5 pt-0">
+          <div class="mx-auto flex max-w-[1600px] flex-col gap-4 py-4">
+            <section id="template-overview" class="reference-card -mt-3 px-4 py-4">
+              <div class="mb-3 flex items-center justify-between gap-4 border-b border-line pb-3">
+                <div>
+                  <p class="text-base font-semibold text-text">參考節點</p>
+                  <p class="text-sm text-muted">已轉成你的後台語言，沿用深綠頁首、白卡片、淡綠描邊與細節型表單。</p>
+                </div>
+                <span class="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-700">Reference
+                  Node</span>
+              </div>
+
+              <div class="mb-4 component-grid xl:grid-cols-5">
+                <article class="component-card component-stack">
+                  <span class="component-label"><span data-lucide="layout-dashboard" aria-hidden="true"></span>
+                    Shell</span>
+                  <p class="text-base font-bold text-text">頁框骨架</p>
+                  <p class="text-sm leading-6 text-muted">側欄、頂部、內容容器與卡片間距規則。</p>
+                </article>
+                <article class="component-card component-stack">
+                  <span class="component-label"><span data-lucide="form-input" aria-hidden="true"></span> Form</span>
+                  <p class="text-base font-bold text-text">欄位群組</p>
+                  <p class="text-sm leading-6 text-muted">查詢欄、下拉、日期區間與主要/次要按鈕。</p>
+                </article>
+                <article class="component-card component-stack">
+                  <span class="component-label"><span data-lucide="table-properties" aria-hidden="true"></span>
+                    Data</span>
+                  <p class="text-base font-bold text-text">資料顯示</p>
+                  <p class="text-sm leading-6 text-muted">表格、狀態徽章、空狀態與分頁控制。</p>
+                </article>
+                <article class="component-card component-stack">
+                  <span class="component-label"><span data-lucide="palette" aria-hidden="true"></span> Color</span>
+                  <p class="text-base font-bold text-text">色彩系統</p>
+                  <p class="text-sm leading-6 text-muted">主色、語意色與中性色階的配置原則。</p>
+                </article>
+                <article class="component-card component-stack">
+                  <span class="component-label"><span data-lucide="package-2" aria-hidden="true"></span> Utility</span>
+                  <p class="text-base font-bold text-text">輔助元件</p>
+                  <p class="text-sm leading-6 text-muted">區塊標題列、進階查詢、提示面板與資訊列。</p>
+                </article>
+              </div>
+
+              <div class="grid gap-4 xl:grid-cols-[1.3fr_1fr]">
+                <article id="template-shell" class="reference-card p-4">
+                  <div class="mb-3 flex items-center justify-between gap-3">
+                    <div>
+                      <p class="text-base font-semibold">Node 01 - 頁框結構</p>
+                      <p class="text-sm text-muted">側欄、主色頁首、內容下沉的基本骨架。</p>
+                    </div>
+                    <span class="rounded-full bg-panel px-3 py-1 text-sm font-medium text-muted">Shell</span>
+                  </div>
+                  <div class="overflow-hidden rounded-xl border border-line">
+                    <div class="flex min-h-28 items-center bg-teal-800 px-4 text-inverse">
+                      <div class="flex items-center gap-2 text-base font-semibold">
+                        <span data-lucide="layout-dashboard" aria-hidden="true"></span>
+                        <span>右側主區塊</span>
+                      </div>
+                    </div>
+                    <div class="bg-surface px-4 py-4">
+                      <div class="grid gap-3 lg:grid-cols-[1.1fr_1fr_1fr]">
+                        <div class="rounded-lg border border-line bg-panel px-4 py-4 text-base font-medium">Header</div>
+                        <div class="rounded-lg border border-line bg-panel px-4 py-4 text-base font-medium">Main</div>
+                        <div class="rounded-lg border border-line bg-panel px-4 py-4 text-base font-medium">Card</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article id="template-type" class="reference-card p-4">
+                  <div class="mb-3 flex items-center justify-between gap-3">
+                    <div>
+                      <p class="text-base font-semibold">Node 02 - 字級與層級</p>
+                      <p class="text-sm text-muted">一般文字維持 16px，僅次要資訊縮小。</p>
+                    </div>
+                    <span class="rounded-full bg-panel px-3 py-1 text-sm font-medium text-muted">Type Scale</span>
+                  </div>
+
+                  <div class="space-y-3">
+                    <div class="rounded-lg border border-line px-4 py-3 text-base font-semibold">主要標題 16px</div>
+                    <div class="rounded-lg border border-line px-4 py-3 text-base">一般內容 16px</div>
+                    <div class="rounded-lg border border-line px-4 py-3 text-sm text-muted">備註 / 次要文字 14px</div>
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="inline-flex items-center gap-1 rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-700">
+                        <span data-lucide="badge-check" aria-hidden="true"></span>
+                        狀態徽章
+                      </span>
+                      <span
+                        class="inline-flex items-center gap-1 rounded-full bg-warningSurface px-3 py-1 text-sm font-semibold text-warning">
+                        <span data-lucide="circle-alert" aria-hidden="true"></span>
+                        次要提示
+                      </span>
+                    </div>
+                  </div>
+                </article>
+
+                <article id="template-color-system" class="reference-card p-4">
+                  <div class="mb-3 flex items-center justify-between gap-3">
+                    <div>
+                      <p class="text-base font-semibold">Node 02A - 色彩系統</p>
+                      <p class="text-sm text-muted">以深綠為主軸，搭配淡底、中性描邊與語意色，維持後台的穩定辨識度。</p>
+                    </div>
+                    <span class="rounded-full bg-panel px-3 py-1 text-sm font-medium text-muted">Color System</span>
+                  </div>
+
+                  <div class="space-y-4">
+                    <div class="grid gap-3 sm:grid-cols-2">
+                      <div class="rounded-xl border border-line bg-surface p-4">
+                        <div class="mb-3 flex items-center justify-between gap-3">
+                          <div>
+                            <p class="text-base font-semibold text-text">品牌與介面主色</p>
+                            <p class="text-sm text-muted">用於頁首、主要按鈕與重點導覽。</p>
+                          </div>
+                          <span
+                            class="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-700">Primary</span>
+                        </div>
+                        <div class="grid gap-3 sm:grid-cols-3">
+                          <div class="overflow-hidden rounded-lg border border-line bg-surface">
+                            <div class="h-16" style="background: hsl(var(--color-teal-700));"></div>
+                            <div class="space-y-1 px-3 py-3 text-sm">
+                              <p class="font-semibold text-text">Primary 700</p>
+                              <p class="font-mono text-xs text-muted">var(--color-primary)</p>
+                            </div>
+                          </div>
+                          <div class="overflow-hidden rounded-lg border border-line bg-surface">
+                            <div class="h-16" style="background: hsl(var(--color-teal-500));"></div>
+                            <div class="space-y-1 px-3 py-3 text-sm">
+                              <p class="font-semibold text-text">Primary 500</p>
+                              <p class="font-mono text-xs text-muted">var(--color-teal-500)</p>
+                            </div>
+                          </div>
+                          <div class="overflow-hidden rounded-lg border border-line bg-surface">
+                            <div class="h-16" style="background: hsl(var(--color-teal-50));"></div>
+                            <div class="space-y-1 px-3 py-3 text-sm">
+                              <p class="font-semibold text-text">Primary 50</p>
+                              <p class="font-mono text-xs text-muted">var(--color-teal-50)</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="rounded-xl border border-line bg-surface p-4">
+                        <div class="mb-3 flex items-center justify-between gap-3">
+                          <div>
+                            <p class="text-base font-semibold text-text">中性色與背景層級</p>
+                            <p class="text-sm text-muted">用來區分頁面底、卡片、邊框與次要文字。</p>
+                          </div>
+                          <span
+                            class="rounded-full bg-panel px-2.5 py-1 text-xs font-semibold text-muted">Neutral</span>
+                        </div>
+                        <div class="grid gap-3 lg:grid-cols-3">
+                          <div class="overflow-hidden rounded-lg border border-line bg-surface">
+                            <div class="grid h-16 grid-cols-2">
+                              <div style="background: hsl(var(--color-bg));"></div>
+                              <div style="background: hsl(var(--color-surface));"></div>
+                            </div>
+                            <div class="space-y-1 px-3 py-3 text-sm">
+                              <p class="font-semibold text-text">Page / Surface</p>
+                              <p class="font-mono text-xs text-muted">var(--color-bg) / var(--color-surface)</p>
+                            </div>
+                          </div>
+                          <div class="overflow-hidden rounded-lg border border-line bg-surface">
+                            <div class="grid h-16 grid-cols-2">
+                              <div style="background: hsl(var(--color-panel));"></div>
+                              <div style="background: hsl(var(--color-line));"></div>
+                            </div>
+                            <div class="space-y-1 px-3 py-3 text-sm">
+                              <p class="font-semibold text-text">Panel / Line</p>
+                              <p class="font-mono text-xs text-muted">var(--color-panel) / var(--color-line)</p>
+                            </div>
+                          </div>
+                          <div class="overflow-hidden rounded-lg border border-line bg-surface">
+                            <div class="grid h-16 grid-cols-3">
+                              <div style="background: hsl(var(--color-neutral-600));"></div>
+                              <div style="background: hsl(var(--color-neutral-900));"></div>
+                              <div style="background: hsl(var(--color-neutral-950));"></div>
+                            </div>
+                            <div class="space-y-1 px-3 py-3 text-sm">
+                              <p class="font-semibold text-text">Deep Gray / Neutral</p>
+                              <p class="font-mono text-xs text-muted">muted / text / overlay-shadow</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="rounded-xl border border-line bg-surface p-4">
+                      <div class="mb-3 flex items-center justify-between gap-3">
+                        <div>
+                          <p class="text-base font-semibold text-text">語意色使用情境</p>
+                          <p class="text-sm text-muted">成功、提醒、危險訊息維持一致的前景與背景對應。</p>
+                        </div>
+                        <span class="rounded-full bg-panel px-2.5 py-1 text-xs font-semibold text-muted">Semantic</span>
+                      </div>
+
+                      <div class="grid gap-3 lg:grid-cols-3">
+                        <div class="rounded-lg border border-line p-3">
+                          <div class="mb-3 h-14 rounded-md" style="background: hsl(var(--color-success));"></div>
+                          <div class="flex items-center justify-between gap-3">
+                            <div>
+                              <p class="text-base font-semibold text-text">成功 Success</p>
+                              <p class="text-sm text-muted">通過、完成、同步成功</p>
+                            </div>
+                            <span
+                              class="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 text-sm font-semibold text-success">
+                              <span data-lucide="circle-check-big" aria-hidden="true"></span>
+                              已通過
+                            </span>
+                          </div>
+                        </div>
+                        <div class="rounded-lg border border-line p-3">
+                          <div class="mb-3 h-14 rounded-md" style="background: hsl(var(--color-warning));"></div>
+                          <div class="flex items-center justify-between gap-3">
+                            <div>
+                              <p class="text-base font-semibold text-text">提醒 Warning</p>
+                              <p class="text-sm text-muted">待確認、需注意、流程阻塞</p>
+                            </div>
+                            <span
+                              class="inline-flex items-center gap-1 rounded-full bg-warningSurface px-2.5 py-1 text-sm font-semibold text-warning">
+                              <span data-lucide="circle-alert" aria-hidden="true"></span>
+                              待審核
+                            </span>
+                          </div>
+                        </div>
+                        <div class="rounded-lg border border-line p-3">
+                          <div class="mb-3 h-14 rounded-md" style="background: hsl(var(--color-danger));"></div>
+                          <div class="flex items-center justify-between gap-3">
+                            <div>
+                              <p class="text-base font-semibold text-text">危險 Danger</p>
+                              <p class="text-sm text-muted">刪除、失敗、不可逆操作</p>
+                            </div>
+                            <span
+                              class="inline-flex items-center gap-1 rounded-full bg-dangerSurface px-2.5 py-1 text-sm font-semibold text-danger ring-1 ring-danger/20">
+                              <span data-lucide="triangle-alert" aria-hidden="true"></span>
+                              請再次確認
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section id="template-page-header" class="reference-card px-4 py-4">
+              <div class="mb-4 flex items-center justify-between gap-4 border-b border-line pb-3">
+                <div>
+                  <p class="text-base font-semibold">Node 03 - 頁首與麵包屑</p>
+                  <p class="text-sm text-muted">對齊來源後台的深綠頂部、首頁 icon 與目前功能名稱。</p>
+                </div>
+                <span class="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-700">Page Header</span>
+              </div>
+
+              <div class="overflow-hidden rounded-[18px] border border-line bg-surface">
+                <div class="flex flex-wrap items-center justify-between gap-4 bg-teal-800 px-5 py-4 text-inverse">
+                  <div class="flex items-center gap-3 text-[15px] font-bold tracking-tight">
+                    <span data-lucide="house" aria-hidden="true"></span>
+                    <span class="text-inverse/70">&gt;</span>
+                    <span>資料上傳總覽</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-3 text-sm font-semibold text-inverse/90">
+                    <span>字體大小</span>
+                    <div class="flex items-center gap-2">
+                      <button class="rounded-full px-1.5 py-0.5">大</button>
+                      <button
+                        class="flex h-8 w-8 items-center justify-center rounded-full bg-surface font-bold text-teal-800">中</button>
+                      <button class="rounded-full px-1.5 py-0.5">小</button>
+                    </div>
+                    <span class="hidden h-5 w-px bg-inverse/20 sm:block"></span>
+                    <span>你好，超級管理者(superAdmin)</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="template-filter" class="reference-card px-4 py-4">
+              <div class="mb-4 flex items-center justify-between gap-4 border-b border-line pb-3">
+                <div>
+                  <p class="text-base font-semibold">Node 04 - 篩選區</p>
+                  <p class="text-sm text-muted">對應主頁上方搜尋條件區塊，欄位與按鈕採用細邊框、白底與深綠主按鈕。</p>
+                </div>
+                <span class="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-700">Filter Bar</span>
+              </div>
+
+              <div class="grid gap-4 xl:grid-cols-4">
+                <label class="space-y-2 text-base font-semibold">
+                  <span class="flex items-center gap-1 text-text"><span class="text-danger">*</span>依欄位查詢</span>
+                  <div class="flex overflow-hidden rounded-md border border-line bg-surface">
+                    <select class="h-10 w-24 border-0 border-r border-line bg-panel px-3 text-base outline-none">
+                      <option>不拘</option>
+                    </select>
+                    <input class="h-10 flex-1 border-0 px-3 text-base outline-none" value="請輸入" />
+                  </div>
+                </label>
+
+                <label class="space-y-2 text-base font-semibold">
+                  <span class="text-text">類別</span>
+                  <select class="h-10 w-full rounded-md border border-line bg-surface px-3 text-base outline-none">
+                    <option>不拘</option>
+                  </select>
+                </label>
+
+                <label class="space-y-2 text-base font-semibold">
+                  <span class="text-text">作物種類</span>
+                  <select class="h-10 w-full rounded-md border border-line bg-surface px-3 text-base outline-none">
+                    <option>不拘</option>
+                  </select>
+                </label>
+
+                <label class="space-y-2 text-base font-semibold">
+                  <span class="text-text">上傳單位</span>
+                  <select class="h-10 w-full rounded-md border border-line bg-surface px-3 text-base outline-none">
+                    <option>不拘</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="mt-4 grid gap-4 xl:grid-cols-[auto_1fr]">
+                <div class="space-y-2">
+                  <div class="text-base font-semibold text-text">時間</div>
+                  <div class="flex items-center gap-3">
+                    <div class="flex items-center rounded-md border border-line bg-surface px-3">
+                      <input class="h-10 w-40 border-0 text-base outline-none" value="請選擇" />
+                      <span data-lucide="calendar" class="text-muted" aria-hidden="true"></span>
+                    </div>
+                    <span class="text-base text-muted">~</span>
+                    <div class="flex items-center rounded-md border border-line bg-surface px-3">
+                      <input class="h-10 w-40 border-0 text-base outline-none" value="請選擇" />
+                      <span data-lucide="calendar" class="text-muted" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-end justify-end gap-2">
+                  <button
+                    class="inline-flex h-10 items-center gap-2 rounded-md bg-teal-700 px-4 text-base font-semibold text-inverse">
+                    <span data-lucide="search" aria-hidden="true"></span>
+                    查詢
+                  </button>
+                  <button
+                    class="inline-flex h-10 items-center gap-2 rounded-md bg-neutral-600 px-4 text-base font-semibold text-inverse">
+                    <span data-lucide="list" aria-hidden="true"></span>
+                    列出全部
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section id="template-form-controls" class="reference-card px-4 py-4">
+              <div class="mb-4 flex items-center justify-between gap-4 border-b border-line pb-3">
+                <div>
+                  <p class="text-base font-semibold">Node 05 - 欄位控制項</p>
+                  <p class="text-sm text-muted">可獨立組成表單元件庫的輸入欄、下拉欄、日期區間與按鈕樣式。</p>
+                </div>
+                <span class="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-700">Form Controls</span>
+              </div>
+
+              <div class="component-grid xl:grid-cols-3">
+                <article class="component-card component-stack">
+                  <span class="component-label">Input Group</span>
+                  <label class="space-y-2 text-base font-semibold">
+                    <span class="text-text">關鍵字查詢</span>
+                    <div class="flex overflow-hidden rounded-md border border-line bg-surface">
+                      <select class="h-10 w-24 border-0 border-r border-line bg-panel px-3 text-base outline-none">
+                        <option>不拘</option>
+                      </select>
+                      <input class="h-10 flex-1 border-0 px-3 text-base outline-none" value="請輸入" />
+                    </div>
+                  </label>
+                </article>
+
+                <article class="component-card component-stack">
+                  <span class="component-label">Date Range</span>
+                  <div class="space-y-2 text-base font-semibold">
+                    <div class="text-text">日期區間</div>
+                    <div class="flex flex-wrap items-center gap-3">
+                      <div class="flex items-center rounded-md border border-line bg-surface px-3">
+                        <input class="h-10 w-32 border-0 text-base outline-none" value="起始日" />
+                        <span data-lucide="calendar" class="text-muted" aria-hidden="true"></span>
+                      </div>
+                      <span class="text-muted">~</span>
+                      <div class="flex items-center rounded-md border border-line bg-surface px-3">
+                        <input class="h-10 w-32 border-0 text-base outline-none" value="結束日" />
+                        <span data-lucide="calendar" class="text-muted" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="component-card component-stack">
+                  <span class="component-label">Button Set</span>
+                  <div class="flex flex-wrap gap-2">
+                    <button
+                      class="inline-flex h-10 items-center gap-2 rounded-md bg-teal-700 px-4 text-base font-semibold text-inverse">
+                      <span data-lucide="search" aria-hidden="true"></span>
+                      查詢
+                    </button>
+                    <button
+                      class="inline-flex h-10 items-center gap-2 rounded-md bg-neutral-600 px-4 text-base font-semibold text-inverse">
+                      <span data-lucide="list" aria-hidden="true"></span>
+                      列出全部
+                    </button>
+                    <button
+                      class="inline-flex h-10 items-center gap-2 rounded-md border border-line bg-surface px-4 text-base font-semibold text-text">
+                      <span data-lucide="rotate-ccw" aria-hidden="true"></span>
+                      重設
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section id="template-query-toggle" class="reference-card px-4 py-4">
+              <div class="mb-4 flex items-center justify-between gap-4 border-b border-line pb-3">
+                <div>
+                  <p class="text-base font-semibold">Node 06 - 進階查詢觸發</p>
+                  <p class="text-sm text-muted">對應畫面中的「更多查詢條件」入口，可接收展開/收合互動。</p>
+                </div>
+                <span class="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-700">Query Toggle</span>
+              </div>
+
+              <div class="grid gap-4 xl:grid-cols-[auto_1fr]">
+                <div class="flex items-start">
+                  <button
+                    class="inline-flex h-10 items-center gap-2 rounded-md bg-teal-700 px-4 text-base font-semibold text-inverse">
+                    更多查詢條件
+                    <span data-lucide="chevron-down" aria-hidden="true"></span>
+                  </button>
+                </div>
+
+                <div class="ghost-panel px-4 py-4">
+                  <p class="text-base font-semibold text-text">互動說明</p>
+                  <p class="mt-2 text-sm leading-6 text-muted">
+                    建議與篩選區共用同一張卡片，點擊後展開更多欄位，例如區域、資料來源、狀態與建立者。
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="template-toolbar" class="reference-card px-4 py-4">
+              <div class="mb-4 flex items-center justify-between gap-4 border-b border-line pb-3">
+                <div>
+                  <p class="text-base font-semibold">Node 07 - 工具列與分頁</p>
+                  <p class="text-sm text-muted">按鈕群、狀態 tab、批次操作。</p>
+                </div>
+                <span class="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-700">Toolbar</span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2">
+                  <button
+                    class="inline-flex h-10 items-center gap-2 rounded-md bg-teal-700 px-4 text-base font-semibold text-inverse">
+                    <span data-lucide="circle-plus" aria-hidden="true"></span>
+                    新增
+                  </button>
+                  <button
+                    class="inline-flex h-10 items-center gap-2 rounded-md bg-danger px-4 text-base font-semibold text-inverse">
+                    <span data-lucide="trash-2" aria-hidden="true"></span>
+                    刪除
+                  </button>
+                  <button
+                    class="inline-flex h-10 items-center gap-2 rounded-md bg-neutral-600 px-4 text-base font-semibold text-inverse">
+                    <span data-lucide="download" aria-hidden="true"></span>
+                    匯出
+                  </button>
+                  <button
+                    class="inline-flex h-10 items-center gap-2 rounded-md border border-teal-200 bg-teal-50 px-4 text-base font-semibold text-teal-700">
+                    <span data-lucide="clock-3" aria-hidden="true"></span>
+                    查看上傳進度
+                  </button>
+                  <button
+                    class="inline-flex h-10 items-center gap-2 rounded-md border border-teal-200 bg-surface px-4 text-base font-semibold text-teal-700">
+                    <span data-lucide="badge-check" aria-hidden="true"></span>
+                    批次通過
+                  </button>
+                </div>
+
+                <p class="text-base font-medium text-text">已選取 000 筆資料</p>
+              </div>
+
+              <div class="mt-4 flex flex-wrap items-center gap-4 border-b border-line pb-3 text-base font-medium">
+                <button class="border-b-2 border-teal-700 pb-2 text-teal-700">全部 <span
+                    class="ml-1 rounded-full bg-panel px-2 py-0.5 text-xs font-semibold text-muted">29</span></button>
+                <button class="pb-2 text-text">上傳中 <span
+                    class="ml-1 rounded-full bg-panel px-2 py-0.5 text-xs font-semibold text-muted">0</span></button>
+                <button class="pb-2 text-text">AI 分析中 <span
+                    class="ml-1 rounded-full bg-panel px-2 py-0.5 text-xs font-semibold text-muted">0</span></button>
+                <button class="pb-2 text-text">待確認 <span
+                    class="ml-1 rounded-full bg-panel px-2 py-0.5 text-xs font-semibold text-muted">25</span></button>
+                <button class="pb-2 text-text">通過 <span
+                    class="ml-1 rounded-full bg-panel px-2 py-0.5 text-xs font-semibold text-muted">2</span></button>
+                <button class="pb-2 text-text">不通過 <span
+                    class="ml-1 rounded-full bg-panel px-2 py-0.5 text-xs font-semibold text-muted">0</span></button>
+              </div>
+
+              <div class="mt-4 overflow-hidden rounded-xl border border-line">
+                <table class="min-w-full border-separate border-spacing-0 text-base">
+                  <thead class="bg-table">
+                    <tr class="text-left">
+                      <th class="w-12 px-3 py-3"><input type="checkbox" class="h-4 w-4 rounded border-line"></th>
+                      <th class="px-3 py-3">序號</th>
+                      <th class="px-3 py-3">檔名</th>
+                      <th class="px-3 py-3">類別</th>
+                      <th class="px-3 py-3">品項 AI</th>
+                      <th class="px-3 py-3">主題 AI</th>
+                      <th class="px-3 py-3">摘要 AI</th>
+                      <th class="px-3 py-3">筆數 AI</th>
+                      <th class="px-3 py-3">上傳單位</th>
+                      <th class="px-3 py-3">上傳日期</th>
+                      <th class="px-3 py-3">版次</th>
+                      <th class="px-3 py-3">狀態</th>
+                      <th class="px-3 py-3">引用次數</th>
+                      <th class="px-3 py-3">歷程</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-t border-line hover:bg-teal-50/40">
+                      <td class="px-3 py-3"><input type="checkbox" class="h-4 w-4 rounded border-line"></td>
+                      <td class="px-3 py-3 font-semibold">27</td>
+                      <td class="px-3 py-3 font-medium text-teal-700">百大青農1...</td>
+                      <td class="px-3 py-3 text-muted">病蟲害紀錄 ／ 文件報告類</td>
+                      <td class="px-3 py-3">謝宗憲...</td>
+                      <td class="px-3 py-3">農業獎補助...</td>
+                      <td class="px-3 py-3">本資料彙整...</td>
+                      <td class="px-3 py-3 font-semibold">15 / 15</td>
+                      <td class="px-3 py-3">超級管理者</td>
+                      <td class="px-3 py-3">115/06/02 10:30</td>
+                      <td class="px-3 py-3">V1</td>
+                      <td class="px-3 py-3">
+                        <span
+                          class="inline-flex items-center gap-1 rounded-full bg-warningSurface px-2.5 py-1 text-sm font-semibold text-warning">
+                          <span data-lucide="circle-alert" aria-hidden="true"></span>
+                          待審核
+                        </span>
+                      </td>
+                      <td class="px-3 py-3">0</td>
+                      <td class="px-3 py-3 text-muted">↺</td>
+                    </tr>
+                    <tr class="border-t border-line hover:bg-teal-50/40">
+                      <td class="px-3 py-3"><input type="checkbox" class="h-4 w-4 rounded border-line"></td>
+                      <td class="px-3 py-3 font-semibold">1</td>
+                      <td class="px-3 py-3 font-medium text-teal-700">狗狗腦容量...</td>
+                      <td class="px-3 py-3 text-muted">研究報告 ／ 結構化文本</td>
+                      <td class="px-3 py-3">狗狗腦容量</td>
+                      <td class="px-3 py-3">狗狗腦容量...</td>
+                      <td class="px-3 py-3">已接收 狗...</td>
+                      <td class="px-3 py-3 font-semibold">17 / 17</td>
+                      <td class="px-3 py-3">超級管理者</td>
+                      <td class="px-3 py-3">115/05/18 10:53</td>
+                      <td class="px-3 py-3">V1</td>
+                      <td class="px-3 py-3">
+                        <span
+                          class="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 text-sm font-semibold text-success">
+                          <span data-lucide="circle-check-big" aria-hidden="true"></span>
+                          已通過
+                        </span>
+                      </td>
+                      <td class="px-3 py-3">0</td>
+                      <td class="px-3 py-3 text-muted">↺</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div
+                class="mt-4 flex flex-col items-center gap-3 border-t border-line pt-4 text-base sm:flex-row sm:justify-center">
+                <p class="font-medium text-text">第 1/3 頁，共 29 筆</p>
+                <div class="flex items-center gap-1 text-muted">
+                  <button class="rounded px-2 py-1 hover:bg-panel">«</button>
+                  <button class="rounded px-2 py-1 hover:bg-panel">‹</button>
+                  <button class="rounded-full bg-teal-700 px-2.5 py-1 font-semibold text-inverse">1</button>
+                  <button class="rounded px-2 py-1 hover:bg-panel">2</button>
+                  <button class="rounded px-2 py-1 hover:bg-panel">3</button>
+                  <button class="rounded px-2 py-1 hover:bg-panel">›</button>
+                  <button class="rounded px-2 py-1 hover:bg-panel">»</button>
+                </div>
+                <select class="h-9 rounded-md border border-line bg-surface px-3 text-base outline-none">
+                  <option>10</option>
+                  <option>20</option>
+                  <option>50</option>
+                </select>
+              </div>
+            </section>
+
+            <section id="template-tabs" class="reference-card px-4 py-4">
+              <div class="mb-4 flex items-center justify-between gap-4 border-b border-line pb-3">
+                <div>
+                  <p class="text-base font-semibold">Node 08 - 頁籤區塊</p>
+                  <p class="text-sm text-muted">對應圖表或報表頁常見的上方頁籤切換，搭配下方獨立內容卡片與右上操作按鈕。</p>
+                </div>
+                <span class="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-700">Tabs</span>
+              </div>
+
+              <div class="tab-shell">
+                <div class="tab-rail scrollbar-hide">
+                  <button class="tab-chip is-active" type="button">AI 服務用量趨勢</button>
+                  <button class="tab-chip" type="button">AI 服務滿意度趨勢</button>
+                </div>
+
+                <div class="tab-panel">
+                  <div class="mb-4 flex items-start justify-end">
+                    <button
+                      class="inline-flex h-8 items-center gap-1.5 rounded-md bg-teal-700 px-3 text-sm font-semibold text-inverse">
+                      <span data-lucide="image-up" aria-hidden="true"></span>
+                      匯出
+                    </button>
+                  </div>
+
+                  <div class="node-preview bg-surface">
+                    <div class="flex min-h-[8.5rem] items-end justify-between gap-3 overflow-hidden px-4 py-4">
+                      <div class="flex h-full flex-col justify-between text-xs text-text">
+                        <span>10,000</span>
+                        <span>7,500</span>
+                        <span>5,000</span>
+                        <span>2,500</span>
+                        <span>0</span>
+                      </div>
+                      <div class="relative flex h-[8.5rem] flex-1 items-end">
+                        <div class="absolute inset-x-0 bottom-7 h-px bg-teal-500"></div>
+                        <div class="flex w-full items-end justify-between px-2">
+                          <span class="h-2 w-2 rounded-full border-2 border-teal-400 bg-surface"></span>
+                          <span class="h-2 w-2 rounded-full border-2 border-teal-400 bg-surface"></span>
+                          <span class="h-2 w-2 rounded-full border-2 border-teal-400 bg-surface"></span>
+                          <span class="h-2 w-2 rounded-full border-2 border-teal-400 bg-surface"></span>
+                          <span class="h-2 w-2 rounded-full border-2 border-teal-400 bg-surface"></span>
+                          <span class="h-2 w-2 rounded-full border-2 border-teal-400 bg-surface"></span>
+                          <span class="h-2 w-2 rounded-full border-2 border-teal-400 bg-surface"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 px-4 pb-4 text-[11px] text-text">
+                      <div class="flex flex-wrap gap-4">
+                        <span>2026-05-18</span>
+                        <span>2026-05-19</span>
+                        <span>2026-05-20</span>
+                        <span>2026-05-21</span>
+                        <span>2026-05-22</span>
+                        <span>2026-05-28</span>
+                        <span>2026-06-02</span>
+                        <span>2026-06-03</span>
+                      </div>
+                      <div class="mx-auto flex items-center gap-2 text-sm font-medium text-text sm:mx-0">
+                        <span class="inline-block h-3.5 w-3.5 bg-teal-300"></span>
+                        請求次數
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="template-section-header" class="reference-card px-4 py-4">
+              <div class="mb-4 flex items-center justify-between gap-4 border-b border-line pb-3">
+                <div>
+                  <p class="text-base font-semibold">Node 09 - 區塊標題列</p>
+                  <p class="text-sm text-muted">對應結果卡片的標題樣式，使用左側色條與較重字級。</p>
+                </div>
+                <span class="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-700">Section
+                  Header</span>
+              </div>
+
+              <article class="reference-card px-4 py-4">
+                <div class="flex items-start gap-3 border-b border-line pb-4">
+                  <div class="section-accent h-7"></div>
+                  <div>
+                    <p class="text-[1.35rem] font-extrabold tracking-tight text-text">各場區作物上傳明細</p>
+                    <p class="mt-1 text-sm text-muted">列表與結果區塊可沿用同一套標題列，讓空狀態與有資料狀態一致。</p>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <section id="template-status-badges" class="reference-card px-4 py-4">
+              <div class="mb-4 flex items-center justify-between gap-4 border-b border-line pb-3">
+                <div>
+                  <p class="text-base font-semibold">Node 10 - 狀態徽章</p>
+                  <p class="text-sm text-muted">表格、卡片與流程狀態可共用的成功、提醒、草稿與資訊標籤。</p>
+                </div>
+                <span class="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-700">Status Badges</span>
+              </div>
+
+              <div class="component-grid xl:grid-cols-4">
+                <article class="component-card component-stack">
+                  <span class="component-label">Success</span>
+                  <span
+                    class="inline-flex w-fit items-center gap-1 rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-success">
+                    <span data-lucide="circle-check-big" aria-hidden="true"></span>
+                    已通過
+                  </span>
+                </article>
+                <article class="component-card component-stack">
+                  <span class="component-label">Warning</span>
+                  <span
+                    class="inline-flex w-fit items-center gap-1 rounded-full bg-warningSurface px-3 py-1 text-sm font-semibold text-warning">
+                    <span data-lucide="circle-alert" aria-hidden="true"></span>
+                    待審核
+                  </span>
+                </article>
+                <article class="component-card component-stack">
+                  <span class="component-label">Neutral</span>
+                  <span
+                    class="inline-flex w-fit items-center gap-1 rounded-full bg-panel px-3 py-1 text-sm font-semibold text-muted ring-1 ring-line">
+                    <span data-lucide="clock-3" aria-hidden="true"></span>
+                    草稿
+                  </span>
+                </article>
+                <article class="component-card component-stack">
+                  <span class="component-label">Info</span>
+                  <span
+                    class="inline-flex w-fit items-center gap-1 rounded-full bg-surface px-3 py-1 text-sm font-semibold text-teal-700 ring-1 ring-teal-200">
+                    <span data-lucide="badge-info" aria-hidden="true"></span>
+                    已同步
+                  </span>
+                </article>
+              </div>
+            </section>
+
+            <section id="template-pagination" class="reference-card px-4 py-4">
+              <div class="mb-4 flex items-center justify-between gap-4 border-b border-line pb-3">
+                <div>
+                  <p class="text-base font-semibold">Node 11 - 分頁控制</p>
+                  <p class="text-sm text-muted">列表頁常用的總筆數說明、頁碼、每頁筆數切換與資訊列。</p>
+                </div>
+                <span class="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-700">Pagination</span>
+              </div>
+
+              <div class="component-grid xl:grid-cols-[1.3fr_0.9fr]">
+                <article class="component-card component-stack">
+                  <span class="component-label">Pager</span>
+                  <div class="flex flex-col items-center gap-3 text-base sm:flex-row sm:justify-between">
+                    <p class="font-medium text-text">第 1/12 頁，共 234 筆</p>
+                    <div class="flex items-center gap-1 text-muted">
+                      <button class="rounded px-2 py-1 hover:bg-panel">«</button>
+                      <button class="rounded px-2 py-1 hover:bg-panel">‹</button>
+                      <button class="rounded-full bg-teal-700 px-2.5 py-1 font-semibold text-inverse">1</button>
+                      <button class="rounded px-2 py-1 hover:bg-panel">2</button>
+                      <button class="rounded px-2 py-1 hover:bg-panel">3</button>
+                      <button class="rounded px-2 py-1 hover:bg-panel">›</button>
+                      <button class="rounded px-2 py-1 hover:bg-panel">»</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="component-card component-stack">
+                  <span class="component-label">Page Size</span>
+                  <div class="flex items-center justify-between gap-3">
+                    <p class="text-sm font-medium text-muted">每頁顯示</p>
+                    <select class="h-9 rounded-md border border-line bg-surface px-3 text-base outline-none">
+                      <option>10</option>
+                      <option>20</option>
+                      <option>50</option>
+                    </select>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section id="template-empty-state" class="reference-card px-4 py-4">
+              <div class="mb-4 flex items-center justify-between gap-4 border-b border-line pb-3">
+                <div>
+                  <p class="text-base font-semibold">Node 12 - 空狀態卡片</p>
+                  <p class="text-sm text-muted">對應查詢後無資料時的結果呈現，保留標題與狀態文案。</p>
+                </div>
+                <span class="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-700">Empty State</span>
+              </div>
+
+              <article class="reference-card px-4 py-4">
+                <div class="mb-5 flex items-center gap-3 border-b border-line pb-4">
+                  <div class="section-accent h-6"></div>
+                  <div>
+                    <p class="text-xl font-extrabold tracking-tight text-text">各場區作物上傳明細</p>
+                    <p class="mt-1 text-sm text-muted">列表區塊標題與說明可沿用同一種卡片表頭。</p>
+                  </div>
+                </div>
+
+                <div class="ghost-panel px-4 py-8 text-center">
+                  <div
+                    class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-surface text-muted ring-1 ring-line">
+                    <span data-lucide="file-search" aria-hidden="true"></span>
+                  </div>
+                  <p class="mt-4 text-lg font-semibold text-text">無資料狀態</p>
+                  <p class="mt-2 text-sm text-muted">目前查詢條件下沒有符合的資料，可調整條件後重新查詢。</p>
+                </div>
+              </article>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (globalThis.lucide) {
+        globalThis.lucide.createIcons({
+          attrs: {
+            'stroke-width': '1.8'
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

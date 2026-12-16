@@ -1,0 +1,7 @@
+interface:
+  display_name: "memory-scar-tissue"
+  short_description: "把昂貴錯誤與團隊教訓整理成可觸發的 scar memory"
+  default_prompt: "使用 $memory-scar-tissue 執行 scar memory 整理工作流。"
+
+policy:
+  allow_implicit_invocation: true

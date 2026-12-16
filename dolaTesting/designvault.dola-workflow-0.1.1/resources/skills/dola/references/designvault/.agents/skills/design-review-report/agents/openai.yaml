@@ -1,0 +1,7 @@
+interface:
+  display_name: "design-review-report"
+  short_description: "接收設計審查結果，產出自包含的 HTML 報告"
+  default_prompt: "使用 $design-review-report 執行設計審查報告工作流。"
+
+policy:
+  allow_implicit_invocation: true

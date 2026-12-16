@@ -1,0 +1,7 @@
+interface:
+  display_name: "admin-html-generator-kit"
+  short_description: "維護標案後台 HTML 生成規格與公版元件規則"
+  default_prompt: "使用 $admin-html-generator-kit 執行後台 HTML 生成工作流。"
+
+policy:
+  allow_implicit_invocation: true

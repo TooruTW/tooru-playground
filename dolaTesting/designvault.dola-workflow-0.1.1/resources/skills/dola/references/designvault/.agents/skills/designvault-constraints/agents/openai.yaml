@@ -1,0 +1,7 @@
+interface:
+  display_name: "designvault-constraints"
+  short_description: "套用 DesignVault 專案約束、技術棧與輸出規則"
+  default_prompt: "使用 $designvault-constraints 檢查工作是否符合專案約束。"
+
+policy:
+  allow_implicit_invocation: true

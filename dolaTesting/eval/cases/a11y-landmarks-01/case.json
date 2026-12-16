@@ -1,0 +1,15 @@
+{
+  "id": "a11y-landmarks-01",
+  "skill": "a11y-landmarks",
+  "domain": "無障礙",
+  "model": "claude-sonnet-5-5",
+  "maxTurns": 60,
+  "timeoutMin": 20,
+  "maxUserReplies": 2,
+  "reps": 5,
+  "judge": {
+    "exclude": [
+      "a11y-report/"
+    ]
+  }
+}

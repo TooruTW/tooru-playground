@@ -1,0 +1,329 @@
+{
+  "_metadata": {
+    "version": "1.0",
+    "description": "Design System Constraints 定義 — 與 tokens.json 配套使用",
+    "last-updated": "2026-03-31",
+    "maintainer": "design-system-team",
+    "breaking-changes": [],
+    "changelog": [
+      {
+        "version": "1.0",
+        "date": "2026-03-31",
+        "description": "Initial release: Typography, Color, Radius, Spacing constraints"
+      }
+    ]
+  },
+
+  "constraints": {
+    "typography": {
+      "min-font-size": {
+        "value": "12px",
+        "level": "hard",
+        "applies-to": ["all-text"],
+        "reason": "WCAG 2.2 AA 無障礙合規，確保低視力用戶可讀",
+        "wcag-reference": "Success Criterion 1.4.3 Contrast (Minimum)",
+        "exceptions": [
+          {
+            "applies-to": ["system-metadata", "version-numbers"],
+            "override": "可用 11px",
+            "approval-required": "true",
+            "reason": "系統級別元數據，非主要內容"
+          }
+        ]
+      },
+
+      "contrast-ratio": {
+        "level": "hard",
+        "subtypes": [
+          {
+            "type": "body-text",
+            "min-ratio": "4.5:1",
+            "applies-to": ["正文", "description"],
+            "wcag-level": "AA"
+          },
+          {
+            "type": "large-text",
+            "min-ratio": "3:1",
+            "applies-to": ["18px+"],
+            "wcag-level": "AA"
+          },
+          {
+            "type": "ui-elements",
+            "min-ratio": "3:1",
+            "applies-to": ["borders", "focus-indicators"],
+            "wcag-level": "AA"
+          }
+        ],
+        "reason": "色弱或低視力用戶的文字可讀性",
+        "verification-tool": "WebAIM Contrast Checker (https://webaim.org/resources/contrastchecker/)"
+      },
+
+      "recommended-sizes": {
+        "level": "soft",
+        "description": "推薦使用的字體大小層級",
+        "base-unit": "px",
+        "scale": [12, 14, 16, 18, 20, 24, 28, 32, 36],
+        "reason": "視覺層級清晰，易於維護 CSS 變數",
+        "css-var-pattern": "var(--typography-size-{name})"
+      },
+
+      "line-height": {
+        "level": "soft",
+        "subtypes": [
+          {
+            "type": "body",
+            "recommended": "1.5 to 1.75",
+            "reason": "正文可讀性最佳"
+          },
+          {
+            "type": "heading",
+            "recommended": "1.2 to 1.3",
+            "reason": "標題緊湊感"
+          }
+        ]
+      }
+    },
+
+    "color": {
+      "allowed-palettes": {
+        "level": "hard",
+        "categories": [
+          {
+            "name": "brand",
+            "variants": ["primary", "secondary", "accent"],
+            "purpose": "品牌識別色"
+          },
+          {
+            "name": "semantic",
+            "variants": ["error", "success", "warning", "info"],
+            "purpose": "功能性語意色"
+          },
+          {
+            "name": "base",
+            "variants": ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"],
+            "purpose": "中性基礎色盤"
+          }
+        ],
+        "reason": "系統一致性，集中管理和維護"
+      },
+
+      "cta-button": {
+        "level": "hard",
+        "required-token": "--color-brand-primary",
+        "applies-to": [
+          "購買/支付 CTA",
+          "提交表單",
+          "登錄/註冊",
+          "主要行動按鈕"
+        ],
+        "reason": "品牌識別 + UX 一致性，用戶快速識別主要行動",
+        "exceptions": []
+      },
+
+      "semantic-color-usage": {
+        "level": "hard",
+        "rules": [
+          {
+            "color": "--color-semantic-error",
+            "use-cases": ["錯誤提示", "驗證失敗", "危險操作", "刪除確認"],
+            "forbidden-use-cases": ["普通紅色強調", "品牌色替代"],
+            "reason": "色弱用戶需要語意一致性"
+          },
+          {
+            "color": "--color-semantic-success",
+            "use-cases": ["成功確認", "完成狀態", "操作成功"],
+            "forbidden-use-cases": ["正向感受的隨意使用", "装飾"],
+            "reason": "語意明確，減少誤解"
+          },
+          {
+            "color": "--color-semantic-warning",
+            "use-cases": ["警告提示", "冷靜注意", "即將發生的事項"],
+            "forbidden-use-cases": ["正向強調", "品牌元素"],
+            "reason": "使用者能快速識別風險"
+          },
+          {
+            "color": "--color-semantic-info",
+            "use-cases": ["信息提示", "幫助說明", "中立信息"],
+            "forbidden-use-cases": ["品牌色替代", "主要 CTA"],
+            "reason": "區分信息優先度"
+          }
+        ]
+      },
+
+      "neutral-color-hierarchy": {
+        "level": "soft",
+        "guidance": [
+          {
+            "usage": "正文 / 主要內容",
+            "recommended": ["--color-base-900", "--color-base-800"]
+          },
+          {
+            "usage": "次要文字 / 說明",
+            "recommended": ["--color-base-700", "--color-base-600"]
+          },
+          {
+            "usage": "禁用 / 不活躍",
+            "recommended": ["--color-base-500", "--color-base-400"]
+          },
+          {
+            "usage": "背景 / 分隔線",
+            "recommended": ["--color-base-100", "--color-base-50"]
+          }
+        ]
+      }
+    },
+
+    "radius": {
+      "allowed-values": {
+        "level": "hard",
+        "values": [
+          {
+            "px": "4",
+            "use-case": "小型、精細元件",
+            "examples": ["輸入框邊角", "小按鈕", "密集控制項"]
+          },
+          {
+            "px": "8",
+            "use-case": "標準元件、卡片",
+            "examples": ["按鈕", "卡片", "對話框"]
+          },
+          {
+            "px": "16",
+            "use-case": "大容器、柔和",
+            "examples": ["大卡片", "面板", "主容器"]
+          },
+          {
+            "px": "9999",
+            "use-case": "完全圓形",
+            "examples": ["頭像", "徽章", "全圓按鈕"]
+          }
+        ],
+        "reason": "系統一致性 + Tailwind 相容性",
+        "tailwind-mapping": {
+          "4": "rounded-sm",
+          "8": "rounded",
+          "16": "rounded-lg",
+          "9999": "rounded-full"
+        }
+      },
+
+      "no-custom-values": {
+        "level": "hard",
+        "forbidden": ["2px", "6px", "10px", "12px", "任何其他值"],
+        "reason": "維持系統簡潔性"
+      }
+    },
+
+    "spacing": {
+      "base-unit": {
+        "value": "4px",
+        "level": "hard",
+        "reason": "Tailwind CSS 原生單位，響應式設計基礎"
+      },
+
+      "allowed-multiples": {
+        "level": "hard",
+        "base": "4px",
+        "multiples": [1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16],
+        "allowed-values": [
+          "4px", "8px", "12px", "16px", "20px",
+          "24px", "32px", "40px", "48px", "56px", "64px"
+        ],
+        "reason": "視覺節奏統一，Tailwind 兼容"
+      },
+
+      "not-allowed": {
+        "level": "hard",
+        "forbidden-pattern": "非 4px 倍數",
+        "examples": ["1px", "3px", "5px", "7px", "9px", "11px", "13px", "15px", "17px"],
+        "reason": "系統維護性"
+      },
+
+      "recommended-combinations": {
+        "level": "soft",
+        "patterns": [
+          {
+            "name": "卡片內部",
+            "padding": ["16px", "24px"],
+            "gap": ["8px", "12px"],
+            "reason": "視覺層級和呼吸感"
+          },
+          {
+            "name": "相鄰元素間距",
+            "rule": "外距 > 內距",
+            "example": "Card padding 16px → elements gap 8px"
+          },
+          {
+            "name": "容器間距",
+            "values": ["16px", "24px", "32px"],
+            "use-case": "頁面級別間距"
+          }
+        ]
+      }
+    },
+
+    "interaction": {
+      "transition-duration": {
+        "level": "soft",
+        "recommendations": [
+          {
+            "type": "Hover 反應",
+            "duration": "150-200ms",
+            "reason": "快速即時反饋"
+          },
+          {
+            "type": "Modal / Sidebar",
+            "duration": "300-400ms",
+            "reason": "充足但不冗長"
+          },
+          {
+            "type": "頁面轉場",
+            "duration": "400-500ms",
+            "reason": "沉浸感，但不過度"
+          },
+          {
+            "type": "消息提示消失",
+            "duration": "200-300ms",
+            "reason": "溫和退出"
+          }
+        ]
+      },
+
+      "no-continuous-flashing": {
+        "level": "hard",
+        "forbidden": ["連續閃爍（>3Hz）"],
+        "reason": "防止癲癇觸發（WCAG 合規）"
+      },
+
+      "keyboard-accessibility": {
+        "level": "hard",
+        "requirements": [
+          {
+            "focus-indicator": "需要 3px outline 或等效視覺反饋",
+            "color": "使用可見色彩（>3:1 對比度）"
+          },
+          {
+            "tab-order": "邏輯且直觀"
+          }
+        ]
+      }
+    }
+  },
+
+  "exceptions": {
+    "_metadata": {
+      "description": "已批准的例外列表，應於 tokens.json 併行維護"
+    },
+    "example-exception": {
+      "id": "2026-03-31_responsive-spacing",
+      "rule": "spacing.allowed-multiples",
+      "applies-to": ["mobile-homepage"],
+      "override": "允許 15px 間距（非 4px 倍數）",
+      "reason": "Mobile responsive: 15px fits 2-column layout on 375px screen",
+      "approval": "Design Lead + CTO",
+      "valid-until": "2026-06-30",
+      "pr-reference": "https://github.com/...",
+      "status": "active"
+    }
+  }
+}

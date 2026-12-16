@@ -1,0 +1,7 @@
+interface:
+  display_name: "rwd-mobile-first-auditor"
+  short_description: "稽核行動優先索引、RWD 內容一致性與 Core Web Vitals"
+  default_prompt: "使用 $rwd-mobile-first-auditor 執行 RWD 行動優先稽核。"
+
+policy:
+  allow_implicit_invocation: true

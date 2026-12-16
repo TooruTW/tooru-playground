@@ -1,0 +1,7 @@
+interface:
+  display_name: "openspec-explore"
+  short_description: "探索並釐清 OpenSpec 變更想法"
+  default_prompt: "使用 $openspec-explore 先釐清這個 OpenSpec 變更想法。"
+
+policy:
+  allow_implicit_invocation: true

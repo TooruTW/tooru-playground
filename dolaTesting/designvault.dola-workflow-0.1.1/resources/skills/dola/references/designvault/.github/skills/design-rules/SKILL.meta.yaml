@@ -1,0 +1,20 @@
+name: design-rules
+version: 1.0.0
+type: review
+category: [design, system]
+description: |
+  Checks design system compliance: hard rules (typography, colors, radius, spacing),
+  soft rules (recommendations), and free zones (designer discretion).
+
+dependencies: []
+has_checklist: true
+has_templates: true
+has_reports: false
+has_examples: true
+has_config: false
+
+languages: [zh-TW, en]
+last_updated: "2026-04-08"
+maintainer: [Anonymous]
+
+related_skills: [a11y, defensive-design, ux-patterns]

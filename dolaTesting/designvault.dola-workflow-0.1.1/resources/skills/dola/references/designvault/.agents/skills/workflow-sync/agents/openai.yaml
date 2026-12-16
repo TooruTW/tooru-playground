@@ -1,0 +1,7 @@
+interface:
+  display_name: "workflow-sync"
+  short_description: "Push 前檢查 OpenSpec、孤兒 changes、spec drift 與 WORKFLOW"
+  default_prompt: "使用 $workflow-sync 執行 push 前工作流同步檢查。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,49 @@
+{
+  "$comment": "設計稿實際標註的色票值，是 color-scale-hsl.js 兩組 ramp 參數的來源與驗收基準。這份是跨 repo 契約：DesignVault 與 web-vue-template/VueTemplate.Client 都對照它驗證，任一邊的實作漂掉都會被自己的測試擋下。修改此檔等同修改設計約定，須有新版設計稿佐證。",
+  "source": "VueTemplate.Client first 主題設計稿（Color01 主色 / Color02 副色）",
+  "stops": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+  "extrapolatedStops": {
+    "values": [50, 950],
+    "reason": "設計稿未定義，為 PrimeVue token 需求外推，不受此契約約束"
+  },
+  "ramps": {
+    "color01": {
+      "kind": "locked",
+      "anchor": "#167E66",
+      "note": "色相鎖死在 166°；800/900 依設計稿收進中性灰，非主色相，故不由 ramp 產生",
+      "rampStops": [100, 200, 300, 400, 500, 600, 700],
+      "neutralStops": [800, 900],
+      "tolerance": 5,
+      "values": {
+        "100": "#EAF3ED",
+        "200": "#C8E3DB",
+        "300": "#58BEA5",
+        "400": "#26A385",
+        "500": "#167E66",
+        "600": "#116854",
+        "700": "#0E5040",
+        "800": "#343A40",
+        "900": "#212529"
+      }
+    },
+    "color02": {
+      "kind": "rotating",
+      "anchor": "#F0881F",
+      "note": "色相隨明度暖移 39.5° → 20.8°，淺端偏黃、深端偏紅",
+      "rampStops": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+      "neutralStops": [],
+      "tolerance": 0,
+      "values": {
+        "100": "#fdf0d7",
+        "200": "#fbdead",
+        "300": "#f8c679",
+        "400": "#f3a344",
+        "500": "#F0881F",
+        "600": "#e16e15",
+        "700": "#BB5313",
+        "800": "#954217",
+        "900": "#783816"
+      }
+    }
+  }
+}

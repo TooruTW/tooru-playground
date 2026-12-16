@@ -1,0 +1,7 @@
+interface:
+  display_name: "openspec-propose"
+  short_description: "建立 OpenSpec proposal 與規劃 artifact"
+  default_prompt: "使用 $openspec-propose 將我的想法轉成 OpenSpec 變更提案。"
+
+policy:
+  allow_implicit_invocation: true

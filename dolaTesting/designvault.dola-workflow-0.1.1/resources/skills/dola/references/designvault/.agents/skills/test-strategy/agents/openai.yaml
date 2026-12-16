@@ -1,0 +1,7 @@
+interface:
+  display_name: "test-strategy"
+  short_description: "定義務實測試策略，檢查核心邏輯、驗證器與回歸風險"
+  default_prompt: "使用 $test-strategy 執行測試策略工作流。"
+
+policy:
+  allow_implicit_invocation: true

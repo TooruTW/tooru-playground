@@ -1,0 +1,7 @@
+interface:
+  display_name: "gate-friction-review"
+  short_description: "盤點驗證閘門，提出安全不變量與降級候選"
+  default_prompt: "使用 $gate-friction-review 執行驗證閘門摩擦審查工作流。"
+
+policy:
+  allow_implicit_invocation: true

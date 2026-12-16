@@ -1,0 +1,21 @@
+{
+  "packageFormatVersion": 1,
+  "key": "designvault.dola-workflow",
+  "name": "DesignVault Dola 工作流程",
+  "type": "skill",
+  "version": "0.1.1",
+  "description": "以 Dola 調度設計、HTML、實作與品質檢查，附 DesignVault 工作流參考資料。",
+  "category": "軟體工作流程",
+  "tags": [
+    "dola",
+    "designvault",
+    "workflow"
+  ],
+  "contents": [
+    {
+      "id": "dola",
+      "kind": "skill",
+      "path": "resources/skills/dola"
+    }
+  ]
+}

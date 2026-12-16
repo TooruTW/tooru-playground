@@ -1,0 +1,7 @@
+interface:
+  display_name: "defensive-design"
+  short_description: "檢查 UI 的五狀態、啟發式、版面韌性與 DesignOps"
+  default_prompt: "使用 $defensive-design 執行防禦性設計工作流。"
+
+policy:
+  allow_implicit_invocation: true

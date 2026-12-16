@@ -1,0 +1,7 @@
+interface:
+  display_name: "dola-lite"
+  short_description: "先將模糊需求做低成本初判，再交給 Dola 路由"
+  default_prompt: "使用 $dola-lite 先做需求初判，再決定是否進入 Dola 工作流。"
+
+policy:
+  allow_implicit_invocation: true

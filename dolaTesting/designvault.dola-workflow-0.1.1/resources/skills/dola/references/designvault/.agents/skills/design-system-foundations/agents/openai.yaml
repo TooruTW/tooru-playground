@@ -1,0 +1,7 @@
+interface:
+  display_name: "design-system-foundations"
+  short_description: "以 Design Tokens 與既有稿件審查設計一致性"
+  default_prompt: "使用 $design-system-foundations 執行設計系統基礎審查工作流。"
+
+policy:
+  allow_implicit_invocation: true

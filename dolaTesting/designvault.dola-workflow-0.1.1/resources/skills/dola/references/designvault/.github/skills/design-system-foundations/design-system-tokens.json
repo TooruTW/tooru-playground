@@ -1,0 +1,305 @@
+{
+  "$name": "後臺管理系統 Design Tokens",
+  "$version": "1.0.0",
+  "color": {
+    "primary": {
+      "$description": "主色系 — Color01 (Teal Green)，從 Colors.png 擷取",
+      "100": { "$value": "#E8F5EE", "$type": "color" },
+      "200": { "$value": "#C3E6D1", "$type": "color" },
+      "300": { "$value": "#8ECFAB", "$type": "color" },
+      "400": { "$value": "#4DB584", "$type": "color" },
+      "500": { "$value": "#167E66", "$type": "color" },
+      "600": { "$value": "#116854", "$type": "color" },
+      "700": { "$value": "#0D5243", "$type": "color" },
+      "800": { "$value": "#093D32", "$type": "color" },
+      "900": { "$value": "#052821", "$type": "color" },
+      "light": { "$value": "#E8F5EE", "$type": "color" },
+      "base": { "$value": "#167E66", "$type": "color" },
+      "dark": { "$value": "#0D5243", "$type": "color" }
+    },
+    "secondary": {
+      "$description": "輔助色 — Color02 (Orange/Brown)，從 Colors.png 擷取",
+      "100": { "$value": "#FFF4EB", "$type": "color" },
+      "200": { "$value": "#FFE0C2", "$type": "color" },
+      "300": { "$value": "#FFBF7A", "$type": "color" },
+      "400": { "$value": "#F5A54B", "$type": "color" },
+      "500": { "$value": "#D4853A", "$type": "color" },
+      "600": { "$value": "#B8692C", "$type": "color" },
+      "700": { "$value": "#8F4E1F", "$type": "color" },
+      "800": { "$value": "#6B3A17", "$type": "color" },
+      "900": { "$value": "#47260F", "$type": "color" },
+      "light": { "$value": "#FFF4EB", "$type": "color" },
+      "base": { "$value": "#D4853A", "$type": "color" },
+      "dark": { "$value": "#8F4E1F", "$type": "color" }
+    },
+    "semantic": {
+      "$description": "語意色 — 從 Colors.png 擷取，缺少 light/dark 變體",
+      "success": { "$value": "#198754", "$type": "color" },
+      "warning": { "$value": "#FFCC00", "$type": "color" },
+      "error": { "$value": "#E21D12", "$type": "color" },
+      "info": { "$value": "#006AF5", "$type": "color" }
+    },
+    "neutral": {
+      "$description": "灰階系統 — 從 Colors.png 擷取 Gray 100-900 + Black/White",
+      "0": { "$value": "#FFFFFF", "$type": "color" },
+      "100": { "$value": "#F8F9FA", "$type": "color" },
+      "200": { "$value": "#E9ECEF", "$type": "color" },
+      "300": { "$value": "#DEE2E6", "$type": "color" },
+      "400": { "$value": "#CED4DA", "$type": "color" },
+      "500": { "$value": "#ADB5BD", "$type": "color" },
+      "600": { "$value": "#6C757D", "$type": "color" },
+      "700": { "$value": "#495057", "$type": "color" },
+      "800": { "$value": "#343A40", "$type": "color" },
+      "900": { "$value": "#212529", "$type": "color" },
+      "1000": { "$value": "#000000", "$type": "color" }
+    }
+  },
+  "typography": {
+    "$description": "⚠️ 設計稿未提供獨立字體規範 — 以下為從 UI 頁面觀察推斷的建議值",
+    "fontFamily": {
+      "primary": { "$value": "'Noto Sans TC', sans-serif", "$type": "fontFamily", "$description": "從 UI 頁面觀察推斷" },
+      "mono": { "$value": "'Noto Sans Mono', monospace", "$type": "fontFamily" }
+    },
+    "fontSize": {
+      "$description": "從 UI 頁面觀察推斷的字級階層，尚未有官方定義",
+      "h1": { "$value": "1.75rem", "$type": "dimension", "$status": "inferred" },
+      "h2": { "$value": "1.5rem", "$type": "dimension", "$status": "inferred" },
+      "h3": { "$value": "1.25rem", "$type": "dimension", "$status": "inferred" },
+      "h4": { "$value": "1.125rem", "$type": "dimension", "$status": "inferred" },
+      "body": { "$value": "1rem", "$type": "dimension", "$status": "inferred" },
+      "bodySmall": { "$value": "0.875rem", "$type": "dimension", "$status": "inferred" },
+      "caption": { "$value": "0.75rem", "$type": "dimension", "$status": "inferred" }
+    },
+    "fontWeight": {
+      "regular": { "$value": 400, "$type": "fontWeight" },
+      "medium": { "$value": 500, "$type": "fontWeight" },
+      "bold": { "$value": 700, "$type": "fontWeight" }
+    },
+    "lineHeight": {
+      "$description": "建議值，設計稿未明確定義",
+      "tight": { "$value": 1.25, "$type": "number" },
+      "normal": { "$value": 1.5, "$type": "number" },
+      "relaxed": { "$value": 1.75, "$type": "number" }
+    }
+  },
+  "spacing": {
+    "$description": "⚠️ 設計稿未定義 — 以下為從 UI 觀察推斷的建議值（基於 8px 格線）",
+    "$status": "missing",
+    "unit": { "$value": "8px", "$type": "dimension", "$description": "Base unit (推斷)" },
+    "scale": {
+      "1": { "$value": "4px", "$type": "dimension" },
+      "2": { "$value": "8px", "$type": "dimension" },
+      "3": { "$value": "12px", "$type": "dimension" },
+      "4": { "$value": "16px", "$type": "dimension" },
+      "5": { "$value": "20px", "$type": "dimension" },
+      "6": { "$value": "24px", "$type": "dimension" },
+      "8": { "$value": "32px", "$type": "dimension" },
+      "10": { "$value": "40px", "$type": "dimension" },
+      "12": { "$value": "48px", "$type": "dimension" },
+      "16": { "$value": "64px", "$type": "dimension" }
+    }
+  },
+  "borderRadius": {
+    "$description": "⚠️ 設計稿未正式定義 — 從 UI 頁面觀察推斷",
+    "$status": "missing",
+    "none": { "$value": "0px", "$type": "dimension" },
+    "small": { "$value": "4px", "$type": "dimension" },
+    "medium": { "$value": "8px", "$type": "dimension" },
+    "large": { "$value": "12px", "$type": "dimension" },
+    "full": { "$value": "9999px", "$type": "dimension" }
+  },
+  "shadow": {
+    "$description": "從 UI 觀察到輕微陰影，正式規範未定義",
+    "low": {
+      "$value": "0px 1px 3px 0px rgba(0, 0, 0, 0.08)",
+      "$type": "shadow",
+      "$status": "suggested"
+    },
+    "medium": {
+      "$value": "0px 4px 12px 0px rgba(0, 0, 0, 0.10)",
+      "$type": "shadow",
+      "$status": "from-design"
+    },
+    "high": {
+      "$value": "0px 8px 24px 0px rgba(0, 0, 0, 0.12)",
+      "$type": "shadow",
+      "$status": "suggested"
+    }
+  },
+  "$audit": {
+    "date": "2026-05-07",
+    "sources": [
+      "Colors.png",
+      "Button.png",
+      "後臺_登入頁.jpg",
+      "後臺_登入頁_最新消息.jpg",
+      "後臺_帳號申請.jpg",
+      "後臺_忘記密碼.jpg",
+      "後臺_首頁.png",
+      "後臺_首頁_功能查詢.png",
+      "後臺_404 error page.png",
+      "後臺_人員帳號管理_列表.png",
+      "後臺_角色權限設定_列表.png",
+      "後臺_角色權限設定_列表_編輯.png",
+      "後臺_角色權限設定_列表_編輯-1.png"
+    ],
+    "notes": "整體設計系統完整度約 18%。色彩系統有基本定義但語意色缺變體；字體/間距/圓角/陰影皆無正式規範；按鈕缺少互動狀態；無障礙未驗證。",
+    "specs": [
+      {
+        "file": "Colors.png",
+        "type": "component-spec",
+        "summary": "色彩系統規範頁 — 定義主色 Color01/Color02 各 9 階 + 灰階 9 階 + 語意色 4 色",
+        "findings": [
+          { "s": "pass", "t": "主色 Color01 (Teal Green) 已定義 100–900 共 9 階" },
+          { "s": "pass", "t": "輔助色 Color02 (Orange) 已定義 100–900 共 9 階" },
+          { "s": "pass", "t": "灰階 Gray 100–900 共 9 階 + Black/White" },
+          { "s": "pass", "t": "語意色已定義：Link、Danger、Warning、Success" },
+          { "s": "warn", "t": "語意色缺少 light/dark 變體（每色僅有 1 個色碼）" },
+          { "s": "warn", "t": "部分色階疑似佔位符（多個色階顯示相同 #343A40）" },
+          { "s": "fail", "t": "缺少背景色/前景色配對定義" },
+          { "s": "fail", "t": "缺少深色模式色彩對照表" },
+          { "s": "fail", "t": "未標示主色 Primary base 對應哪個色階" }
+        ]
+      },
+      {
+        "file": "Button.png",
+        "type": "component-spec",
+        "summary": "按鈕元件規範 — 展示 Primary/Secondary filled+outlined 多變體，但缺少互動狀態",
+        "findings": [
+          { "s": "pass", "t": "Primary Button (綠色 filled) 已定義" },
+          { "s": "pass", "t": "Secondary Button (深色 filled) 已定義" },
+          { "s": "pass", "t": "Outlined 描邊按鈕已定義" },
+          { "s": "pass", "t": "多種尺寸（含圖示按鈕）已展示" },
+          { "s": "pass", "t": "Destructive (橘紅色) 按鈕已定義" },
+          { "s": "fail", "t": "缺少 Hover 懸停狀態" },
+          { "s": "fail", "t": "缺少 Active/Pressed 點擊狀態" },
+          { "s": "fail", "t": "缺少 Focus ring / outline 鍵盤焦點狀態" },
+          { "s": "fail", "t": "缺少 Disabled 不可操作狀態" },
+          { "s": "fail", "t": "缺少 Loading 載入中狀態" }
+        ]
+      },
+      {
+        "file": "後臺_登入頁.jpg",
+        "type": "page-mockup",
+        "summary": "登入頁面 — 底線式輸入框 + 驗證碼 + 綠色登入按鈕",
+        "findings": [
+          { "s": "pass", "t": "表單 Default 狀態呈現完整（帳號/密碼/驗證碼）" },
+          { "s": "pass", "t": "必填欄位有紅色 * 標記" },
+          { "s": "pass", "t": "按鈕配色與 Colors.png 主色一致" },
+          { "s": "warn", "t": "Placeholder 文字對比度可能不足" },
+          { "s": "fail", "t": "缺少 Error 狀態展示（帳密錯誤）" },
+          { "s": "fail", "t": "缺少 Focus 狀態展示" },
+          { "s": "fail", "t": "驗證碼(CAPTCHA)無無障礙替代方案" }
+        ]
+      },
+      {
+        "file": "後臺_登入頁_最新消息.jpg",
+        "type": "page-mockup",
+        "summary": "登入頁含最新消息面板 — 與登入頁相同佈局，增加右側資訊欄",
+        "findings": [
+          { "s": "pass", "t": "版面配色風格與登入頁一致" },
+          { "s": "pass", "t": "卡片元件有圓角與陰影效果" },
+          { "s": "warn", "t": "最新消息文字層級關係不明確" }
+        ]
+      },
+      {
+        "file": "後臺_帳號申請.jpg",
+        "type": "page-mockup",
+        "summary": "帳號申請頁 — 多欄位表單 + 確認送出",
+        "findings": [
+          { "s": "pass", "t": "表單佈局結構清晰" },
+          { "s": "pass", "t": "必填標記一致 (紅色 *)" },
+          { "s": "warn", "t": "缺少表單驗證錯誤狀態範例" },
+          { "s": "fail", "t": "缺少 Disabled 欄位範例" },
+          { "s": "fail", "t": "缺少下拉選單(Select)展開狀態" }
+        ]
+      },
+      {
+        "file": "後臺_忘記密碼.jpg",
+        "type": "page-mockup",
+        "summary": "忘記密碼頁 — 輸入 Email + 送出按鈕",
+        "findings": [
+          { "s": "pass", "t": "頁面風格與登入頁系列一致" },
+          { "s": "pass", "t": "按鈕樣式統一" },
+          { "s": "warn", "t": "缺少送出後的成功/失敗回饋狀態" }
+        ]
+      },
+      {
+        "file": "後臺_首頁.png",
+        "type": "page-mockup",
+        "summary": "後臺首頁 — 深綠 Header + 側邊導航 + 卡片式儀表板",
+        "findings": [
+          { "s": "pass", "t": "Header 深綠色品牌調性統一" },
+          { "s": "pass", "t": "側邊導航選中狀態有明確視覺區分" },
+          { "s": "pass", "t": "卡片元件風格一致（白底 + 圓角 + 輕陰影）" },
+          { "s": "pass", "t": "麵包屑導航完整" },
+          { "s": "warn", "t": "圖示風格混用（Outline + Filled）" },
+          { "s": "fail", "t": "缺少 Focus indicator 規範" }
+        ]
+      },
+      {
+        "file": "後臺_首頁_功能查詢.png",
+        "type": "page-mockup",
+        "summary": "功能查詢頁 — 搜尋框 + 表格列表",
+        "findings": [
+          { "s": "pass", "t": "搜尋框樣式完整" },
+          { "s": "pass", "t": "表格設計統一（交替行底色/分隔線）" },
+          { "s": "warn", "t": "搜尋框與 Button 圓角大小不一致" }
+        ]
+      },
+      {
+        "file": "後臺_404 error page.png",
+        "type": "page-mockup",
+        "summary": "404 錯誤頁面 — 插圖 + 提示文字 + 返回按鈕",
+        "findings": [
+          { "s": "pass", "t": "錯誤頁面有專屬插圖設計" },
+          { "s": "pass", "t": "返回按鈕樣式與系統一致" },
+          { "s": "warn", "t": "插圖風格應納入品牌視覺指南" }
+        ]
+      },
+      {
+        "file": "後臺_人員帳號管理_列表.png",
+        "type": "page-mockup",
+        "summary": "人員帳號管理列表頁 — 表格 + 操作按鈕 + 搜尋過濾",
+        "findings": [
+          { "s": "pass", "t": "表格操作列按鈕配色統一" },
+          { "s": "pass", "t": "分頁元件樣式完整" },
+          { "s": "pass", "t": "Header/側邊欄/麵包屑風格與首頁一致" },
+          { "s": "warn", "t": "表格行 hover 狀態未展示" },
+          { "s": "fail", "t": "刪除操作缺少 Destructive 確認對話框" }
+        ]
+      },
+      {
+        "file": "後臺_角色權限設定_列表.png",
+        "type": "page-mockup",
+        "summary": "角色權限列表頁 — 表格呈現角色清單",
+        "findings": [
+          { "s": "pass", "t": "表格與其他列表頁風格統一" },
+          { "s": "pass", "t": "操作按鈕（編輯/刪除）圖示一致" },
+          { "s": "warn", "t": "Badge/Tag 元件樣式未獨立定義" }
+        ]
+      },
+      {
+        "file": "後臺_角色權限設定_列表_編輯.png",
+        "type": "page-mockup",
+        "summary": "角色權限編輯頁 — 表單 + Checkbox/Toggle 群組",
+        "findings": [
+          { "s": "pass", "t": "Checkbox 元件有清晰的勾選狀態" },
+          { "s": "pass", "t": "表單佈局與其他頁面一致" },
+          { "s": "warn", "t": "缺少 Checkbox Disabled 狀態" },
+          { "s": "fail", "t": "缺少表單 Error 驗證狀態" }
+        ]
+      },
+      {
+        "file": "後臺_角色權限設定_列表_編輯-1.png",
+        "type": "page-mockup",
+        "summary": "角色權限編輯頁(續) — 更多權限設定 Checkbox 群組",
+        "findings": [
+          { "s": "pass", "t": "勾選邏輯清晰（全選/部分選取）" },
+          { "s": "pass", "t": "整體視覺風格與上頁統一" },
+          { "s": "warn", "t": "缺少 Indeterminate(部分勾選) 視覺狀態" }
+        ]
+      }
+    ]
+  }
+}

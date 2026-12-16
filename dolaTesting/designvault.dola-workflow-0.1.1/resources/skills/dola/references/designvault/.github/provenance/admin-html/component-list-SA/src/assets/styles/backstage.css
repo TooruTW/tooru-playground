@@ -1,0 +1,23 @@
+/* 後台頁面專用樣式 */
+
+/* 統一後台表單元素高度 */
+.p-inputtext,
+.p-dropdown,
+.p-multiselect,
+.p-select,
+.p-treeselect {
+  height: 40px !important;
+}
+
+.p-datepicker-input {
+  height: 40px !important;
+}
+
+.p-dialog .p-dialog-content {
+  border-top: 1px solid var(--p-border-light-color);
+  border-bottom: 1px solid var(--p-border-light-color);
+}
+.p-dialog .p-dialog-close-button[data-pc-group-section="headericon"] {
+  width: 2rem;
+  height: 2rem;
+}

@@ -1,0 +1,259 @@
+/* ===== 全域樣式 ===== */
+/* 這個檔案包含所有全域共用的樣式類別 */
+
+/**
+ * 設計原則：
+ * - 使用 PrimeVue CSS 變數（var(--p-primary-color) 等）
+ * - Tailwind 處理排版（flex, grid 等）
+ */
+
+@layer components {
+  /* ===== 區域分隔線 ===== */
+  .section-separator {
+    border-color: var(--p-separate-color-primary);
+  }
+
+  /* ===== 表單元素樣式 ===== */
+  .ui-form-value {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* label 必填符號 */
+  label.required:before {
+    color: var(--p-danger-color);
+    content: "*";
+    display: inline-block;
+    font-weight: 400;
+    margin-right: 0.25rem;
+  }
+
+  /* label 必填符號（字後版本） */
+  label.required-after:after {
+    color: var(--p-danger-color);
+    content: "*";
+    display: inline-block;
+    font-weight: 400;
+    margin-left: 0.25rem;
+  }
+
+  /* ===== 區域容器樣式 ===== */
+  .area-container {
+    margin-bottom: 20px;
+    border-left: 5px solid var(--p-primary-color);
+  }
+
+  .area-container2 .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  /* ===== 連結樣式 ===== */
+  .line-anchor {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+  }
+
+  /* ===== PrimeVue 全域覆蓋樣式 ===== */
+  .p-button {
+    line-height: 1;
+  }
+
+  .p-inputtext,
+  .p-select,
+  .p-datepicker-input {
+    border-color: #adb5bd !important;
+  }
+
+  .p-inputtext:enabled:focus,
+  .p-select:not(.p-disabled).p-focus,
+  .p-datepicker:not(.p-disabled).p-focus .p-datepicker-input {
+    border-color: var(--p-primary-color) !important;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem var(--p-primary-50) !important;
+  }
+
+  .p-inputtext:enabled:hover,
+  .p-select:not(.p-disabled):hover,
+  .p-datepicker:not(.p-disabled):hover .p-datepicker-input {
+    border-color: var(--p-primary-color) !important;
+  }
+
+  /* 密碼輸入框：隱藏 Edge 內建的眼睛圖示 */
+  input[type="password"]::-ms-reveal {
+    display: none;
+  }
+
+  /* ===== 日期範圍選擇器樣式 ===== */
+  .range-start .roc-date-input-wrapper,
+  .range-end .roc-date-input-wrapper,
+  .range-start .p-inputtext,
+  .range-end .p-inputtext,
+  .range-start .p-select,
+  .range-end .p-select {
+    position: relative;
+  }
+
+  /* ===== Grid 頁面共用樣式 ===== */
+  .app-grid-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .app-grid-toolbar--card-header {
+    width: 100%;
+    padding: 1rem 1.5rem;
+  }
+
+  .app-grid-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .app-grid-toolbar-actions--right {
+    margin-left: auto;
+  }
+
+  .app-grid-selection-hint {
+    color: var(--p-surface-800);
+    font-size: 0.9rem;
+  }
+
+  .app-grid-link {
+    color: var(--p-link-secondary-color);
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .app-grid-link:hover {
+    color: var(--p-surface-500);
+    text-decoration: underline;
+  }
+
+  .app-grid-date-range {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .app-grid-date-separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--p-surface-800);
+    font-weight: 600;
+  }
+
+  .app-grid-date-error {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--p-danger-color);
+    font-size: 0.75rem;
+  }
+
+  .app-grid-cell-clamp-2 {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--p-surface-800);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* ===== 響應式樣式 ===== */
+/* 桌機：兩欄橫排時，~ 放在兩欄之間、垂直置中 */
+@media (min-width: 768px) {
+  .app-grid-date-range {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  /* 日期輸入欄位 */
+  .range-start + .range-end .roc-date-input-wrapper::before {
+    content: "~" !important;
+    display: block !important;
+    position: absolute;
+    top: 50%;
+    left: calc(-0.5 * 1.5rem);
+    transform: translate(-50%, -50%);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--p-surface-500);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* 一般文字輸入欄位 */
+  .range-start + .range-end > .p-inputtext::before {
+    content: "~" !important;
+    display: block !important;
+    position: absolute;
+    top: 50%;
+    left: calc(-0.5 * 1.5rem);
+    transform: translate(-50%, -50%);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--p-surface-500);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* 下拉選單欄位 */
+  .range-start + .range-end > .p-select::before {
+    content: "~" !important;
+    display: block !important;
+    position: absolute;
+    top: calc(50% + 10px);
+    left: calc(-0.5 * 1.5rem);
+    transform: translate(-50%, -50%);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--p-surface-500);
+    pointer-events: none;
+    z-index: 3;
+  }
+}
+
+/* 手機：直排時，~ 放在兩個 input 的正中間 */
+@media (max-width: 767.98px) {
+  .range-end {
+    --range-gap: 16px;
+    margin-top: var(--range-gap);
+  }
+
+  .range-start + .range-end .roc-date-input-wrapper::before,
+  .range-start + .range-end > .p-inputtext::before,
+  .range-start + .range-end > .p-select::before {
+    content: "~" !important;
+    display: block !important;
+    position: absolute;
+    left: 50%;
+    top: calc(-0.5 * var(--range-gap));
+    transform: translate(-50%, -50%);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--p-surface-500);
+    pointer-events: none;
+    z-index: 3;
+  }
+}
+
+@media (max-width: 992px) {
+  .app-grid-toolbar--card-header {
+    align-items: flex-start;
+  }
+
+  .app-grid-toolbar-actions--right {
+    margin-left: 0;
+  }
+}
