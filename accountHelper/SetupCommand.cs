@@ -29,7 +29,10 @@ internal static class SetupCommand
         try
         {
             string target = $"accountHelper/{alias}";
-            string? existingUsername = CredentialManager.Read(target)?.Username;
+            var existing = CredentialManager.Read(target);
+            string? existingUsername = existing?.Username;
+            if (existing is not null)
+                Console.WriteLine($"別名「{alias}」已存在，接下來會更新這組認證。完成新密碼確認後才會覆蓋原資料，按 Ctrl+C 可取消。");
             string username;
             while (true)
             {
@@ -55,8 +58,8 @@ internal static class SetupCommand
 
             while (true)
             {
-                string password = ReadPassword("請輸入密碼");
-                string confirmation = ReadPassword("請再次輸入密碼");
+                string password = ReadPassword(existing is null ? "請輸入密碼" : "請輸入新密碼");
+                string confirmation = ReadPassword(existing is null ? "請再次輸入密碼" : "請再次輸入新密碼");
                 if (!string.Equals(password, confirmation, StringComparison.Ordinal))
                 {
                     Console.WriteLine("兩次輸入的密碼不一致，請重新輸入。");
@@ -64,7 +67,7 @@ internal static class SetupCommand
                 }
 
                 CredentialManager.Save(target, username, password);
-                Console.WriteLine("認證已儲存。");
+                Console.WriteLine(existing is null ? "認證已儲存。" : "認證已更新。");
                 return 0;
             }
         }
