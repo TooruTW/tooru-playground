@@ -48,7 +48,13 @@ dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=
 
 產出的 `bin/Release/net10.0/win-x64/publish/accountHelper.exe` 是內含 .NET Runtime 的單一執行檔。
 
-Claude 和 Codex 的全域 `orca-login` skill 都直接使用這個檔案，所以修改程式後要重新發布才會生效。
+Claude 和 Codex 的全域 `orca-login` skill 使用各自資料夾裡的 `accountHelper.exe`。重新發布後，要再複製過去才會生效：
+
+```powershell
+$exe = 'bin/Release/net10.0/win-x64/publish/accountHelper.exe'
+Copy-Item $exe "$HOME/.claude/skills/orca-login/"
+Copy-Item $exe "$HOME/.agents/skills/orca-login/"
+```
 
 ## 程式結構
 
