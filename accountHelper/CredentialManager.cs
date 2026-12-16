@@ -76,6 +76,27 @@ internal static unsafe class CredentialManager
         }
     }
 
+    public static (string Username, string Password) ReadLogin(string target)
+    {
+        fixed (char* name = target)
+        {
+            CREDENTIALW* entry;
+            if (!PInvoke.CredRead(name, CRED_TYPE.CRED_TYPE_GENERIC, 0, &entry))
+                throw new Win32Exception(Marshal.GetLastPInvokeError());
+            try
+            {
+                if (entry->CredentialBlobSize == 0 || entry->CredentialBlobSize % 2 != 0)
+                    throw new InvalidOperationException("認證密碼格式不符。");
+                return (entry->UserName.ToString(),
+                    new string((char*)entry->CredentialBlob, 0, checked((int)entry->CredentialBlobSize / 2)));
+            }
+            finally
+            {
+                PInvoke.CredFree(entry);
+            }
+        }
+    }
+
     public static void Save(string target, string username, string password)
     {
         var existing = Read(target);
