@@ -118,7 +118,7 @@ internal static class OrcaLogin
 
     private static string Field(string snapshot, string label)
     {
-        var matches = Regex.Matches(snapshot, $"""(?m)^- textbox "{label}" \[ref=(e\d+)\]""");
+        var matches = Regex.Matches(snapshot, $"""(?m)^- textbox "{label}(?: ?\*)?" \[ref=(e\d+)\]""");
         if (matches.Count != 1)
             throw new InvalidOperationException("找不到唯一的登入欄位。");
         return matches[0].Groups[1].Value;
