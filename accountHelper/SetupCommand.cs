@@ -1,0 +1,102 @@
+using System.ComponentModel;
+using System.Text;
+
+internal static class SetupCommand
+{
+    public static int Run(string alias)
+    {
+        if (!OperatingSystem.IsWindowsVersionAtLeast(5, 1, 2600) || Console.IsInputRedirected)
+        {
+            Console.Error.WriteLine("請在 Windows 的互動式終端機執行此命令。");
+            return 1;
+        }
+
+        try
+        {
+            string target = $"accountHelper/{alias}";
+            string? existingUsername = CredentialManager.Read(target)?.Username;
+            string username;
+            while (true)
+            {
+                Console.Write(existingUsername is null
+                    ? "請輸入使用者名稱："
+                    : $"請輸入使用者名稱（目前為 {existingUsername}，直接按 Enter 保留）：");
+                string? input = Console.ReadLine();
+                if (input is null)
+                    return 1;
+                username = input.Length == 0 ? existingUsername ?? "" : input;
+                if (string.IsNullOrWhiteSpace(username))
+                    continue;
+                if (existingUsername is null || username == existingUsername)
+                    break;
+
+                Console.Write($"確定要將帳號從「{existingUsername}」改成「{username}」嗎？（y/N）：");
+                string? answer = Console.ReadLine();
+                if (answer is null)
+                    return 1;
+                if (string.Equals(answer.Trim(), "y", StringComparison.OrdinalIgnoreCase))
+                    break;
+            }
+
+            while (true)
+            {
+                string password = ReadPassword("請輸入密碼");
+                string confirmation = ReadPassword("請再次輸入密碼");
+                if (!string.Equals(password, confirmation, StringComparison.Ordinal))
+                {
+                    Console.WriteLine("兩次輸入的密碼不一致，請重新輸入。");
+                    continue;
+                }
+
+                CredentialManager.Save(target, username, password);
+                Console.WriteLine("認證已儲存。");
+                return 0;
+            }
+        }
+        catch (Win32Exception error)
+        {
+            Console.Error.WriteLine($"無法存取 Windows 認證管理員（錯誤代碼 {error.NativeErrorCode}）。");
+            return 1;
+        }
+    }
+
+    private static string ReadPassword(string prompt)
+    {
+        const int MaxPasswordCodeUnits = 1280; // Windows allows 2560 bytes in a generic credential blob.
+        var password = new StringBuilder();
+        int characterCount = 0;
+        int previousWidth = 0;
+        while (true)
+        {
+            string mask = $"{new string('*', characterCount)}（{characterCount} 字元）";
+            Console.Write($"\r{prompt}：{mask.PadRight(previousWidth)}");
+            previousWidth = mask.Length;
+
+            ConsoleKeyInfo key = Console.ReadKey(intercept: true);
+            if (key.Key == ConsoleKey.Enter && password.Length > 0)
+            {
+                Console.WriteLine();
+                if (password.Length <= MaxPasswordCodeUnits)
+                    return password.ToString();
+
+                Console.WriteLine("密碼超過 Windows 認證管理員的長度限制，請重新輸入。");
+                password.Clear();
+                characterCount = 0;
+                previousWidth = 0;
+            }
+            else if (key.Key == ConsoleKey.Backspace && password.Length > 0)
+            {
+                bool endsWithPair = password.Length >= 2
+                    && char.IsSurrogatePair(password[^2], password[^1]);
+                password.Length -= endsWithPair ? 2 : 1;
+                characterCount--;
+            }
+            else if (!char.IsControl(key.KeyChar))
+            {
+                if (password.Length == 0 || !char.IsSurrogatePair(password[^1], key.KeyChar))
+                    characterCount++;
+                password.Append(key.KeyChar);
+            }
+        }
+    }
+}
