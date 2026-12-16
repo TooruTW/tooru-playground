@@ -3,12 +3,27 @@ using System.Text;
 
 internal static class SetupCommand
 {
-    public static int Run(string alias)
+    public const string AliasHint = "建議別名使用「專案編號_帳號身分」，例如 pj0000000_admin 或 pj1111111_client。";
+
+    public static int Run(string? alias = null)
     {
         if (!OperatingSystem.IsWindowsVersionAtLeast(5, 1, 2600) || Console.IsInputRedirected)
         {
             Console.Error.WriteLine("請在 Windows 的互動式終端機執行此命令。");
             return 1;
+        }
+
+        Console.WriteLine(AliasHint);
+        while (alias is null)
+        {
+            Console.Write("請輸入這組帳號的別名：");
+            string? input = Console.ReadLine();
+            if (input is null)
+                return 1;
+            if (string.IsNullOrWhiteSpace(input) || input.Any(char.IsControl))
+                Console.WriteLine("別名不可為空白或包含控制字元，請重新輸入。");
+            else
+                alias = input;
         }
 
         try
