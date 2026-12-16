@@ -6,8 +6,18 @@ using System.Text.RegularExpressions;
 
 internal static class OrcaLogin
 {
+    private static readonly string OrcaExecutable = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "Programs", "orca", "resources", "bin", "orca.exe");
+
     public static async Task<int> Run(string? alias = null, string? url = null, string? page = null)
     {
+        if (!File.Exists(OrcaExecutable))
+        {
+            Console.Error.WriteLine("找不到 Orca 命令列工具。登入填表目前僅支援 Orca 瀏覽器，請確認已安裝 Orca 後再試。");
+            return 1;
+        }
+
         if (url is null)
         {
             Console.Write("完整登入網址：");
@@ -116,9 +126,7 @@ internal static class OrcaLogin
 
     private static async Task<string> Invoke(string[] arguments, string? input = null)
     {
-        var executable = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Programs", "orca", "resources", "bin", "orca.exe");
-        var start = new ProcessStartInfo(executable)
+        var start = new ProcessStartInfo(OrcaExecutable)
         {
             UseShellExecute = false,
             RedirectStandardOutput = true,
