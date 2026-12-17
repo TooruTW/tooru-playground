@@ -1,4 +1,5 @@
 CredReadW
+CredEnumerateW
 CredWriteW
 CredDeleteW
 CredFree

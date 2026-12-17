@@ -7,6 +7,7 @@ internal static class HelpCommand
 
             用法：
               accountHelper setup          依提示輸入別名，新增或更新認證
+              accountHelper list           列出已儲存的別名
               accountHelper show <別名>    查詢別名、帳號、建立時間及最後更新時間
               accountHelper delete <別名>  確認後刪除指定認證
               accountHelper login                       輸入完整登入網址，找到分頁後再輸入帳號別名

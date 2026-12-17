@@ -9,6 +9,7 @@ using Windows.Win32.Security.Credentials;
 [SupportedOSPlatform("windows5.1.2600")]
 internal static unsafe class CredentialManager
 {
+    private const string TargetPrefix = "accountHelper/";
     private const string CreatedPrefix = "accountHelper.CreatedAt=";
 
     internal sealed record Details(string? Username, string? Comment, DateTimeOffset LastWritten)
@@ -58,6 +59,38 @@ internal static unsafe class CredentialManager
             finally
             {
                 PInvoke.CredFree(credential);
+            }
+        }
+    }
+
+    public static string[] ListAliases()
+    {
+        fixed (char* filter = TargetPrefix + "*")
+        {
+            uint count;
+            CREDENTIALW** entries;
+            if (!PInvoke.CredEnumerate(filter, default, &count, &entries))
+            {
+                int error = Marshal.GetLastPInvokeError();
+                if (error == (int)WIN32_ERROR.ERROR_NOT_FOUND)
+                    return [];
+                throw new Win32Exception(error);
+            }
+            try
+            {
+                var aliases = new List<string>();
+                for (uint i = 0; i < count; i++)
+                {
+                    // 只取本程式使用的一般認證，略過同名前綴的其他類型。
+                    if (entries[i]->Type == CRED_TYPE.CRED_TYPE_GENERIC)
+                        aliases.Add(entries[i]->TargetName.ToString()[TargetPrefix.Length..]);
+                }
+                aliases.Sort(StringComparer.OrdinalIgnoreCase);
+                return [.. aliases];
+            }
+            finally
+            {
+                PInvoke.CredFree(entries);
             }
         }
     }

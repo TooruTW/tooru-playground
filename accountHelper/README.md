@@ -1,6 +1,6 @@
 # accountHelper
 
-目前版本：**1.0.0**
+目前版本：**1.1.0**
 
 把測試帳密存進 Windows 認證管理員，並自動填入 Orca 瀏覽器的登入頁。AI 助理只需要知道帳號別名，不會接觸密碼。
 
@@ -20,6 +20,7 @@
 |---|---|
 | `accountHelper setup` | 依提示輸入別名、帳號和密碼，新增或更新認證 |
 | `accountHelper setup <別名>` | 同上，直接指定別名 |
+| `accountHelper list` | 列出已儲存的別名，只包含 accountHelper 建立的認證 |
 | `accountHelper show <別名>` | 顯示別名、帳號、建立時間和最後更新時間，不顯示密碼 |
 | `accountHelper delete <別名>` | 確認後刪除認證 |
 | `accountHelper login` | 依提示輸入登入網址和別名，填入帳密 |
@@ -61,7 +62,7 @@ Copy-Item $exe "$HOME/.agents/skills/orca-login/"
 | 檔案 | 內容 |
 |---|---|
 | `Program.cs` | 檢查作業系統、分派指令 |
-| `SetupCommand.cs`、`ShowCommand.cs`、`DeleteCommand.cs`、`HelpCommand.cs` | 各指令的實作 |
+| `SetupCommand.cs`、`ListCommand.cs`、`ShowCommand.cs`、`DeleteCommand.cs`、`HelpCommand.cs` | 各指令的實作 |
 | `OrcaLogin.cs` | 尋找 Orca 分頁、辨識欄位並填表 |
 | `CredentialManager.cs` | 讀寫 Windows 認證管理員 |
 
@@ -74,6 +75,10 @@ Copy-Item $exe "$HOME/.agents/skills/orca-login/"
 ## 版本紀錄
 
 版本號以 `accountHelper.csproj` 的 `<Version>` 為準。更新版本時，請一併修改本文件開頭的版本號和下方紀錄。
+
+### 1.1.0（2026-12-17）
+
+- 新增 `list`，列出已儲存的別名
 
 ### 1.0.0（2026-12-16）
 

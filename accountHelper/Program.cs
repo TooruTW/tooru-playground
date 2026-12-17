@@ -10,6 +10,9 @@ if (args is ["login"])
 if (args is ["--help"])
     return HelpCommand.Run();
 
+if (args is ["list"])
+    return ListCommand.Run();
+
 if (args is ["setup"])
     return SetupCommand.Run();
 
